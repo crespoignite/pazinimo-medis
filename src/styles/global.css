@@ -414,15 +414,15 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .vrow.is-open .vrow-pi p{opacity:1;transform:none}
 .vrow.is-open .vrow-i{transform:rotate(-135deg) translate(-2px,-2px)}
 @media (hover:hover){.vrow:hover .vrow-p{grid-template-rows:1fr}.vrow:hover .vrow-pi p{opacity:1;transform:none}.vrow:hover .vrow-i{transform:rotate(-135deg) translate(-2px,-2px)}}
-/* Wide screens: rows stay stacked but open sideways. A closed row is a bar about half the width; it grows to full width and the colour fades to black from left to right. */
-@media (min-width:1000px){
-  .vstack{container-type:inline-size}
-  .vrow{display:flex;width:46cqw;min-height:clamp(92px,7.5vw,112px);transition:width .6s cubic-bezier(.22,1,.36,1)}
-  .vrow-h{flex:0 0 46cqw;width:46cqw}
+/* Rows stay stacked but open sideways whenever the list is wide enough (a phone-width list opens downward instead). A closed row is a bar; it grows to full width and the colour fades to black from left to right. */
+.vstack{container-type:inline-size}
+@container (min-width:480px){
+  .vrow{--w:42cqw;display:flex;width:var(--w);min-height:92px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .vrow-h{flex:0 0 var(--w);width:var(--w)}
   .vrow .vrow-i,.vrow.is-open .vrow-i{transform:rotate(-45deg)}
   .vrow-p{display:block;flex:1;min-width:0;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#000) 25%,#000 90%);transition:none}
   .vrow-pi{height:100%;display:flex;align-items:center}
-  .vrow-pi p{flex:none;width:54cqw;max-width:none;box-sizing:border-box;padding:14px clamp(20px,2.6vw,36px) 14px max(clamp(20px,2.6vw,36px),8cqw);transform:translateX(-14px);transition:opacity .35s ease .15s,transform .5s ease .15s}
+  .vrow-pi p{flex:none;width:calc(100cqw - var(--w));max-width:none;box-sizing:border-box;padding:14px clamp(16px,2.6vw,36px) 14px max(clamp(16px,2.6vw,36px),8cqw);font-size:clamp(.92rem,1.4vw,1.15rem);transform:translateX(-14px);transition:opacity .35s ease .15s,transform .5s ease .15s}
   .vrow.is-open{width:100%}
   .vrow.is-open .vrow-pi p{opacity:1;transform:none}
   @media (hover:hover){
@@ -430,6 +430,16 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
     .vrow:hover .vrow-pi p{opacity:1;transform:none}
     .vrow:hover .vrow-i{transform:rotate(-45deg)}
   }
+}
+@container (min-width:480px) and (max-width:899px){
+  .vrow-h{padding:12px 14px;gap:10px}
+  .vrow-n{width:40px;height:40px}
+  .vrow-n i{font-size:.9rem}
+  .vrow-i{display:none}
+  .vrow-t{font-size:1rem}
+}
+@container (min-width:900px){
+  .vrow{--w:46cqw;min-height:clamp(92px,7.5vw,112px)}
 }
 
 /* Signature device from the 2026 identity: headline words on solid colour tags */
