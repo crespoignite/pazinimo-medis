@@ -390,23 +390,47 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 /* Home: "What we stand for" as a vertical accordion. Each row opens on hover or focus (tap on touch screens) and fades from its colour to black. */
 .vstack{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .vrow{--c:var(--cobalt);--on:#fff;border-radius:var(--radius);overflow:hidden;background:var(--c);color:var(--on)}
-.vrow.v1{--c:var(--cobalt)}
-.vrow.v2{--c:var(--violet)}
-.vrow.v3{--c:var(--teal);--on:var(--navy)}
-.vrow.v4{--c:var(--sky);--on:var(--navy)}
-.vrow.v5{--c:var(--navy)}
+.vrow.v1{--c:var(--cobalt);--r1:#fff;--r2:var(--ice);--r3:var(--teal)}
+.vrow.v2{--c:var(--violet);--r1:#fff;--r2:var(--ice);--r3:var(--teal)}
+.vrow.v3{--c:var(--teal);--on:var(--navy);--r1:var(--navy);--r2:var(--cobalt);--r3:#fff}
+.vrow.v4{--c:var(--sky);--on:var(--navy);--r1:var(--navy);--r2:#fff;--r3:var(--cobalt)}
+.vrow.v5{--c:var(--navy);--r1:#fff;--r2:var(--sky);--r3:var(--teal)}
 .vrow-h{display:flex;align-items:center;gap:clamp(12px,2vw,24px);width:100%;padding:clamp(16px,2.4vw,26px) clamp(16px,3vw,32px);background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .vrow-h:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:inset 0 0 0 6px var(--navy)}
-.vrow-n{font-weight:500;font-size:.95rem;opacity:.8;font-variant-numeric:tabular-nums;min-width:2ch}
+.vrow-n{position:relative;display:grid;place-items:center;width:56px;height:56px;flex:none}
+.vrow-n svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vrow-n i{font:600 1.0625rem/1 var(--head);font-style:normal;color:currentColor;font-variant-numeric:tabular-nums}
+.vrow-n circle:nth-child(1){stroke:var(--r1)}
+.vrow-n circle:nth-child(2){stroke:var(--r2)}
+.vrow-n circle:nth-child(3){stroke:var(--r3)}
+.vrow.is-open .vrow-n svg{transform:rotate(60deg)}
+@media (hover:hover){.vrow:hover .vrow-n svg{transform:rotate(60deg)}}
 .vrow-t{flex:1;font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.2;text-wrap:balance}
 .vrow-i{width:14px;height:14px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .45s ease;flex:none}
 .vrow-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1);background:linear-gradient(180deg,var(--c) 0%,#000 100%);color:#fff}
 .vrow-pi{overflow:hidden;min-height:0}
-.vrow-pi p{margin:0;max-width:62ch;padding:clamp(34px,5vw,56px) clamp(16px,3vw,32px) clamp(18px,2.6vw,28px) calc(clamp(16px,3vw,32px) + 2ch + clamp(12px,2vw,24px));font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.55;opacity:0;transform:translateY(8px);transition:opacity .35s ease .08s,transform .45s ease .08s}
+.vrow-pi p{margin:0;max-width:62ch;padding:clamp(34px,5vw,56px) clamp(16px,3vw,32px) clamp(18px,2.6vw,28px) calc(clamp(16px,3vw,32px) + 56px + clamp(12px,2vw,24px));font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.55;opacity:0;transform:translateY(8px);transition:opacity .35s ease .08s,transform .45s ease .08s}
 .vrow.is-open .vrow-p{grid-template-rows:1fr}
 .vrow.is-open .vrow-pi p{opacity:1;transform:none}
 .vrow.is-open .vrow-i{transform:rotate(-135deg) translate(-2px,-2px)}
 @media (hover:hover){.vrow:hover .vrow-p{grid-template-rows:1fr}.vrow:hover .vrow-pi p{opacity:1;transform:none}.vrow:hover .vrow-i{transform:rotate(-135deg) translate(-2px,-2px)}}
+/* Wide screens: rows stay stacked but open sideways. A closed row is a bar about half the width; it grows to full width and the colour fades to black from left to right. */
+@media (min-width:1000px){
+  .vstack{container-type:inline-size}
+  .vrow{display:flex;width:46cqw;min-height:clamp(92px,7.5vw,112px);transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .vrow-h{flex:0 0 46cqw;width:46cqw}
+  .vrow .vrow-i,.vrow.is-open .vrow-i{transform:rotate(-45deg)}
+  .vrow-p{display:block;flex:1;min-width:0;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#000) 25%,#000 90%);transition:none}
+  .vrow-pi{height:100%;display:flex;align-items:center}
+  .vrow-pi p{flex:none;width:54cqw;max-width:none;box-sizing:border-box;padding:14px clamp(20px,2.6vw,36px) 14px max(clamp(20px,2.6vw,36px),8cqw);transform:translateX(-14px);transition:opacity .35s ease .15s,transform .5s ease .15s}
+  .vrow.is-open{width:100%}
+  .vrow.is-open .vrow-pi p{opacity:1;transform:none}
+  @media (hover:hover){
+    .vrow:hover{width:100%}
+    .vrow:hover .vrow-pi p{opacity:1;transform:none}
+    .vrow:hover .vrow-i{transform:rotate(-45deg)}
+  }
+}
 
 /* Signature device from the 2026 identity: headline words on solid colour tags */
 .tagline{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 1em;padding:0;list-style:none;font-family:var(--head);font-weight:500;font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.2}

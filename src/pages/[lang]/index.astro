@@ -17,6 +17,7 @@ const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 // The benefit accordions only show in a language that has its own text for them (no English inside the Lithuanian page).
 const showBenefits = has(lang, 'ben.k.1.t');
+const valRot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60], [220, 340, 100]];
 const how = [['home.how.1', 'about/methodologies'], ['home.how.2', 'about/programs'], ['home.how.3', 'faq#k-meals'], ['home.how.4', 'faq#s-class-size']];
 const heroSlides = [
   { src: '/photos/kindergarten-hands-up.jpg', alt: t('img.kg.hands'), pos: '50% 45%' },
@@ -51,7 +52,11 @@ import ClosingCta from '../../components/ClosingCta.astro';
         {[1, 2, 3, 4, 5].map((n) => (
           <div class={`vrow v${n}`}>
             <button type="button" class="vrow-h" id={`vh-${n}`} aria-expanded="false" aria-controls={`vp-${n}`}>
-              <span class="vrow-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+              <span class="vrow-n" aria-hidden="true">
+                <svg viewBox="0 0 56 56"><g fill="none" stroke-linecap="round" stroke-width="3.4">
+                  {[25, 19.5, 14].map((r, i) => <circle cx="28" cy="28" r={r} pathLength="100" stroke-dasharray={`${76 - i * 6} ${24 + i * 6}`} transform={`rotate(${valRot[n - 1][i]} 28 28)`} />)}
+                </g></svg><i>{n}</i>
+              </span>
               <span class="vrow-t">{t(`home.values.${n}.t`)}</span>
               <span class="vrow-i" aria-hidden="true"></span>
             </button>
