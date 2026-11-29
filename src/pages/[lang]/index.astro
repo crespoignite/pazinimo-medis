@@ -47,19 +47,46 @@ import ClosingCta from '../../components/ClosingCta.astro';
     <div class="wrap">
       <h2 id="values" set:html={hl(t('home.values.title'))}></h2>
       {t('home.values.g1') && <h3 class="vals-h">{t('home.values.g1')}</h3>}
-      <div class="grid g2">
-        {[1, 2].map((n) => (
-          <div class="card p"><h3>{t(`home.values.${n}.t`)}</h3><p>{t(`home.values.${n}.d`)}</p></div>
-        ))}
-      </div>
-      {t('home.values.g2') && <h3 class="vals-h" style="margin-top:28px">{t('home.values.g2')}</h3>}
-      <div class="grid g3" style="margin-top:20px">
-        {[3, 4, 5].map((n) => (
-          <div class="card p"><h3>{t(`home.values.${n}.t`)}</h3><p>{t(`home.values.${n}.d`)}</p></div>
+      <div class="vstack" data-values>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <div class={`vrow v${n}`}>
+            <button type="button" class="vrow-h" id={`vh-${n}`} aria-expanded="false" aria-controls={`vp-${n}`}>
+              <span class="vrow-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+              <span class="vrow-t">{t(`home.values.${n}.t`)}</span>
+              <span class="vrow-i" aria-hidden="true"></span>
+            </button>
+            <div class="vrow-p" id={`vp-${n}`} role="region" aria-labelledby={`vh-${n}`}>
+              <div class="vrow-pi"><p>{t(`home.values.${n}.d`)}</p></div>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   </section>
+
+  <script>
+    // "What we stand for": rows open on hover (mouse), focus (keyboard) or tap (touch) and close when the pointer or focus leaves.
+    const rows = document.querySelectorAll<HTMLElement>('[data-values] .vrow');
+    const set = (row: HTMLElement, open: boolean) => {
+      row.classList.toggle('is-open', open);
+      row.querySelector('.vrow-h')?.setAttribute('aria-expanded', String(open));
+    };
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', () => { if (fine.matches) set(row, true); });
+      row.addEventListener('mouseleave', () => { if (fine.matches) set(row, false); });
+      // Only keyboard focus opens a row; a tap also focuses the button, and the click handler below handles that.
+      row.addEventListener('focusin', () => { if (row.querySelector('.vrow-h:focus-visible')) set(row, true); });
+      row.addEventListener('focusout', (e) => { if (!row.contains((e as FocusEvent).relatedTarget as Node)) set(row, false); });
+      row.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape') set(row, false); });
+      row.querySelector('.vrow-h')?.addEventListener('click', () => {
+        if (fine.matches) return;
+        const open = !row.classList.contains('is-open');
+        rows.forEach((r) => set(r, false));
+        set(row, open);
+      });
+    });
+  </script>
 
   <section class="section band-sky" aria-labelledby="stage">
     <div class="wrap">
