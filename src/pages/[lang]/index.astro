@@ -143,13 +143,27 @@ import ClosingCta from '../../components/ClosingCta.astro';
   </section>
 
   <section class="section" aria-labelledby="how">
-    <div class="wrap">
-      <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
-      {t('home.how.sub') && <p class="lead">{t('home.how.sub')}</p>}
-      <div class="grid g4">
-        {how.map(([k, h]) => <a class="card p" style="text-decoration:none" href={p(h.split('#')[0]) + (h.includes('#') ? '#' + h.split('#')[1] : '')}><h3>{t(`${k}.t`)}</h3><p>{t(`${k}.d`)}</p></a>)}
+    <div class="wrap progslider">
+      <div class="progslider-head">
+        <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
+        {t('home.how.sub') && <p class="lead">{t('home.how.sub')}</p>}
       </div>
-      <h3 style="margin-top:36px">{t('home.faq.title')}</h3>
+      <div class="progacc" data-progacc>
+        {how.map(([k], i) => (
+          <article class={`pa pa${i + 1}${i === 0 ? ' is-open' : ''}`}>
+            <button type="button" class="pa-trigger" aria-expanded={i === 0 ? 'true' : 'false'}>
+              <span class="pa-tab">{t(`${k}.t`)}</span>
+              <span class="pa-open">
+                <span class="pa-title">{t(`${k}.t`)}</span>
+                <span class="pa-desc">{t(`${k}.d`)}</span>
+              </span>
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 style="margin-top:48px">{t('home.faq.title')}</h3>
       <div class="grid g2">
         <div>
           <h3 style="color:var(--green-ink)">{t('home.faq.k')}</h3>
@@ -163,6 +177,25 @@ import ClosingCta from '../../components/ClosingCta.astro';
       <p style="margin-top:12px"><a class="link" href={p('faq')}>{t('cta.allFaq')}</a></p>
     </div>
   </section>
+
+  <script>
+    // "How we learn and grow" horizontal accordion: hover (mouse) or focus/click opens a panel; one stays open.
+    document.querySelectorAll<HTMLElement>('[data-progacc]').forEach((acc) => {
+      const panels = Array.from(acc.querySelectorAll<HTMLElement>('.pa'));
+      const fine = matchMedia('(hover: hover) and (pointer: fine)');
+      const open = (p: HTMLElement) => panels.forEach((x) => {
+        const on = x === p;
+        x.classList.toggle('is-open', on);
+        x.querySelector('.pa-trigger')?.setAttribute('aria-expanded', String(on));
+      });
+      panels.forEach((p) => {
+        const btn = p.querySelector<HTMLElement>('.pa-trigger');
+        p.addEventListener('mouseenter', () => { if (fine.matches) open(p); });
+        btn?.addEventListener('focus', () => open(p));
+        btn?.addEventListener('click', () => open(p));
+      });
+    });
+  </script>
 
   <JoinSteps lang={lang} />
 

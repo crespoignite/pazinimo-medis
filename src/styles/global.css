@@ -608,16 +608,17 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 /* "Programmes" horizontal accordion slider: left heading, palette-coloured panels that expand on hover/focus. */
 .progslider{display:grid;grid-template-columns:.72fr 2fr;gap:clamp(24px,4vw,56px);align-items:center}
 .progslider-head h2{max-width:16ch}
-.progacc{display:flex;gap:12px;min-height:clamp(300px,38vw,420px)}
+.progacc{display:flex;gap:12px;min-height:clamp(320px,40vw,470px)}
 .pa{flex:1 1 0;min-width:0;border-radius:16px;overflow:hidden;transition:flex-grow .55s cubic-bezier(.22,1,.36,1)}
 .pa.is-open{flex-grow:3.6}
 .pa1{--c:var(--cobalt);--on:#fff}
 .pa2{--c:var(--violet);--on:#fff}
 .pa3{--c:var(--teal);--on:var(--navy)}
+.pa4{--c:var(--sky);--on:var(--navy)}
 .pa-trigger{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;height:100%;background:var(--c);color:var(--on);cursor:pointer}
 .pa-trigger:focus-visible{outline:3px solid #fff;outline-offset:-7px}
-.pa-tab{position:absolute;inset:0;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);
-  font-family:var(--head);font-weight:700;font-size:clamp(1.05rem,1.5vw,1.35rem);letter-spacing:-.01em;transition:opacity .3s ease}
+.pa-tab{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(12px,1.5vw,20px) 2px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--head);font-weight:700;font-size:clamp(.92rem,1.15vw,1.12rem);letter-spacing:-.01em;line-height:1.12;text-align:center;white-space:normal;transition:opacity .3s ease}
 .pa.is-open .pa-tab{opacity:0;pointer-events:none}
 .pa-open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
   padding:clamp(22px,2.4vw,34px);opacity:0;transition:opacity .4s ease .12s}
