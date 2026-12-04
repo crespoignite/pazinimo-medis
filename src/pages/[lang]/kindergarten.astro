@@ -22,7 +22,6 @@ const p = (s: string) => localePath(lang, s);
       { src: '/photos/kindergarten-cars.jpg', alt: t('img.kg.cars'), pos: '50% 50%' },
       { src: '/photos/kindergarten-teacher-paint.jpg', alt: t('img.kg.teacher'), pos: '50% 40%' },
       { src: '/photos/kindergarten-painting-girl.jpg', alt: t('img.kg.paintgirl'), pos: '50% 45%' },
-      { src: '/photos/kindergarten-circle.jpg', alt: t('img.kg.circle'), pos: '50% 40%' },
     ]}>
       <p class="eyebrow">{t('nav.kindergarten')}</p>
       <h1>{t('kg.h1')}</h1>
@@ -45,7 +44,7 @@ const p = (s: string) => localePath(lang, s);
     <img class="corner-symbol" src="/brand/symbol-cobalt.png" alt="" aria-hidden="true" width="1400" height="1400" loading="lazy" />
 
     <div class="wrap split">
-      <Photo lang={lang} tone="k" ratio="4/3" src="/photos/kindergarten-teacher-paint.jpg" pos="45% 35%" alt={t('img.kg.teacher')} />
+      <Photo lang={lang} tone="k" ratio="4/3" src="/photos/kindergarten-circle.jpg" pos="50% 42%" alt={t('img.kg.circle')} />
       <div><h2 id="groups" set:html={hl(t('kg.groups.title'))}></h2><p class="lead">{t('kg.groups.body')}</p></div>
     </div>
   </section>
