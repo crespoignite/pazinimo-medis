@@ -285,10 +285,10 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .step.pic p{opacity:.92}
 .step.pic .pic-tag{position:absolute;top:16px;right:16px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .stage-card{position:relative;overflow:hidden}
-.stage-card>*:not(.rings){position:relative;z-index:1}
-.stage-card .rings{position:absolute;z-index:0;right:-80px;top:-80px;width:250px;height:250px;pointer-events:none}
+.stage-card>*:not(.stage-sym){position:relative;z-index:1}
+.stage-card .stage-sym{position:absolute;z-index:0;right:-64px;top:-64px;width:240px;height:auto;opacity:.6;pointer-events:none;user-select:none}
 .stage-card p{max-width:62%}
-@media (max-width:600px){.stage-card .rings{width:170px;height:170px;right:-55px;top:-55px}.stage-card p{max-width:68%}}
+@media (max-width:600px){.stage-card .stage-sym{width:160px;right:-48px;top:-48px}.stage-card p{max-width:68%}}
 #addr{scroll-margin-top:96px}
 
 /* benefits + documents */
@@ -654,7 +654,11 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .stage-card.s{background:var(--cobalt);color:#fff;border:0}
 .stage-card.k h3,.stage-card.k p{color:var(--navy)}
 .stage-card.s h3,.stage-card.s p{color:#fff}
-.stage-card.k .rings circle{stroke:rgba(10,27,91,.22)}
-.stage-card.s .rings circle{stroke:rgba(255,255,255,.32)}
 .stage-card.s .btn.ghost{color:#fff;border-color:#fff}
 .stage-card.k .btn.ghost{color:var(--navy);border-color:var(--navy)}
+
+/* Centered variant of the accordion slider: heading centered above, accordion spanning the section. */
+.progslider.progslider-stack{display:block}
+.progslider-stack .progslider-head{text-align:center;margin-bottom:clamp(24px,3vw,40px)}
+.progslider-stack .progslider-head h2{max-width:none}
+.progslider-stack .progslider-head .lead{max-width:62ch;margin-inline:auto}

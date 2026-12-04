@@ -1,7 +1,6 @@
 ---
 import { hl } from '../../i18n/hl';
 import FaqList from '../../components/FaqList.astro';
-import Rings from '../../components/Rings.astro';
 import Layout from '../../layouts/Layout.astro';
 import HeroCover from '../../components/HeroCover.astro';
 import Photo from '../../components/Photo.astro';
@@ -99,7 +98,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
       <h2 id="stage" set:html={hl(t('home.stage.title'))}></h2>
       <div class="grid g2">
         <div class="card k stage-card">
-          <Rings tone="k" />
+          <img class="stage-sym" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
           <h3>{t('home.stage.k.t')}</h3><p>{t('home.stage.k.d')}</p>
           <div class="cities">
             <a class="btn sm cobalt" href={p('kindergarten') + '#vilnius'} data-cta="home_k_vilnius">{t('home.city.vilnius')}</a>
@@ -108,7 +107,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
           </div>
         </div>
         <div class="card s stage-card">
-          <Rings tone="s" />
+          <img class="stage-sym" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
           <h3>{t('home.stage.s.t')}</h3><p>{t('home.stage.s.d')}</p>
           <div class="cities">
             <a class="btn sm teal" href={p('school') + '#vilnius'} data-cta="home_s_vilnius">{t('home.city.vilnius')}</a>
@@ -143,7 +142,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
   </section>
 
   <section class="section" aria-labelledby="how" data-reveal>
-    <div class="wrap progslider">
+    <div class="wrap progslider progslider-stack">
       <div class="progslider-head">
         <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
         {t('home.how.sub') && <p class="lead">{t('home.how.sub')}</p>}
