@@ -180,7 +180,7 @@ const en: Record<string, string> = {
   'sc.prog.1.t': 'Cambridge',
   'sc.prog.1.d': 'We belong to the Cambridge International Education network. First grade pupils at Kalinausko study three Cambridge Primary subjects alongside the national curriculum.',
   'sc.prog.2.t': 'Entrepreneurship',
-  'sc.prog.2.d': 'Junior Achievement and the Business Academy.',
+  'sc.prog.2.d': 'Junior Achievement helps children turn their ideas into real results. It is not a club but part of everyday learning in grades 0 to 10, building entrepreneurship and the competencies they will need for the future. The Business Academy adds to it.',
   'sc.prog.3.t': 'Discovery Lab',
   'sc.prog.3.d': 'In the Discovery Lab, pupils broaden their knowledge, develop creative and critical thinking, learn to collaborate, get to know themselves and boldly bring their ideas to life. The programme has three stages: the first is for forming the group and getting to know yourself and others, the second is for practical activities with professionals and lecturers from different fields, and the third is for teamwork on challenges and meetings with mentors.',
   'sc.voice.title': 'A student\'s voice',

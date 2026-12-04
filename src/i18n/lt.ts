@@ -176,7 +176,7 @@ const lt: Record<string, string> = {
   'sc.prog.1.t': 'Kembridžo programa',
   'sc.prog.1.d': 'Tarptautinio „Cambridge International Education“ tinklo programa. Numatyta nuo pirmos klasės derinti tris „Cambridge Primary“ dalykus su nacionaline ugdymo programa.',
   'sc.prog.2.t': 'Antreprenerystė',
-  'sc.prog.2.d': '„Junior Achievement“ veiklos ir „Verslumo akademija“.',
+  'sc.prog.2.d': '„Junior Achievement“ padeda vaikams idėjas paversti realiais rezultatais. Tai ne būrelis, o kasdienio ugdymo dalis 0–10 klasėse, stiprinanti antreprenerystę ir ateities kompetencijas. Veiklas papildo „Verslumo akademija“.',
   'sc.prog.3.t': 'Pažinimo laboratorija',
   'sc.prog.3.d': 'Pažinimo laboratorijoje mokiniai plečia savo žinias, ugdo kūrybinį bei kritinį mąstymą, mokosi bendradarbiauti, pažinti save ir drąsiai realizuoti savo idėjas. Programą sudaro trys etapai: pirmasis skirtas grupės formavimui, savęs ir kitų pažinimui, antrasis – praktinėms veikloms su įvairių sričių profesionalais ir lektoriais, trečiasis – darbui grupėje sprendžiant iššūkius ir susitikimams su mentoriais.',
   'sc.price.title': 'Ugdymo kaina ir įskaičiuotos paslaugos',
