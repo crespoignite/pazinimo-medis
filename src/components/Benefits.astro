@@ -2,12 +2,15 @@
 import { useT, type Lang } from '../i18n';
 const { lang, stage } = Astro.props as { lang: Lang; stage: 'k' | 's' };
 const t = useT(lang);
+// Top three extra benefits per stage. Insurance (ben.k.4) and small classes (ben.s.1) are intentionally left out of the list; insurance is shown as the footnote below.
+const idx = stage === 'k' ? [1, 2, 3] : [2, 3, 4];
 ---
 <div class="faq benefits" style={`--accent:var(--${stage === 'k' ? 'green' : 'blue'})`}>
-  {[1, 2, 3, 4].map((n) => (
+  {idx.map((n) => (
     <details>
       <summary>{t(`ben.${stage}.${n}.t`)}</summary>
       <div class="ans"><p>{t(`ben.${stage}.${n}.d`)}</p></div>
     </details>
   ))}
+  <p class="campus-note benefits-note">{t('ben.note')}</p>
 </div>

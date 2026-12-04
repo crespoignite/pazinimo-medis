@@ -50,7 +50,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
       <h2 id="values" set:html={hl(t('home.values.title'))}></h2>
       {t('home.values.g1') && <h3 class="vals-h">{t('home.values.g1')}</h3>}
       <div class="vstack" data-values>
-        {[1, 2, 3, 4, 5].map((n) => (
+        {[5, 3, 1, 4, 2].map((c, idx) => { const n = idx + 1; return (
           <div class={`vrow v${n}`}>
             <button type="button" class="vrow-h" id={`vh-${n}`} aria-expanded="false" aria-controls={`vp-${n}`}>
               <span class="vrow-n" aria-hidden="true">
@@ -58,14 +58,14 @@ import ClosingCta from '../../components/ClosingCta.astro';
                   {[25, 19.5, 14].map((r, i) => <circle cx="28" cy="28" r={r} pathLength="100" stroke-dasharray={`${76 - i * 6} ${24 + i * 6}`} transform={`rotate(${valRot[n - 1][i]} 28 28)`} />)}
                 </g></svg><i>{n}</i>
               </span>
-              <span class="vrow-t">{t(`home.values.${n}.t`)}</span>
+              <span class="vrow-t">{t(`home.values.${c}.t`)}</span>
               <span class="vrow-i" aria-hidden="true"></span>
             </button>
             <div class="vrow-p" id={`vp-${n}`} role="region" aria-labelledby={`vh-${n}`}>
-              <div class="vrow-pi"><p>{t(`home.values.${n}.d`)}</p></div>
+              <div class="vrow-pi"><p>{t(`home.values.${c}.d`)}</p></div>
             </div>
           </div>
-        ))}
+        );})}
       </div>
     </div>
   </section>
@@ -137,7 +137,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
           {showBenefits && <Benefits lang={lang} stage="s" />}
         </div>
       </div>
-      <p style="margin-top:20px"><a class="btn" href={p('pricing')}>{t('cta.seePricing')}</a></p>
+      <p style="margin-top:20px"><a class="btn" href={p('pricing')}>{t('home.pricing.cta')}</a></p>
     </div>
   </section>
 
