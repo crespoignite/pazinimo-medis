@@ -673,3 +673,17 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .progacc-photos .pa-open{background:linear-gradient(180deg,rgba(10,27,91,0) 32%,rgba(10,27,91,.74) 100%)}
 .progacc-photos .pa.is-open .pa-title,.progacc-photos .pa.is-open .pa-desc{color:#fff}
 @media (prefers-reduced-motion:reduce){.progacc-photos .pa-photo{transition:opacity .3s ease}}
+
+/* "How a day and a year work" — cobalt section, legible on blue */
+.how-sec{background:var(--cobalt);color:#fff}
+.how-sec .lead{color:#dbe7ff}
+.how-sec h3{color:#fff}
+.how-sec .mark{background:var(--sky);color:var(--navy)}
+.how-sec .mark.v{background:var(--violet);color:#fff}
+.how-sec .mark.t{background:var(--teal);color:var(--navy)}
+.how-sec .pa1{--c:var(--teal);--on:var(--navy)}
+.how-sec .pa2{--c:var(--violet);--on:#fff}
+.how-sec .pa3{--c:var(--sky);--on:var(--navy)}
+.how-sec .pa4{--c:var(--ice);--on:var(--navy)}
+.how-sec .link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+.how-sec .faq .link{color:var(--accent-ink);text-decoration-color:currentColor}

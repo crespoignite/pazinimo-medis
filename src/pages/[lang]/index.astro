@@ -142,7 +142,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
     </div>
   </section>
 
-  <section class="section" aria-labelledby="how" data-reveal>
+  <section class="section how-sec" aria-labelledby="how" data-reveal>
     <div class="wrap progslider progslider-stack">
       <div class="progslider-head">
         <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
@@ -167,11 +167,11 @@ import ClosingCta from '../../components/ClosingCta.astro';
       <h3 style="margin-top:48px">{t('home.faq.title')}</h3>
       <div class="grid g2">
         <div>
-          <h3 style="color:var(--green-ink)">{t('home.faq.k')}</h3>
+          <h3 style="color:var(--teal)">{t('home.faq.k')}</h3>
           <FaqList lang={lang} items={topFaqs('k')} short />
         </div>
         <div>
-          <h3 style="color:var(--blue-ink)">{t('home.faq.s')}</h3>
+          <h3 style="color:var(--ice)">{t('home.faq.s')}</h3>
           <FaqList lang={lang} items={topFaqs('s')} short />
         </div>
       </div>
