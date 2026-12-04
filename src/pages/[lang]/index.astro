@@ -18,6 +18,7 @@ const p = (s: string) => localePath(lang, s);
 const showBenefits = has(lang, 'ben.k.1.t');
 const valRot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60], [220, 340, 100]];
 const how = [['home.how.1', 'about/methodologies'], ['home.how.2', 'about/programs'], ['home.how.3', 'faq#k-meals'], ['home.how.4', 'faq#s-class-size']];
+const howPhotos = ['/photos/how-self.jpg', '/photos/how-programmes.jpg', '/photos/how-food.jpg', '/photos/how-small.jpg'];
 const heroSlides = [
   { src: '/photos/kindergarten-hands-up.jpg', alt: t('img.kg.hands'), pos: '50% 45%' },
   { src: '/photos/school-drum.jpg', alt: t('img.sc.drum'), pos: '50% 40%' },
@@ -147,10 +148,11 @@ import ClosingCta from '../../components/ClosingCta.astro';
         <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
         {t('home.how.sub') && <p class="lead">{t('home.how.sub')}</p>}
       </div>
-      <div class="progacc" data-progacc>
+      <div class="progacc progacc-photos" data-progacc>
         {how.map(([k], i) => (
           <article class={`pa pa${i + 1}${i === 0 ? ' is-open' : ''}`}>
             <button type="button" class="pa-trigger" aria-expanded={i === 0 ? 'true' : 'false'}>
+              <img class="pa-photo" src={howPhotos[i]} alt="" aria-hidden="true" loading="lazy" width="1280" height="853" />
               <span class="pa-tab">{t(`${k}.t`)}</span>
               <span class="pa-open">
                 <span class="pa-title">{t(`${k}.t`)}</span>
