@@ -183,6 +183,8 @@ table.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .item details summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .campus-note{color:var(--ink-soft);font-size:.92rem}
+.num-star{font-size:.42em;vertical-align:super;margin-left:3px;font-weight:600;color:var(--ink-soft)}
+.price-note{margin-top:18px}
 
 /* forms */
 .form{max-width:640px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,36px)}

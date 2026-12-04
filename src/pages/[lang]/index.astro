@@ -127,16 +127,17 @@ import ClosingCta from '../../components/ClosingCta.astro';
       <p class="lead">{t('home.pricing.sub')}</p>
       <div class="grid g2">
         <div class="stage-col">
-          <a class="card k" href={p('pricing') + '#kindergarten'} style="text-decoration:none;display:block"><h3>{t('pr.tab.k')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.kindergarten })}</p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
+          <a class="card k" href={p('pricing') + '#kindergarten'} style="text-decoration:none;display:block"><h3>{t('pr.tab.k')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.kindergarten })}<sup class="num-star">*</sup></p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
           {showBenefits && <h3 class="ben-h" style="color:var(--green-ink)">{t('home.benefits.k')}</h3>}
           {showBenefits && <Benefits lang={lang} stage="k" />}
         </div>
         <div class="stage-col">
-          <a class="card s" href={p('pricing') + '#school'} style="text-decoration:none;display:block"><h3>{t('pr.tab.s')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.school })}</p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
+          <a class="card s" href={p('pricing') + '#school'} style="text-decoration:none;display:block"><h3>{t('pr.tab.s')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.school })}<sup class="num-star">*</sup></p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
           {showBenefits && <h3 class="ben-h" style="color:var(--blue-ink)">{t('home.benefits.s')}</h3>}
           {showBenefits && <Benefits lang={lang} stage="s" />}
         </div>
       </div>
+      {showBenefits && <p class="campus-note price-note">{t('ben.note')}</p>}
       <p style="margin-top:20px"><a class="btn" href={p('pricing')}>{t('home.pricing.cta')}</a></p>
     </div>
   </section>
