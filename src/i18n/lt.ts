@@ -173,6 +173,7 @@ const lt: Record<string, string> = {
   'sc.teacher.body': 'Klasės nedidelės, todėl mokytojai gali geriau pažinti kiekvieną vaiką, stebėti jo individualią pažangą ir anksčiau pastebėti mokymosi sunkumus.',
   'sc.prog.title': 'Programos vaiko gebėjimams ugdyti',
   'img.sc.lab': 'Mokiniai tiria mėginį pro mikroskopą',
+  'img.sc.teacherGroup': 'Mokytojas ir mokiniai dirba kartu prie stalo',
   'sc.prog.1.t': 'Kembridžo programa',
   'sc.prog.1.d': 'Tarptautinio „Cambridge International Education“ tinklo programa. Numatyta nuo pirmos klasės derinti tris „Cambridge Primary“ dalykus su nacionaline ugdymo programa.',
   'sc.prog.2.t': 'Antreprenerystė',

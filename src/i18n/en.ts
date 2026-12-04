@@ -177,6 +177,7 @@ const en: Record<string, string> = {
   'sc.teacher.body': 'Classes are small, so teachers know each student, follow individual progress and notice difficulties sooner.',
   'sc.prog.title': "Programs to hone your child's skills",
   'img.sc.lab': 'Pupils examining a sample through a microscope',
+  'img.sc.teacherGroup': 'A teacher and students working together around a table',
   'sc.prog.1.t': 'Cambridge',
   'sc.prog.1.d': 'We belong to the Cambridge International Education network. First grade pupils at Kalinausko study three Cambridge Primary subjects alongside the national curriculum.',
   'sc.prog.2.t': 'Entrepreneurship',
