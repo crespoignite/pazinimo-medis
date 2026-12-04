@@ -404,9 +404,9 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .vrow.v3{--c:var(--teal);--on:var(--navy);--r1:var(--navy);--r2:var(--cobalt);--r3:#fff}
 .vrow.v4{--c:var(--sky);--on:var(--navy);--r1:var(--navy);--r2:#fff;--r3:var(--cobalt)}
 .vrow.v5{--c:var(--navy);--r1:#fff;--r2:var(--sky);--r3:var(--teal)}
-.vrow-h{display:flex;align-items:center;gap:clamp(12px,2vw,24px);width:100%;padding:clamp(16px,2.4vw,26px) clamp(16px,3vw,32px);background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vrow-h{display:flex;align-items:center;gap:clamp(12px,2vw,24px);width:100%;padding:clamp(7px,1.1vw,12px) clamp(16px,3vw,32px);background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .vrow-h:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:inset 0 0 0 6px var(--navy)}
-.vrow-n{position:relative;display:grid;place-items:center;width:56px;height:56px;flex:none}
+.vrow-n{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none}
 .vrow-n svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .vrow-n i{font:600 1.0625rem/1 var(--head);font-style:normal;color:currentColor;font-variant-numeric:tabular-nums}
 .vrow-n circle:nth-child(1){stroke:var(--r1)}
@@ -418,7 +418,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .vrow-i{width:14px;height:14px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .45s ease;flex:none}
 .vrow-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1);background:linear-gradient(180deg,var(--c) 0%,#000 100%);color:#fff}
 .vrow-pi{overflow:hidden;min-height:0}
-.vrow-pi p{margin:0;max-width:62ch;padding:clamp(34px,5vw,56px) clamp(16px,3vw,32px) clamp(18px,2.6vw,28px) calc(clamp(16px,3vw,32px) + 56px + clamp(12px,2vw,24px));font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.55;opacity:0;transform:translateY(8px);transition:opacity .35s ease .08s,transform .45s ease .08s}
+.vrow-pi p{margin:0;max-width:62ch;padding:clamp(34px,5vw,56px) clamp(16px,3vw,32px) clamp(18px,2.6vw,28px) calc(clamp(16px,3vw,32px) + 40px + clamp(12px,2vw,24px));font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.55;opacity:0;transform:translateY(8px);transition:opacity .35s ease .08s,transform .45s ease .08s}
 .vrow.is-open .vrow-p{grid-template-rows:1fr}
 .vrow.is-open .vrow-pi p{opacity:1;transform:none}
 .vrow.is-open .vrow-i{transform:rotate(-135deg) translate(-2px,-2px)}
@@ -426,7 +426,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 /* Rows stay stacked but open sideways whenever the list is wide enough (a phone-width list opens downward instead). A closed row is a bar; it grows to full width and the colour fades to black from left to right. */
 .vstack{container-type:inline-size}
 @container (min-width:480px){
-  .vrow{--w:42cqw;display:flex;width:var(--w);min-height:92px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .vrow{--w:42cqw;display:flex;width:var(--w);min-height:56px;transition:width .6s cubic-bezier(.22,1,.36,1)}
   .vrow-h{flex:0 0 var(--w);width:var(--w)}
   .vrow .vrow-i,.vrow.is-open .vrow-i{transform:rotate(-45deg)}
   .vrow-p{display:block;flex:1;min-width:0;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#000) 25%,#000 90%);transition:none}
@@ -448,7 +448,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
   .vrow-t{font-size:1rem}
 }
 @container (min-width:900px){
-  .vrow{--w:46cqw;min-height:clamp(92px,7.5vw,112px)}
+  .vrow{--w:46cqw;min-height:clamp(55px,4.4vw,68px)}
 }
 
 /* Signature device from the 2026 identity: headline words on solid colour tags */
