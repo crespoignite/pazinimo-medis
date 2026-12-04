@@ -44,7 +44,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
     </HeroCover>
   </section>
 
-  <section class="section values-sec" aria-labelledby="values">
+  <section class="section values-sec" aria-labelledby="values" data-reveal>
     <img class="vsec-sym" src="/brand/symbol-cobalt.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
     <div class="wrap">
       <h2 id="values" set:html={hl(t('home.values.title'))}></h2>
@@ -94,7 +94,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
     });
   </script>
 
-  <section class="section band-sky" aria-labelledby="stage">
+  <section class="section band-sky" aria-labelledby="stage" data-reveal>
     <div class="wrap">
       <h2 id="stage" set:html={hl(t('home.stage.title'))}></h2>
       <div class="grid g2">
@@ -121,7 +121,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
     </div>
   </section>
 
-  <section class="section band-peach" aria-labelledby="price">
+  <section class="section band-peach" aria-labelledby="price" data-reveal>
     <div class="wrap">
       <h2 id="price" set:html={hl(t('home.pricing.title'))}></h2>
       <p class="lead">{t('home.pricing.sub')}</p>
@@ -142,7 +142,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
     </div>
   </section>
 
-  <section class="section" aria-labelledby="how">
+  <section class="section" aria-labelledby="how" data-reveal>
     <div class="wrap progslider">
       <div class="progslider-head">
         <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
@@ -199,7 +199,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
 
   <JoinSteps lang={lang} />
 
-  <section class="section" aria-labelledby="quotes">
+  <section class="section" aria-labelledby="quotes" data-reveal>
     <div class="wrap">
       <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
       {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
@@ -218,3 +218,4 @@ import ClosingCta from '../../components/ClosingCta.astro';
   <ClosingCta lang={lang} />
 </Layout>
 <script>import '../../scripts/home-motion.ts';</script>
+<script>import '../../scripts/section-reveal.ts';</script>
