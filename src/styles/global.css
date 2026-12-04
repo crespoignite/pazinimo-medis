@@ -391,8 +391,10 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 /* Cropped brand symbol filling the empty right side of "What we stand for". The accordion sits above it, so an opening row covers it. */
 .values-sec{position:relative;overflow:hidden}
 .values-sec .wrap{position:relative;z-index:1}
-.vsec-sym{position:absolute;z-index:0;top:50%;right:clamp(-120px,-5vw,-40px);transform:translateY(-50%);width:min(44vw,560px);height:auto;opacity:.2;pointer-events:none;user-select:none}
-@media (max-width:720px){.vsec-sym{display:none}}
+.vsec-photo{position:absolute;z-index:0;inset:0 0 0 auto;right:0;width:60%;height:100%;object-fit:cover;object-position:50% 40%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%);mask-image:linear-gradient(to right,transparent 0,#000 42%);
+  pointer-events:none;user-select:none}
+@media (max-width:720px){.vsec-photo{display:none}}
 
 /* Home: "What we stand for" as a vertical accordion. Each row opens on hover or focus (tap on touch screens) and fades from its colour to black. */
 .vstack{display:flex;flex-direction:column;gap:10px;margin-top:8px}
