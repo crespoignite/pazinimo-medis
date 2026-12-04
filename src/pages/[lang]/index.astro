@@ -44,7 +44,8 @@ import ClosingCta from '../../components/ClosingCta.astro';
     </HeroCover>
   </section>
 
-  <section class="section" aria-labelledby="values">
+  <section class="section values-sec" aria-labelledby="values">
+    <img class="vsec-sym" src="/brand/symbol-cobalt.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
     <div class="wrap">
       <h2 id="values" set:html={hl(t('home.values.title'))}></h2>
       {t('home.values.g1') && <h3 class="vals-h">{t('home.values.g1')}</h3>}
