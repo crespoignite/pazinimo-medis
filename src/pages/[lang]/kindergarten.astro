@@ -34,8 +34,13 @@ const p = (s: string) => localePath(lang, s);
   <section class="section alt" aria-labelledby="day">
     <div class="wrap">
       <h2 id="day" set:html={hl(t('kg.day.title'))}></h2>
-      <div class="grid g4">
-        {[1, 2, 3, 4].map((n) => <div class="card k"><h3>{t(`kg.day.${n}.t`)}</h3><p>{t(`kg.day.${n}.d`)}</p></div>)}
+      <div class="grid g4 stagecards" data-stagecards>
+        {[1, 2, 3, 4].map((n) => (
+          <div class={`card sg${n}`}>
+            <h3>{t(`kg.day.${n}.t`)}</h3>
+            <div class="sc-body"><p>{t(`kg.day.${n}.d`)}</p></div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -52,9 +57,17 @@ const p = (s: string) => localePath(lang, s);
   <section class="section alt" aria-labelledby="inc">
     <div class="wrap">
       <h2 id="inc" set:html={hl(t('kg.inc.title'))}></h2>
-      <div class="grid g3">
-        {[1, 2].map((n) => <div class="card k"><h3>{t(`kg.inc.${n}.t`)}</h3><p>{t(`kg.inc.${n}.d`)}</p></div>)}
-        <div class="card k"><h3>{t('kg.adapt.title')}</h3><p>{t('kg.adapt.body')}</p></div>
+      <div class="grid g3 stagecards" data-stagecards>
+        {[1, 2].map((n) => (
+          <div class={`card sg${n}`}>
+            <h3>{t(`kg.inc.${n}.t`)}</h3>
+            <div class="sc-body"><p>{t(`kg.inc.${n}.d`)}</p></div>
+          </div>
+        ))}
+        <div class="card sg3">
+          <h3>{t('kg.adapt.title')}</h3>
+          <div class="sc-body"><p>{t('kg.adapt.body')}</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -92,4 +105,19 @@ const p = (s: string) => localePath(lang, s);
     </div>
   </section>
 
+  <script>
+    // Stage-style cards: staggered upward reveal on scroll (reduced motion shows them in place).
+    const sgCards = document.querySelectorAll<HTMLElement>('[data-stagecards] .card');
+    if (sgCards.length) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sgCards.forEach((c) => c.classList.add('in'));
+      } else {
+        sgCards.forEach((c, i) => (c.style.transitionDelay = `${(i % 4) * 90}ms`));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.2 });
+        sgCards.forEach((c) => io.observe(c));
+      }
+    }
+  </script>
 </Layout>

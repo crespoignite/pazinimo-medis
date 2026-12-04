@@ -636,3 +636,14 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
   .pa-desc{max-height:none;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){.pa,.pa-tab,.pa-open{transition:none}}
+
+/* Collapse stage/day/included cards to the title; reveal the rest on hover (desktop). Touch devices show the full text. */
+.stagecards{align-items:start}
+.stagecards .card{display:flex;flex-direction:column}
+.stagecards .card h3{margin:0}
+@media (hover:hover) and (pointer:fine){
+  .stagecards .sc-body{max-height:0;opacity:0;overflow:hidden;margin-top:0;
+    transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,margin-top .5s cubic-bezier(.22,1,.36,1)}
+  .stagecards .card:hover .sc-body,.stagecards .card:focus-within .sc-body{max-height:600px;opacity:1;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.stagecards .sc-body{transition:none}}

@@ -38,8 +38,22 @@ import BrandArcs from '../../components/BrandArcs.astro';
     <div class="wrap">
       <h2 id="stages" set:html={hl(t('sc.stages.title'))}></h2>
       <div class="grid g4 stagecards" data-stagecards>
-        {[1, 2, 3].map((n) => <div class={`card s sg${n}`}><h3>{t(`sc.st.${n}.t`)}</h3><p>{t(`sc.st.${n}.d`)}</p>{t(`sc.st.${n}.x`) && <p class="campus-note">{t(`sc.st.${n}.x`)}</p>}</div>)}
-        <div class="card s sg4"><h3>{t('sc.st.4.t')}</h3><p>{t('sc.after.d')}</p><a class="link" href={p('about/programs')}>{t('nav.programs')}</a></div>
+        {[1, 2, 3].map((n) => (
+          <div class={`card s sg${n}`}>
+            <h3>{t(`sc.st.${n}.t`)}</h3>
+            <div class="sc-body">
+              <p>{t(`sc.st.${n}.d`)}</p>
+              {t(`sc.st.${n}.x`) && <p class="campus-note">{t(`sc.st.${n}.x`)}</p>}
+            </div>
+          </div>
+        ))}
+        <div class="card s sg4">
+          <h3>{t('sc.st.4.t')}</h3>
+          <div class="sc-body">
+            <p>{t('sc.after.d')}</p>
+            <a class="link" href={p('about/programs')}>{t('nav.programs')}</a>
+          </div>
+        </div>
       </div>
       <p class="campus-note" style="margin-top:14px">{t('sc.stages.note')}</p>
     </div>
