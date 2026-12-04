@@ -597,7 +597,7 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .stagecards .sg3{--c:var(--teal);--on:var(--navy)}
 .stagecards .sg4{--c:var(--sky);--on:var(--navy)}
 .stagecards .card{position:relative;overflow:hidden;border:0;color:var(--on);
-  background:linear-gradient(180deg,var(--c) 0%,var(--c) 85%,#fff 100%);
+  background:var(--c);
   opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
 .stagecards .card.in{opacity:1;transform:none}
 .stagecards .card h3{color:var(--on)}
