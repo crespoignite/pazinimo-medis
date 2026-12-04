@@ -687,3 +687,5 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .how-sec .pa4{--c:var(--ice);--on:var(--navy)}
 .how-sec .link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
 .how-sec .faq .link{color:var(--accent-ink);text-decoration-color:currentColor}
+.how-sec .faq summary{color:var(--ink)}
+.how-sec .faq .ans{color:var(--ink-soft)}
