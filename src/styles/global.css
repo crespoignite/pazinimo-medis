@@ -431,7 +431,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
   .vrow .vrow-i,.vrow.is-open .vrow-i{transform:rotate(-45deg)}
   .vrow-p{display:block;flex:1;min-width:0;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#000) 25%,#000 90%);transition:none}
   .vrow-pi{height:100%;display:flex;align-items:center}
-  .vrow-pi p{flex:none;width:calc(100cqw - var(--w));max-width:none;box-sizing:border-box;padding:14px clamp(16px,2.6vw,36px) 14px max(clamp(16px,2.6vw,36px),8cqw);font-size:clamp(.92rem,1.4vw,1.15rem);transform:translateX(-14px);transition:opacity .35s ease .15s,transform .5s ease .15s}
+  .vrow-pi p{flex:none;width:calc(100cqw - var(--w));max-width:none;box-sizing:border-box;padding:8px clamp(16px,2.6vw,36px);font-size:clamp(.82rem,1.1vw,.95rem);line-height:1.32;transform:translateX(-14px);transition:opacity .35s ease .15s,transform .5s ease .15s}
   .vrow.is-open{width:100%}
   .vrow.is-open .vrow-pi p{opacity:1;transform:none}
   @media (hover:hover){
