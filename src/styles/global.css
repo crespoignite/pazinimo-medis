@@ -591,14 +591,16 @@ body.tone-teal .bare-top,body.tone-cobalt .bare-top{padding:30px 0 10px}
 body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shadow:0 34px 70px -34px rgba(10,27,91,.5)}
 .form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px var(--ice-pale)}
 
-/* School "stages and extracurricular activities": per-stage palette colour fading to white, with a staggered upward reveal. */
-.stagecards .sg1{--c:var(--cobalt)}
-.stagecards .sg2{--c:var(--violet)}
-.stagecards .sg3{--c:var(--teal)}
-.stagecards .sg4{--c:var(--sky)}
-.stagecards .card{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);border-top:5px solid var(--c);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#fff) 0%,#fff 58%);
+/* School "stages and extracurricular activities": each box is mostly its palette colour with a short fade to white at the base (~15%), plus a staggered upward reveal. */
+.stagecards .sg1{--c:var(--cobalt);--on:#fff}
+.stagecards .sg2{--c:var(--violet);--on:#fff}
+.stagecards .sg3{--c:var(--teal);--on:var(--navy)}
+.stagecards .sg4{--c:var(--sky);--on:var(--navy)}
+.stagecards .card{position:relative;overflow:hidden;border:0;color:var(--on);
+  background:linear-gradient(180deg,var(--c) 0%,var(--c) 85%,#fff 100%);
   opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
 .stagecards .card.in{opacity:1;transform:none}
-.stagecards .card h3{color:var(--navy)}
+.stagecards .card h3{color:var(--on)}
+.stagecards .card p,.stagecards .card .campus-note{color:var(--on);opacity:.92}
+.stagecards .card .link{color:var(--on);border-bottom-color:currentColor}
 @media (prefers-reduced-motion:reduce){.stagecards .card{opacity:1;transform:none;transition:none}}
