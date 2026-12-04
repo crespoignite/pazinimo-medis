@@ -648,3 +648,13 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
   .stagecards .card:hover .sc-body,.stagecards .card:focus-within .sc-body{max-height:600px;opacity:1;margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){.stagecards .sc-body{transition:none}}
+
+/* Homepage "Where does your child begin?" cards as solid colour blocks (kindergarten teal, school cobalt). */
+.stage-card.k{background:var(--teal);color:var(--navy);border:0}
+.stage-card.s{background:var(--cobalt);color:#fff;border:0}
+.stage-card.k h3,.stage-card.k p{color:var(--navy)}
+.stage-card.s h3,.stage-card.s p{color:#fff}
+.stage-card.k .rings circle{stroke:rgba(10,27,91,.22)}
+.stage-card.s .rings circle{stroke:rgba(255,255,255,.32)}
+.stage-card.s .btn.ghost{color:#fff;border-color:#fff}
+.stage-card.k .btn.ghost{color:var(--navy);border-color:var(--navy)}
