@@ -553,10 +553,11 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .cclose .contact{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--cx-muted);margin:0}
 .cclose .contact b{color:#fff;user-select:all;font-variant-numeric:tabular-nums}
 .cclose .contact a{color:inherit;text-decoration:none}
-/* Closing poster: white concentric brand rings behind the content */
-.cclose-rings{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.cclose-rings svg{position:absolute;top:-24%;left:6%;width:min(92%,1150px);height:auto;aspect-ratio:1;opacity:.5}
-@media (max-width:860px){.cclose-rings svg{top:-8%;left:-14%;width:150%}}
+/* Closing poster: brand fingerprint rings, large and spilling out of the frame */
+.cclose-rings{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:#fff}
+.cclose-rings .brand-rings{position:absolute;top:-34%;left:44%;width:min(82%,1200px);aspect-ratio:1;opacity:.5}
+.cclose-rings .brand-rings svg{width:100%;height:100%;display:block}
+@media (max-width:860px){.cclose-rings .brand-rings{top:-8%;left:6%;width:150%}}
 /* Closing slogan as stacked colour blocks (same device as the hero) */
 .cclose .slogan.hero-blocks{max-width:none;letter-spacing:-.02em}
 .cclose-logo{display:block;width:clamp(170px,16vw,230px);height:auto;margin-top:clamp(24px,4vw,56px)}
@@ -697,6 +698,20 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 /* Campaign banner moved below the hero on the homepage — white space before and after */
 .camp-below-hero{padding:clamp(28px,4vw,52px) 0}
 .camp-below-hero .campbar{padding:0}
+
+/* Hero headline as stacked over-imposed colour blocks (sky, violet, teal) */
+.hero-blocks{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(5px,.6vw,9px);margin:0 0 .55em}
+.hero-blocks .hb{display:inline-block;width:auto;color:#fff;padding:.07em .34em .13em;line-height:1.05;text-wrap:balance}
+.hero-blocks .hb0{background:var(--sky)}
+.hero-blocks .hb1{background:var(--violet)}
+.hero-blocks .hb2{background:color-mix(in srgb,var(--teal) 88%,#00303a)}
+
+/* Hero: brand fingerprint rings drawn around the photo subject (homepage) */
+.hero-rings{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;clip-path:inset(0 0 0 41%);color:#fff}
+.hero-rings .brand-rings{position:absolute;top:52%;left:66%;width:min(118%,1320px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.92}
+.hero-rings .brand-rings svg{width:100%;height:100%;display:block}
+@media (max-width:860px){.hero-rings{clip-path:none}.hero-rings .brand-rings{left:60%;width:150%}}
+.brand-rings circle,.brand-rings path{vector-effect:non-scaling-stroke;stroke-width:1.8px}
 
 /* Hero headline as stacked over-imposed colour blocks (sky, violet, teal) */
 .hero-blocks{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(5px,.6vw,9px);margin:0 0 .55em}

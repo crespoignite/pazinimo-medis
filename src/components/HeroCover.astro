@@ -1,5 +1,6 @@
 ---
 import { useT, type Lang } from '../i18n';
+import BrandRings from './BrandRings.astro';
 export interface Slide { src: string; alt: string; pos?: string; href?: string; cap?: string }
 const { lang, slides, stage = '', rings = false } = Astro.props as { lang: Lang; slides: Slide[]; stage?: 'k' | 's' | ''; rings?: boolean };
 const t = useT(lang);
@@ -15,14 +16,7 @@ const multi = slides.length > 1;
     ))}
   </div>
   <div class="hc-fade" aria-hidden="true"></div>
-  {rings && (
-    <div class="hero-rings" aria-hidden="true">
-      <svg viewBox="0 0 1000 1000" fill="none" stroke="#fff" stroke-width="2.4" vector-effect="non-scaling-stroke">
-        <circle cx="140" cy="500" r="470"/>
-        <circle cx="140" cy="500" r="385"/>
-      </svg>
-    </div>
-  )}
+  {rings && <div class="hero-rings"><BrandRings /></div>}
   <div class="hc-copy"><slot /></div>
   {multi && (
     <div class="hc-ctl">
