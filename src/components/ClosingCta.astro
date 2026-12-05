@@ -2,13 +2,12 @@
 // Ported from the concept: the closing poster with the drifting arcs and the call to action.
 import { useT, localePath, type Lang } from '../i18n';
 import { site } from '../data/site';
-import BrandRings from './BrandRings.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 ---
 <section class="cclose cx cx-cobalt" id="closing" aria-labelledby="h-close" data-reveal>
-  <div class="cclose-rings"><BrandRings /></div>
+  <div class="cclose-rings" aria-hidden="true"><img src="/brand/symbol-white.png" alt="" width="1400" height="1400" loading="lazy" /></div>
   <div class="wrap">
     <h2 class="slogan hero-blocks" id="h-close" aria-label={t('site.slogan')}>
       {t('close.sloganBlocks').split('|').map((line, i) => (
