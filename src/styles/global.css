@@ -303,12 +303,14 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .pic{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
 
 /* full-width hero cover: white fades to the photo, left to right */
-.hero-cover{position:relative;overflow:hidden;background:var(--ice);border-radius:var(--radius);box-shadow:var(--shadow);min-height:clamp(480px,46vw,620px);display:flex;align-items:center}
+.hero-cover{--hc-rgb:151,189,251;position:relative;overflow:hidden;background:rgb(var(--hc-rgb));border-radius:var(--radius);box-shadow:var(--shadow);min-height:clamp(480px,46vw,620px);display:flex;align-items:center}
+.hero-cover.k{--hc-rgb:0,191,191}
+.hero-cover.s{--hc-rgb:0,69,182}
 .hc-media{position:absolute;top:0;bottom:0;right:0;width:72%}
 .hc-slide{margin:0;position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .hc-slide[data-active="true"]{opacity:1}
 .hc-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.hc-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#97bdfb 0%,#97bdfb 33%,rgba(151,189,251,.9) 41%,rgba(151,189,251,.5) 51%,rgba(151,189,251,0) 68%)}
+.hc-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(var(--hc-rgb)) 0%,rgb(var(--hc-rgb)) 33%,rgba(var(--hc-rgb),.9) 41%,rgba(var(--hc-rgb),.5) 51%,rgba(var(--hc-rgb),0) 68%)}
 .hc-copy{position:relative;z-index:2;padding:clamp(32px,5vw,64px) clamp(22px,4vw,56px) clamp(52px,5vw,72px)}
 .hc-copy>*{max-width:min(36rem,52%)}
 .hc-copy h1{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.08}
@@ -325,7 +327,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
   .hc-ctl{top:auto;bottom:10px;right:10px}
   .hc-copy{order:1;padding-bottom:12px}
   .hc-copy>*{max-width:none}
-  .hc-fade{inset:auto 0 0 0;height:300px;background:linear-gradient(180deg,#97bdfb 0%,rgba(151,189,251,0) 35%)}
+  .hc-fade{inset:auto 0 0 0;height:300px;background:linear-gradient(180deg,rgb(var(--hc-rgb)) 0%,rgba(var(--hc-rgb),0) 35%)}
   .hc-dots{position:absolute;right:0;left:0;bottom:18px;z-index:4;display:flex;gap:8px;justify-content:center}
   .hc-cap{bottom:44px}
 }
@@ -724,3 +726,13 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .hero-rings{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;clip-path:inset(0 0 0 43%)}
 .hero-rings svg{position:absolute;top:50%;left:-6%;height:300%;width:auto;transform:translateY(-50%);opacity:.9}
 @media (max-width:860px){.hero-rings{clip-path:none}.hero-rings svg{height:160%;left:-10%}}
+
+
+/* Stage hero fades: kindergarten -> teal/green, school -> cobalt; text and buttons tuned to the fade */
+.hero-cover.k .hc-copy .eyebrow{color:var(--navy)}
+.hero-cover.k .hc-copy h1,.hero-cover.k .hc-copy .lead{color:var(--navy)}
+.hero-cover.k .btn.accent{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero-cover.k .btn.ghost{color:var(--navy);border-color:var(--navy)}
+.hero-cover.s .hc-copy,.hero-cover.s .hc-copy .eyebrow,.hero-cover.s .hc-copy h1,.hero-cover.s .hc-copy .lead{color:#fff}
+.hero-cover.s .btn.accent{background:#fff;border-color:#fff;color:var(--navy)}
+.hero-cover.s .btn.ghost{color:#fff;border-color:#fff}
