@@ -181,7 +181,7 @@ const lt: Record<string, string> = {
   'sc.prog.2.t': 'Antreprenerystė',
   'sc.prog.2.d': '„Junior Achievement“ padeda vaikams idėjas paversti realiais rezultatais. Tai ne būrelis, o kasdienio ugdymo dalis 0–10 klasėse, stiprinanti antreprenerystę ir ateities kompetencijas. Veiklas papildo „Verslumo akademija“.',
   'sc.prog.3.t': 'Pažinimo laboratorija',
-  'sc.prog.3.d': 'Pažinimo laboratorijoje mokiniai plečia savo žinias, ugdo kūrybinį bei kritinį mąstymą, mokosi bendradarbiauti, pažinti save ir drąsiai realizuoti savo idėjas. Programą sudaro trys etapai: pirmasis skirtas grupės formavimui, savęs ir kitų pažinimui, antrasis – praktinėms veikloms su įvairių sričių profesionalais ir lektoriais, trečiasis – darbui grupėje sprendžiant iššūkius ir susitikimams su mentoriais.',
+  'sc.prog.3.d': 'Pažinimo laboratorijoje mokiniai ugdo kūrybinį bei kritinį mąstymą ir drąsiai realizuoja savo idėjas. Programą sudaro trys etapai: grupės pažinimas, praktinės veiklos su profesionalais ir komandinis darbas sprendžiant iššūkius su mentoriais.',
   'sc.price.title': 'Ugdymo kaina ir įskaičiuotos paslaugos',
   'sc.price.d': 'Ugdymo kainos ir į jas įtrauktos paslaugos pateikiamos atskirame kainų puslapyje.',
   'sc.addr.title': 'Mūsų mokyklų adresai',

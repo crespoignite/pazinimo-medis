@@ -678,6 +678,7 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .progacc-photos .pa.is-open .pa-photo{opacity:1;transform:scale(1)}
 .progacc-photos .pa-tab,.progacc-photos .pa-open{z-index:1}
 .progacc-photos .pa-open{background:linear-gradient(180deg,rgba(10,27,91,0) 32%,rgba(10,27,91,.74) 100%)}
+[aria-labelledby="prog"] .progacc-photos .pa-open{background:linear-gradient(180deg,rgba(10,27,91,0) 6%,rgba(10,27,91,.5) 44%,rgba(10,27,91,.92) 100%)}
 .progacc-photos .pa.is-open .pa-title,.progacc-photos .pa.is-open .pa-desc{color:#fff}
 @media (prefers-reduced-motion:reduce){.progacc-photos .pa-photo{transition:opacity .3s ease}}
 

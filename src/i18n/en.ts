@@ -185,7 +185,7 @@ const en: Record<string, string> = {
   'sc.prog.2.t': 'Entrepreneurship',
   'sc.prog.2.d': 'Junior Achievement helps children turn their ideas into real results. It is not a club but part of everyday learning in grades 0 to 10, building entrepreneurship and the competencies they will need for the future. The Business Academy adds to it.',
   'sc.prog.3.t': 'Discovery Lab',
-  'sc.prog.3.d': 'In the Discovery Lab, pupils broaden their knowledge, develop creative and critical thinking, learn to collaborate, get to know themselves and boldly bring their ideas to life. The programme has three stages: the first is for forming the group and getting to know yourself and others, the second is for practical activities with professionals and lecturers from different fields, and the third is for teamwork on challenges and meetings with mentors.',
+  'sc.prog.3.d': 'In the Discovery Lab, pupils sharpen creative and critical thinking and bring their own ideas to life, across three stages: getting to know the group, hands-on work with professionals, and teamwork on real challenges with mentors.',
   'sc.voice.title': 'A student\'s voice',
   'ab.story.title': 'The school\'s story',
   'ab.story.body': 'Pažinimo medis is a private network of kindergartens and schools with four addresses in Vilnius and Kaunas, from kindergarten to gymnasium. In 2026 it became a school in the international Cambridge network.',
