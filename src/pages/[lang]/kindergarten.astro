@@ -58,6 +58,7 @@ const p = (s: string) => localePath(lang, s);
     <div class="wrap progslider">
       <div class="progslider-head">
         <h2 id="inc" set:html={hl(t('kg.inc.title'))}></h2>
+        <p class="lead">{t('kg.inc.sub')}</p>
       </div>
       <div class="progacc progacc-photos" data-progacc>
         {[1, 2].map((n) => (
