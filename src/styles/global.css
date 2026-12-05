@@ -736,3 +736,5 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .hero-cover.s .hc-copy,.hero-cover.s .hc-copy .eyebrow,.hero-cover.s .hc-copy h1,.hero-cover.s .hc-copy .lead{color:#fff}
 .hero-cover.s .btn.accent{background:#fff;border-color:#fff;color:var(--navy)}
 .hero-cover.s .btn.ghost{color:#fff;border-color:#fff}
+.hero-cover.s .proof{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff}
+.hero-cover.s .proof a{color:#fff;text-decoration:underline}

@@ -32,7 +32,7 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
 ---
 <Layout lang={lang} title={t('home.title')} description={t('home.desc')} path="">
   <section class="hero" aria-labelledby="h1">
-    <HeroCover lang={lang} slides={heroSlides} rings={true}>
+    <HeroCover lang={lang} slides={heroSlides}>
       <p class="eyebrow">{t('home.eyebrow')}</p>
       <h1 id="h1" class="hero-blocks" aria-label={t('home.opener')}>
         {t('home.openerBlocks').split('|').map((line, i) => (
