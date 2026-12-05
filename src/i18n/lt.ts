@@ -10,6 +10,7 @@ const lt: Record<string, string> = {
   'site.brand': '„Pažinimo medis“',
   'site.cities': 'Vilnius · Kaunas',
   'site.slogan': 'Auginame sparnus. Skrydis – tavo.',
+  'close.sloganBlocks': 'Auginame|sparnus.|Skrydis – tavo.',
   'nav.kindergarten': 'Darželis',
   'nav.school': 'Mokykla',
   'nav.pricing': 'Kainos',

@@ -7,9 +7,20 @@ const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 ---
 <section class="cclose cx cx-cobalt" id="closing" aria-labelledby="h-close" data-reveal>
-  <img class="flight" id="flight" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1400" />
+  <div class="cclose-rings" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" fill="none" stroke="#fff" stroke-width="2.2" vector-effect="non-scaling-stroke">
+      <circle cx="430" cy="90" r="540"/>
+      <circle cx="430" cy="90" r="410"/>
+      <circle cx="430" cy="90" r="285"/>
+      <circle cx="430" cy="90" r="165"/>
+    </svg>
+  </div>
   <div class="wrap">
-    <h2 class="slogan" id="h-close">{t('site.slogan')}</h2>
+    <h2 class="slogan hero-blocks" id="h-close" aria-label={t('site.slogan')}>
+      {t('close.sloganBlocks').split('|').map((line, i) => (
+        <span class={`hb hb${i % 3}`}>{line.trim()}</span>
+      ))}
+    </h2>
     <div class="cx-ctas">
       <a class="cx-btn primary" href={p('admissions/book')} data-cta="close_book">{t('cta.book')} <span class="arr" aria-hidden="true">→</span></a>
     </div>

@@ -4,6 +4,7 @@ const en: Record<string, string> = {
   'site.cities': 'Vilnius · Kaunas',
   'site.brand': 'Pažinimo medis',
   'site.slogan': 'Trust your wings',
+  'close.sloganBlocks': 'Trust|your|wings',
   'skip': 'Skip to content',
 
   'nav.kindergarten': 'Kindergarten',
