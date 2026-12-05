@@ -17,7 +17,6 @@ const meals = [
   { g: 'pr.s.g58', d3: 0, d2: 165, d1: 142 },
   { g: 'pr.s.g912', d3: 0, d2: 165, d1: 142 },
 ];
-import BrandShapes from '../../components/BrandShapes.astro';
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
   <section class="section">
@@ -83,9 +82,7 @@ import BrandShapes from '../../components/BrandShapes.astro';
       <FaqList lang={lang} items={[faqs.find((f) => f.id === 'price')!, faqs.find((f) => f.id === 'subsidies')!]} />
 
       <div class="card cta-deco" style="margin-top:40px;text-align:center">
-        <BrandShapes items={[
-          { x: -10, y: -26, w: 230, r: -8 },
-        ]} />
+        <img class="cta-logo" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1400" loading="lazy" />
         <div class="cta-in"><h3>{t('pr.cta.title')}</h3><p>{t('pr.cta.d')}</p>
         <a class="btn accent" href={p('admissions/ask')} data-cta="pricing_ask">{t('cta.ask')}</a></div>
       </div>

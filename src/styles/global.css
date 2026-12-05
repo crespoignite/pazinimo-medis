@@ -743,3 +743,7 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 /* Hero colour-block headline on stage pages: keep blocks legible against the stage fade */
 .hero-cover.k .hero-blocks .hb2{background:var(--cobalt)} /* teal would blend into the green fade */
 .hero-cover.s .hero-blocks .hb0{background:var(--teal)}  /* sky sits too close to the cobalt fade */
+
+/* Pricing CTA: real logo mark, large and spilling off the left corner */
+.cta-deco .cta-logo{position:absolute;z-index:0;left:-5%;top:50%;transform:translateY(-50%);width:min(40%,420px);height:auto;opacity:.5;pointer-events:none;user-select:none}
+@media (max-width:760px){.cta-deco .cta-logo{left:-20%;width:70%;opacity:.4}}
