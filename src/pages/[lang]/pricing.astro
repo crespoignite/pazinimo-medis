@@ -12,6 +12,11 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 let rid = 0;
+const meals = [
+  { g: 'pr.s.g14', d3: 205, d2: 153, d1: 130 },
+  { g: 'pr.s.g58', d3: 0, d2: 165, d1: 142 },
+  { g: 'pr.s.g912', d3: 0, d2: 165, d1: 142 },
+];
 import BrandShapes from '../../components/BrandShapes.astro';
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
@@ -58,6 +63,20 @@ import BrandShapes from '../../components/BrandShapes.astro';
         <div class="card p"><h3>{t('pr.discounts.title')}</h3>
           <ul class="tick">{[1,2,3,4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
           <p class="campus-note">{t('pr.discounts.note')} {t('pr.d.pct')}</p></div>
+      </div>
+
+      <div class="card p" style="margin-top:20px">
+        <h3>{t('pr.meals.title')}</h3>
+        <div class="scroll">
+          <table class="price">
+            <thead><tr><th></th><th class="n">{t('pr.meals.d3')}</th><th class="n">{t('pr.meals.d2')}</th><th class="n">{t('pr.meals.d1')}</th></tr></thead>
+            <tbody>
+              {meals.map((m) => (
+                <tr><td>{t(m.g)}</td><td class="n">{m.d3 ? t('money', { n: m.d3 }) : '–'}</td><td class="n">{t('money', { n: m.d2 })}</td><td class="n">{t('money', { n: m.d1 })}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h2 style="margin-top:48px" set:html={hl(t('pr.q.title'))}></h2>
