@@ -59,10 +59,11 @@ const p = (s: string) => localePath(lang, s);
       <div class="progslider-head">
         <h2 id="inc" set:html={hl(t('kg.inc.title'))}></h2>
       </div>
-      <div class="progacc" data-progacc>
+      <div class="progacc progacc-photos" data-progacc>
         {[1, 2].map((n) => (
           <article class={`pa pa${n}${n === 1 ? ' is-open' : ''}`}>
             <button type="button" class="pa-trigger" aria-expanded={n === 1 ? 'true' : 'false'}>
+              <img class="pa-photo" src={n === 1 ? '/photos/kg-inc-creative.jpg' : '/photos/kg-inc-outdoors.jpg'} alt="" aria-hidden="true" loading="lazy" width="1280" height="853" />
               <span class="pa-tab">{t(`kg.inc.${n}.t`)}</span>
               <span class="pa-open">
                 <span class="pa-title">{t(`kg.inc.${n}.t`)}</span>
@@ -73,6 +74,7 @@ const p = (s: string) => localePath(lang, s);
         ))}
         <article class="pa pa3">
           <button type="button" class="pa-trigger" aria-expanded="false">
+            <img class="pa-photo" src="/photos/kg-inc-gentle.jpg" alt="" aria-hidden="true" loading="lazy" width="1280" height="853" />
             <span class="pa-tab">{t('kg.adapt.title')}</span>
             <span class="pa-open">
               <span class="pa-title">{t('kg.adapt.title')}</span>
