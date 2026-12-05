@@ -28,6 +28,7 @@ const heroSlides = [
 ];
 import JoinSteps from '../../components/JoinSteps.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
+import CampaignBanner from '../../components/CampaignBanner.astro';
 ---
 <Layout lang={lang} title={t('home.title')} description={t('home.desc')} path="">
   <section class="hero" aria-labelledby="h1">
@@ -43,6 +44,8 @@ import ClosingCta from '../../components/ClosingCta.astro';
       </div>
     </HeroCover>
   </section>
+
+  <div class="camp-below-hero"><CampaignBanner lang={lang} /></div>
 
   <section class="section band-sky" aria-labelledby="stage" data-reveal>
     <div class="wrap">

@@ -689,3 +689,7 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .how-sec .faq .link{color:var(--accent-ink);text-decoration-color:currentColor}
 .how-sec .faq summary{color:var(--ink)}
 .how-sec .faq .ans{color:var(--ink-soft)}
+
+/* Campaign banner moved below the hero on the homepage — white space before and after */
+.camp-below-hero{padding:clamp(28px,4vw,52px) 0}
+.camp-below-hero .campbar{padding:0}
