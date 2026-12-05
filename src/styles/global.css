@@ -700,3 +700,8 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .hero-blocks .hb0{background:var(--sky)}
 .hero-blocks .hb1{background:var(--violet)}
 .hero-blocks .hb2{background:color-mix(in srgb,var(--teal) 88%,#00303a)}
+
+/* Hero: continuous thin white concentric rings over the photo (homepage) */
+.hero-rings{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-rings svg{position:absolute;top:50%;left:-6%;height:300%;width:auto;transform:translateY(-50%);opacity:.9}
+@media (max-width:860px){.hero-rings svg{height:200%;left:-30%}}
