@@ -24,7 +24,11 @@ const p = (s: string) => localePath(lang, s);
       { src: '/photos/kindergarten-painting-girl.jpg', alt: t('img.kg.paintgirl'), pos: '50% 45%' },
     ]}>
       <p class="eyebrow">{t('nav.kindergarten')}</p>
-      <h1>{t('kg.h1')}</h1>
+      <h1 class="hero-blocks" aria-label={t('kg.h1')}>
+        {t('kg.h1Blocks').split('|').map((line, i) => (
+          <span class={`hb hb${i % 3}`}>{line.trim()}</span>
+        ))}
+      </h1>
       <p class="lead">{t('kg.lead')}</p>
       <div class="row"><a class="btn accent" href={p('admissions/book')} data-cta="kg_come_see">{t('cta.comeSee')}</a><a class="btn ghost" href={p('pricing') + '#kindergarten'}>{t('cta.seePricing')}</a></div>
     </HeroCover>
