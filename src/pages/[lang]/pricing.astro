@@ -12,7 +12,6 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 let rid = 0;
-const included = [1, 2, 3].map((n) => t(`pr.inc.${n}`));
 import BrandShapes from '../../components/BrandShapes.astro';
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
@@ -26,45 +25,31 @@ import BrandShapes from '../../components/BrandShapes.astro';
       <h2 id="kindergarten" style="margin-top:40px;color:var(--green-ink)">{t('pr.tab.k')}</h2>
       <div class="scroll" data-stage="kindergarten" style="--accent-bg:var(--green-bg)">
         <table class="price">
-          <thead><tr><th>{t('pr.preschool')}</th><th>{t('pr.col.month')}</th></tr></thead>
+          <thead><tr><th>{t('pr.tab.k')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
           <tbody>
-            {kindergarten.preschool.map((r) => (
+            {kindergarten.map((r) => (
               <Fragment>
-                <tr class="pr-row"><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.instalments })}</small></span></button></td><td class="n">{t('money', { n: eur(r.monthly) })}</td></tr>
-                <tr class="pr-detail" id={`pr-d-${rid}`} hidden><td colspan="2"><strong>{t('pr.row.what')}</strong><ul class="tick">{included.map((x) => <li>{x}</li>)}</ul><p class="campus-note">{t('pr.row.note')}</p></td></tr>
-              </Fragment>
-            ))}
-          </tbody>
-          <thead><tr><th>{t('pr.preprimary')}</th><th></th></tr></thead>
-          <tbody>
-            {kindergarten.preprimary.map((r: any) => (
-              <Fragment>
-                <tr class="pr-row" data-city={r.key.startsWith('a') ? 'vilnius' : 'kaunas'}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}, {t(r.sub).toLowerCase()}<small>{t('pr.instalments', { n: r.instalments })}</small></span></button></td><td class="n">{t('money', { n: eur(r.monthly) })}</td></tr>
-                <tr class="pr-detail" data-city={r.key.startsWith('a') ? 'vilnius' : 'kaunas'} id={`pr-d-${rid}`} hidden><td colspan="2"><strong>{t('pr.row.what')}</strong><ul class="tick">{included.map((x) => <li>{x}</li>)}</ul><p class="campus-note">{t('pr.row.note')}</p></td></tr>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}</td></tr>
+                <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul><p class="campus-note">{t(r.note ?? 'pr.inc.noteKg')}</p></td></tr>
               </Fragment>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="campus-note">{t('pr.meals.k')}</p>
 
       <h2 id="school" style="margin-top:48px;color:var(--blue-ink)">{t('pr.tab.s')}</h2>
-      <div class="grid g2">
-        {[['vilnius', school.vilnius], ['kaunas', school.kaunas]].map(([city, rows]: any) => (
-          <div class="scroll" data-city={city} style="--accent-bg:var(--blue-bg)">
-            <table class="price">
-              <thead><tr><th>{t(`pr.${city}`)}</th><th>{t('pr.col.month')}</th></tr></thead>
-              <tbody>
-                {rows.map((r: any) => (
-                  <Fragment>
-                <tr class="pr-row"><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{r.labelKey ? t(r.labelKey) : t('pr.grades', { g: r.grades })}</span></button></td><td class="n">{t('money', { n: eur(r.monthly) })}</td></tr>
-                <tr class="pr-detail" id={`pr-d-${rid}`} hidden><td colspan="2"><strong>{t('pr.row.what')}</strong><ul class="tick">{included.map((x) => <li>{x}</li>)}</ul><p class="campus-note">{t('pr.row.note')}</p></td></tr>
+      <div class="scroll" data-stage="school" style="--accent-bg:var(--blue-bg)">
+        <table class="price">
+          <thead><tr><th>{t('pr.tab.s')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
+          <tbody>
+            {school.map((r) => (
+              <Fragment>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}</td></tr>
+                <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul><p class="campus-note">{t(r.note ?? 'pr.inc.noteKg')}</p></td></tr>
               </Fragment>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <div class="grid g2" style="margin-top:40px">
