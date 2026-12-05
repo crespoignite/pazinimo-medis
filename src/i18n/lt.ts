@@ -175,6 +175,7 @@ const lt: Record<string, string> = {
   'sc.teacher.title': 'Mokytojai ir mažos klasės',
   'sc.teacher.body': 'Klasės nedidelės, todėl mokytojai gali geriau pažinti kiekvieną vaiką, stebėti jo individualią pažangą ir anksčiau pastebėti mokymosi sunkumus.',
   'sc.prog.title': 'Programos vaiko gebėjimams ugdyti',
+  'sc.prog.sub': 'Šalia valstybinės programos vaikas ugdo tikrus įgūdžius, praversiančius mokykloje ir gyvenime. Atverkite korteles ir pamatysite, ką jos apima.',
   'img.sc.lab': 'Mokiniai tiria mėginį pro mikroskopą',
   'img.sc.teacherGroup': 'Mokytojas ir mokiniai dirba kartu prie stalo',
   'sc.prog.1.t': 'Kembridžo programa',

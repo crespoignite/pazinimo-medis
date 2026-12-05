@@ -87,6 +87,7 @@ import BrandArcs from '../../components/BrandArcs.astro';
     <div class="wrap progslider">
       <div class="progslider-head">
         <h2 id="prog" set:html={hl(t('sc.prog.title'))}></h2>
+        <p class="lead">{t('sc.prog.sub')}</p>
       </div>
       <div class="progacc progacc-photos" data-progacc>
         {[1, 2, 3].map((n) => (

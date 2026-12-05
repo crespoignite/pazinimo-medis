@@ -179,6 +179,7 @@ const en: Record<string, string> = {
   'sc.teacher.title': 'The teacher and small classes',
   'sc.teacher.body': 'Classes are small, so teachers know each student, follow individual progress and notice difficulties sooner.',
   'sc.prog.title': "Programs to hone your child's skills",
+  'sc.prog.sub': 'Alongside the national curriculum, your child takes on programmes that build real skills for school and for life. Open each card to see what they cover.',
   'img.sc.lab': 'Pupils examining a sample through a microscope',
   'img.sc.teacherGroup': 'A teacher and students working together around a table',
   'sc.prog.1.t': 'Cambridge',
