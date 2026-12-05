@@ -747,3 +747,8 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 /* Pricing CTA: real logo mark, large and spilling off the left corner */
 .cta-deco .cta-logo{position:absolute;z-index:0;left:-5%;top:50%;transform:translateY(-50%);width:min(40%,420px);height:auto;opacity:.5;pointer-events:none;user-select:none}
 @media (max-width:760px){.cta-deco .cta-logo{left:-20%;width:70%;opacity:.4}}
+
+/* Pricing page headings: colour-block device, themed per section */
+#kindergarten .mark{background:var(--teal);color:var(--navy)}
+#school .mark{background:var(--cobalt);color:#fff}
+.cta-deco .mark{background:var(--sky);color:var(--navy)}

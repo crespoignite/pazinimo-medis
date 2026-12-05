@@ -21,12 +21,12 @@ const meals = [
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
   <section class="section">
     <div class="wrap">
-      <h1>{t('pr.h1')}</h1>
+      <h1 set:html={hl(t('pr.h1'))}></h1>
       <p class="lead">{t('pr.lead')}</p>
       <p class="campus-note"><em>{t('pr.verify')}</em></p>
       <CityTabs lang={lang} year />
 
-      <h2 id="kindergarten" style="margin-top:40px;color:var(--green-ink)">{t('pr.tab.k')}</h2>
+      <h2 id="kindergarten" style="margin-top:40px" set:html={hl(t('pr.tab.k'))}></h2>
       <div class="scroll" data-stage="kindergarten" style="--accent-bg:var(--green-bg)">
         <table class="price">
           <thead><tr><th>{t('pr.tab.k')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
@@ -41,7 +41,7 @@ const meals = [
         </table>
       </div>
 
-      <h2 id="school" style="margin-top:48px;color:var(--blue-ink)">{t('pr.tab.s')}</h2>
+      <h2 id="school" style="margin-top:48px" set:html={hl(t('pr.tab.s'))}></h2>
       <div class="scroll" data-stage="school" style="--accent-bg:var(--blue-bg)">
         <table class="price">
           <thead><tr><th>{t('pr.tab.s')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
@@ -83,7 +83,7 @@ const meals = [
 
       <div class="card cta-deco" style="margin-top:40px;text-align:center">
         <img class="cta-logo" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1400" loading="lazy" />
-        <div class="cta-in"><h3>{t('pr.cta.title')}</h3><p>{t('pr.cta.d')}</p>
+        <div class="cta-in"><h3 set:html={hl(t('pr.cta.title'))}></h3><p>{t('pr.cta.d')}</p>
         <a class="btn accent" href={p('admissions/ask')} data-cta="pricing_ask">{t('cta.ask')}</a></div>
       </div>
     </div>
