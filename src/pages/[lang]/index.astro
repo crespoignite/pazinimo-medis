@@ -34,7 +34,11 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
   <section class="hero" aria-labelledby="h1">
     <HeroCover lang={lang} slides={heroSlides}>
       <p class="eyebrow">{t('home.eyebrow')}</p>
-      <h1 id="h1">{t('home.opener')}</h1>
+      <h1 id="h1" class="hero-blocks" aria-label={t('home.opener')}>
+        {t('home.openerBlocks').split('|').map((line, i) => (
+          <span class={`hb hb${i % 3}`}>{line.trim()}</span>
+        ))}
+      </h1>
       {t('home.tagline') && <p class="hero-tag"><span class="mark">{t('home.tagline')}</span></p>}
       <p class="lead">{t('home.valueprop')}</p>
       <p><a class="btn accent" href={p('admissions/book')} data-cta="home_book">{t('home.hero.cta')}</a></p>

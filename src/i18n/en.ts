@@ -38,6 +38,7 @@ const en: Record<string, string> = {
   'home.desc': 'A private kindergarten and school in Vilnius and Kaunas that helps every child become the person they could become.',
   'home.eyebrow': 'Pažinimo medis',
   'home.opener': 'Inside every child lives the person they could become.',
+  'home.openerBlocks': 'Inside every child|lives the person|they could become',
   'home.tagline': '',
   'home.hero.cta': 'Book a visit',
   'home.valueprop': 'Our job is to help that person unfold, with strong academics, an entrepreneur\'s drive, technology in their hands and the adaptability and creativity to solve problems the world hasn\'t met yet.',

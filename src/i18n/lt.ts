@@ -40,6 +40,7 @@ const lt: Record<string, string> = {
   'home.desc': '„Pažinimo medyje“ padedame kiekvienam vaikui atrasti savo stiprybes, augti kaip asmenybei ir siekti aukštų akademinių rezultatų.',
   'home.eyebrow': 'Pažinimo medis',
   'home.opener': 'Vaike įžvelgę potencialą, siekiame jį atskleisti.',
+  'home.openerBlocks': 'Vaike įžvelgę|potencialą,|siekiame|jį atskleisti',
   'home.tagline': 'Matome. Tikime. Ugdome.',
   'home.valueprop': '„Pažinimo medyje“ padedame kiekvienam vaikui atrasti savo stiprybes, augti kaip asmenybei ir siekti aukštų akademinių rezultatų. Ugdome akademiškumą, socialines ir emocines kompetencijas, kūrybiškumą, technologinį išmanymą ir antreprenerystę, kad vaikai būtų pasirengę ne tik egzaminams, bet ir savarankiškam gyvenimui.',
   'home.hero.cta': 'Susipažinkime',
