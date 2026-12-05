@@ -84,9 +84,8 @@ import BrandShapes from '../../components/BrandShapes.astro';
 
       <div class="card cta-deco" style="margin-top:40px;text-align:center">
         <BrandShapes items={[
-          { s: 'pent', x: 2, y: 8, w: 84, r: -10 }, { s: 'circ', x: 90, y: 10, w: 80, r: 0 },
-          { s: 'quat', x: 90, y: 60, w: 0 },
-        ].filter((i) => i.w)} />
+          { x: -10, y: -26, w: 230, r: -8 },
+        ]} />
         <div class="cta-in"><h3>{t('pr.cta.title')}</h3><p>{t('pr.cta.d')}</p>
         <a class="btn accent" href={p('admissions/ask')} data-cta="pricing_ask">{t('cta.ask')}</a></div>
       </div>
