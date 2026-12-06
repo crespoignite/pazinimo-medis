@@ -59,4 +59,4 @@ export const school: Tier[] = [
 
 export const extras = { enrolment: 450, afterSchool: 145 };
 export const eur = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-export const startingFrom = { kindergarten: 375, school: 730 };
+export const startingFrom = { kindergarten: 375, school: 765 };
