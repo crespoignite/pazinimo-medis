@@ -68,7 +68,7 @@ export const faqs: Faq[] = [
 
   // ---------- School ----------
   { id: 's-hours', group: 'school', top: 's', order: 1,
-    home: { q: 'Kada prasideda pamokos ir iki kada veikia popamokinė grupė?', a: 'Pamokos prasideda 9.05 val. Priklausomai nuo klasės ir dienos, jos baigiasi skirtingu laiku. Pradinukų popamokinė grupė veikia iki 18.30 val.' },
+    home: { q: 'Pamokų pradžia ir popamokinės grupės darbo laikas', a: 'Pamokos prasideda 9.05 val. Priklausomai nuo klasės ir dienos, jos baigiasi skirtingu laiku. Pradinukų popamokinė grupė veikia iki 18.30 val.' },
     q: { en: 'When do lessons begin and end, and how late is after school care available?', lt: 'Kada prasideda ir baigiasi pamokos, iki kada veikia popamokinė grupė?' },
     a: { en: 'Lessons begin at 9:00. In primary school, five lessons finish at 13:45 and six lessons at 14:30. In lower and upper secondary school, six lessons finish at 14:50 and seven lessons at 15:45. After school care is available until 18:30. The exact daily timetable depends on the class and day of the week.',
       lt: 'Pamokos prasideda 9.00 val. Pradinėse klasėse penkios pamokos baigiasi 13.45 val., šešios 14.30 val. Progimnazijoje ir gimnazijoje šešios pamokos baigiasi 14.50 val., septynios 15.45 val. Popamokinė grupė veikia iki 18.30 val. Tikslus dienos tvarkaraštis priklauso nuo klasės ir savaitės dienos.' } },
