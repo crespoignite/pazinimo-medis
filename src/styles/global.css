@@ -217,6 +217,34 @@ table.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .float-book{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 8px 24px rgba(10,27,91,.3);padding:1em 1.5em}
 @media (max-width:600px){.float-book{left:16px;right:16px}}
 
+/* Slow ink-spill colour cycle on the floating button: blue -> green -> violet -> blue.
+   Each colour floods in from the lower-left with a soft bleeding edge, then settles
+   for a few seconds before the next spill. Greens/violets are muted toward navy so
+   white stays readable and the motion stays quiet. */
+.float-book{
+  --ink1:var(--cobalt);
+  --ink2:color-mix(in srgb, var(--teal) 68%, var(--navy));
+  --ink3:color-mix(in srgb, var(--violet) 88%, var(--navy));
+  background-color:var(--ink1);
+  text-shadow:0 1px 2px rgba(10,27,91,.4);
+  animation:float-ink 17s ease-in-out infinite;
+  will-change:background-image;
+}
+@keyframes float-ink{
+  0%     {background-image:radial-gradient(circle at 8% 130%, var(--ink2) -40%, var(--ink1) 0%);}
+  21%    {background-image:radial-gradient(circle at 8% 130%, var(--ink2) -40%, var(--ink1) 0%);}
+  33.33% {background-image:radial-gradient(circle at 8% 130%, var(--ink2) 150%, var(--ink1) 190%);}
+  33.34% {background-image:radial-gradient(circle at 8% 130%, var(--ink3) -40%, var(--ink2) 0%);}
+  54%    {background-image:radial-gradient(circle at 8% 130%, var(--ink3) -40%, var(--ink2) 0%);}
+  66.66% {background-image:radial-gradient(circle at 8% 130%, var(--ink3) 150%, var(--ink2) 190%);}
+  66.67% {background-image:radial-gradient(circle at 8% 130%, var(--ink1) -40%, var(--ink3) 0%);}
+  87%    {background-image:radial-gradient(circle at 8% 130%, var(--ink1) -40%, var(--ink3) 0%);}
+  100%   {background-image:radial-gradient(circle at 8% 130%, var(--ink1) 150%, var(--ink3) 190%);}
+}
+@media (prefers-reduced-motion:reduce){
+  .float-book{animation:none;background-image:none}
+}
+
 /* footer */
 .footer{background:var(--navy);color:#dfe6f7;padding:56px 0 28px;margin-top:40px}
 .footer a{color:#fff}
