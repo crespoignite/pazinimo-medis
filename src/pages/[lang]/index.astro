@@ -229,7 +229,6 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
           </div>
         ))}
       </div>
-      <p class="ratings">{t('home.ratings')}</p>
       <h2 id="news" style="margin-top:48px" set:html={hl(t('home.news.title'))}></h2>
       {t('home.news.sub') && <p class="lead">{t('home.news.sub')}</p>}
       <NewsList lang={lang} limit={3} />

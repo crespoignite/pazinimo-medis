@@ -149,7 +149,6 @@ const en: Record<string, string> = {
   'voice.student': 'A student',
   'voice.parent': 'A parent',
   'voice.teacher': 'A teacher',
-  'home.ratings': 'Google 5.0 from 4 reviews. Facebook 4.9 from 33 reviews.',
   'kg.day.title': 'A day in kindergarten',
   'kg.day.1.t': 'Arrival',
   'kg.day.1.d': 'Children settle in gently. On the first day a parent stays for a short time.',

@@ -449,7 +449,6 @@ const lt: Record<string, string> = {
   'voice.student': 'Mokinys',
   'voice.parent': 'Tėvai',
   'voice.teacher': 'Mokytojas',
-  'home.ratings': '„Google“ įvertinimas – 5,0 (4 atsiliepimai). „Facebook“ įvertinimas – 4,9 (33 atsiliepimai).',
   'st.addr.photo.vilnius': 'Vilniaus padalinio nuotrauka',
   'st.addr.photo.kaunas': 'Kauno padalinio nuotrauka',
   'st.addr.map': 'Rodyti žemėlapyje',
