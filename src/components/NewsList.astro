@@ -1,21 +1,14 @@
 ---
 import { hl } from '../i18n/hl';
-import news from '../data/news.json';
-import newsImages from '../data/news-images.json';
 import Photo from './Photo.astro';
 import { useT, localePath, type Lang } from '../i18n';
+import { getArticles, type Article } from '../data/articles';
 const { lang, limit = 0 } = Astro.props as { lang: Lang; limit?: number };
 const t = useT(lang);
-const raw = import.meta.glob('../articles/news/*/lt.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const local = new Map<string, { image?: string }>();
-for (const [k, v] of Object.entries(raw)) {
-  const slug = k.split('/').slice(-2)[0];
-  const m = v.match(/^image:\s*(.+)$/m);
-  local.set(slug, { image: m ? m[1].trim() : undefined });
-}
-const imgOf = (n: any): string | undefined => local.get(n.slug)?.image || (newsImages as Record<string, string>)[n.slug];
-const href = (n: any) => (local.has(n.slug) ? localePath(lang, `about/news/${n.slug}`) : n.url);
-const ext = (n: any) => (local.has(n.slug) ? {} : { rel: 'noopener' });
+const news = getArticles(lang);
+const imgOf = (n: Article) => n.image;
+const href = (n: Article) => (n.local ? localePath(lang, `about/news/${n.slug}`) : n.url);
+const ext = (n: Article) => (n.local ? {} : { rel: 'noopener' });
 const tags = (title: string) => {
   const o: string[] = [];
   if (/erasmus|nordplus/i.test(title)) o.push('erasmus');
@@ -26,7 +19,7 @@ const tags = (title: string) => {
 };
 const fmt = (d: string) => new Date(d).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const list = limit ? news.slice(0, limit) : news;
-const featured = news.find((n) => local.get(n.slug)?.image) ?? news.find((n) => local.has(n.slug));
+const featured = news.find((n) => n.image) ?? news[0];
 const grid = news.filter((n) => n !== featured).slice(0, 12);
 const older = news.filter((n) => n !== featured && !grid.includes(n));
 const years = [...new Set(older.map((n) => n.date.slice(0, 4)))];
