@@ -22,9 +22,11 @@
 //   PUBLISH_SECRET  a shared secret the engine sends in the "secret" field
 //
 // Returns { ok: true, slug, url } on success.
-const OWNER = 'crespoignite';
-const REPO = 'pazinimo-medis';
-const BRANCH = 'website-v2';
+// Repo target is configurable so the site can be handed to another GitHub owner
+// without a code change: set GITHUB_OWNER / GITHUB_REPO / GITHUB_BRANCH in Netlify.
+const OWNER = process.env.GITHUB_OWNER || 'crespoignite';
+const REPO = process.env.GITHUB_REPO || 'pazinimo-medis';
+const BRANCH = process.env.GITHUB_BRANCH || 'website-v2';
 const GH = 'https://api.github.com';
 
 const ghHeaders = (token) => ({
