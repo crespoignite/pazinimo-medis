@@ -297,6 +297,9 @@ table.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .step::before{counter-increment:st;content:counter(st);position:absolute;top:16px;left:24px;width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .step{padding-top:52px}
 .voice .ph{margin-top:14px}
+.voice-quote{margin:14px 0 0;border:0}
+.voice-quote p{margin:0 0 10px;color:var(--ink-soft)}
+.voice-quote cite{display:block;margin-top:12px;font-style:normal;font-weight:600;color:var(--ink)}
 .ratings{margin-top:20px;color:var(--ink-soft)}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;text-decoration:none;color:inherit}
 @media (max-width:760px){.feat{grid-template-columns:1fr}}

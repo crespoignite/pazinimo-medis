@@ -213,7 +213,20 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
       {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
       <div class="grid g3">
         {['student', 'parent', 'teacher'].map((r) => (
-          <div class="card p voice"><h3>{t(`voice.${r}`)}</h3><p class="campus-note">{t('home.quotes.note')}</p><Photo lang={lang} ratio="4/3" label={t(`voice.${r}`)} /></div>
+          <div class="card p voice">
+            <h3>{t(`voice.${r}`)}</h3>
+            {has(lang, `home.quote.${r}.text`) ? (
+              <blockquote class="voice-quote">
+                {t(`home.quote.${r}.text`).split('\n').map((para) => <p>{para}</p>)}
+                <cite>{t(`home.quote.${r}.author`)}</cite>
+              </blockquote>
+            ) : (
+              <>
+                <p class="campus-note">{t('home.quotes.note')}</p>
+                <Photo lang={lang} ratio="4/3" label={t(`voice.${r}`)} />
+              </>
+            )}
+          </div>
         ))}
       </div>
       <p class="ratings">{t('home.ratings')}</p>

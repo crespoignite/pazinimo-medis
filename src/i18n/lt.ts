@@ -105,6 +105,10 @@ const lt: Record<string, string> = {
 
   'home.quotes.title': 'Geriausiai apie mus pasakoja mūsų bendruomenė',
   'home.quotes.sub': 'Kiekviena patirtis skirtinga, tačiau jas jungia bendras siekis – kad vaikai augtų, mokytųsi ir atrastų savo kelią.',
+  'home.quote.parent.text': 'Jau 20 metų mūsų šeima yra kartu su „Pažinimo medžiu“. 20 metų abipusės pagarbos, pasitikėjimo ir augimo.\n„Pažinimo medis“ mūsų vaikams yra mokykla, kur atsakomybė dera su gaivališka laisve, kur akademiniai pasiekimai tokie pat svarbūs kaip emocinis pažinimas, kur šilti, draugiški santykiai su mokytojais lydimi nuoširdžia pagarba.\n20 metų ramybės ir žinojimo, kad čia mūsų vaikams geriausia.',
+  'home.quote.parent.author': 'Neringa Miceikienė (vaiko mama)',
+  'home.quote.student.text': 'Man „Pažinimo medis“ – tai bendruomenė, kuri kasmet auga kartu su savo mokiniais. Ši mokykla kiekvienam suteikia galimybę pažinti pasaulį, atrasti save ir kurti prasmingus ryšius su šalia esančiais, o mokytojo ir mokinio santykis grindžiamas abipusiu pasitikėjimu ir pagarba. Tokioje aplinkoje ypatingai skatinama puoselėti asmenines vertybes, atskleisti savo individualius gebėjimus ir ryžtingai siekti savo tikslų.',
+  'home.quote.student.author': 'Ūla Kinčiūtė, 12 kl. mokinė',
   'home.news.title': 'Kas naujo „Pažinimo medyje“?',
   'home.news.sub': 'Dalijamės mokyklos ir darželio gyvenimo akimirkomis, mokinių pasiekimais, bendruomenės iniciatyvomis ir mūsų ekspertų įžvalgomis apie švietimą.',
 
