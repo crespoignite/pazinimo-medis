@@ -329,6 +329,10 @@ table.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .ncard h3{font-size:1.05rem}
 .ncard.is-off{display:none}
 .team4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.team4-item{text-decoration:none;color:inherit;display:block}
+.team4-item .pic{aspect-ratio:4/5;object-position:50% 20%}
+.team4-name{margin:12px 0 2px;font-size:1.1rem}
+.team4-role{margin:0;font-weight:700;color:var(--violet);font-size:.9rem}
 ol.olist{padding-left:1.4em;margin:0}
 ol.olist li{padding-left:.3em;margin:.4em 0}
 @media (max-width:600px){.team4{grid-template-columns:repeat(2,1fr)}.team4 .ph{aspect-ratio:1/1 !important}}

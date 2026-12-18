@@ -2,12 +2,15 @@
 import { hl } from '../../../i18n/hl';
 import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
-import { useT, localePath, type Lang } from '../../../i18n';
+import { useT, localePath, pick, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
+import { team } from '../../../data/team';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const cards = [['about/programs','nav.programs','ab.programs.d'],['about/international','nav.international','ab.international.d'],['about/news','nav.news','ab.news.d'],['about/methodologies','nav.methodologies','ab.methodologies.d'],['about/team','nav.team','ab.team.d']];
+const featured = ['giedre-blazgiene', 'rita-navikiene', 'kristina-balci', 'dalia-trapinskiene']
+  .map((s) => team.find((m) => m.slug === s)!);
 ---
 <Layout lang={lang} title={t('ab.title')} description={t('ab.desc')} path="about">
   <section class="section"><div class="wrap">
@@ -15,12 +18,18 @@ const cards = [['about/programs','nav.programs','ab.programs.d'],['about/interna
     <div class="proof" style="margin-top:20px"><span>{t('home.proof')} <small>({t('home.proofSource')})</small></span></div>
   </div></section>
   <section class="section alt" aria-labelledby="story"><div class="wrap split">
-    <Photo lang={lang} ratio="4/3" label={t('ab.story.title')} />
+    <Photo lang={lang} ratio="4/3" src="/photos/campus/gymnasium-kalinausko.jpg" alt={t('ab.story.title')} />
     <div><h2 id="story" set:html={hl(t('ab.story.title'))}></h2><p class="lead">{t('ab.story.body')}</p></div>
   </div></section>
   <section class="section" aria-labelledby="team"><div class="wrap">
     <h2 id="team" set:html={hl(t('ab.team.title'))}></h2>
-    <div class="team4">{[1, 2, 3, 4].map(() => <Photo lang={lang} ratio="4/5" label={t('ab.team.title')} />)}</div>
+    <div class="team4">{featured.map((m) => (
+      <a class="team4-item" href={localePath(lang, 'about/team')}>
+        <Photo lang={lang} ratio="4/5" src={m.photo} alt={m.name} />
+        <h3 class="team4-name">{m.name}</h3>
+        <p class="team4-role">{pick(m.role, lang)}</p>
+      </a>
+    ))}</div>
     <p style="margin-top:16px"><a class="link" href={localePath(lang, 'about/team')}>{t('cta.learnMore')}</a></p>
   </div></section>
   <section class="section alt"><div class="wrap">
