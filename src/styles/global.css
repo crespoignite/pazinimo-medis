@@ -121,9 +121,9 @@ p{margin:0 0 1em}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.card.k{border-top:5px solid var(--teal)}
-.card.s{border-top:5px solid var(--cobalt)}
-.card.p{border-top:5px solid var(--violet)}
+.card.k{background:var(--teal-pale)}
+.card.s{background:var(--ice-pale)}
+.card.p{background:var(--violet-pale)}
 .card h3{margin-bottom:.4em}
 .stage-card{display:flex;flex-direction:column;gap:12px}
 .stage-card .cities{display:flex;gap:8px;flex-wrap:wrap}
