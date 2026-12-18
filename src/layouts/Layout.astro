@@ -41,6 +41,7 @@ const base = Astro.site ? Astro.site.origin : '';
   {!bare && <Header lang={lang} path={path} stage={stage} />}
   {!bare && <Crumbs lang={lang} path={path} title={title} />}
   {bare && <div class="bare-top"><a href={localePath(lang)} aria-label={t('site.name')}><img src={bodyTone === 'cobalt' ? site.logoWhite : site.logoDark} alt={t('site.name')} /></a></div>}
+  {bare && bodyTone && <img class="bare-brandmark" src="/brand/symbol-white.png" alt="" aria-hidden="true" />}
   <main id="main"><slot /></main>
   {!bare && <FloatingBook lang={lang} />}
   {!bare && <Footer lang={lang} />}

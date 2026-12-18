@@ -212,6 +212,9 @@ table.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .bare body,.bare{background:#fff}
 .bare-top{padding:22px 0;text-align:center}
 .bare-top img{height:30px}
+.bare-brandmark{position:fixed;right:-5%;bottom:-8%;width:min(42vw,360px);height:auto;opacity:.14;pointer-events:none;user-select:none;z-index:0}
+body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
+@media (max-width:600px){.bare-brandmark{width:60vw;right:-12%;bottom:-4%}}
 
 /* floating button */
 .float-book{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 8px 24px rgba(10,27,91,.3);padding:1em 1.5em}
