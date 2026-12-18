@@ -15,6 +15,11 @@ const mapUrl: Record<string,string> = {'ft.vg':'K. Kalinausko g. 13, Vilnius','f
 const map = (k: string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapUrl[k]);
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
+const campuses = [
+  { city: 'vilnius', photo: '/photos/campus/ozas.jpg', addr: 'kg.addr.vp', map: 'ft.vp' },
+  { city: 'vilnius', photo: '/photos/campus/pievu-kindergarten.jpg', addr: 'kg.addr.vk', map: 'ft.vk' },
+  { city: 'kaunas', photo: '/photos/campus/kaunas-kindergarten.jpg', addr: 'kg.addr.k', map: 'ft.k' },
+];
 ---
 <Layout lang={lang} title={t('kg.title')} description={t('kg.desc')} path="kindergarten" stage="kindergarten">
   <section class="hero">
@@ -100,15 +105,15 @@ const p = (s: string) => localePath(lang, s);
   </section>
 
   <section class="section alt" aria-labelledby="addr">
-    <div class="wrap split rev">
-      <div>
-        <h2 id="addr" set:html={hl(t('kg.addr.title'))}></h2>
-        <div id="vilnius" data-city="vilnius"><h3>{t('kg.addr.vilnius')}</h3><ul class="tick"><li>{t('kg.addr.vp')} <a class="link" href={map('ft.vp')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li><li>{t('kg.addr.vk')} <a class="link" href={map('ft.vk')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li></ul></div>
-        <div id="kaunas" data-city="kaunas"><h3>{t('kg.addr.kaunas')}</h3><ul class="tick"><li>{t('kg.addr.k')} <a class="link" href={map('ft.k')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li></ul></div>
-      </div>
-      <div>
-        <div data-city="vilnius"><Photo lang={lang} tone="k" ratio="4/3" label={t('st.addr.photo.vilnius')} /></div>
-        <div data-city="kaunas"><Photo lang={lang} tone="k" ratio="4/3" label={t('st.addr.photo.kaunas')} /></div>
+    <div class="wrap">
+      <h2 id="addr" set:html={hl(t('kg.addr.title'))}></h2>
+      <div class="grid g3 campus-grid">
+        {campuses.map((c) => (
+          <div class="card campus-card" data-city={c.city}>
+            <Photo lang={lang} tone="k" ratio="4/3" src={c.photo} alt={t(c.addr)} />
+            <p class="campus-addr">{t(c.addr)} <a class="link" href={map(c.map)} target="_blank" rel="noopener">{t('st.addr.map')}</a></p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

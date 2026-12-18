@@ -6,7 +6,7 @@ import FaqList from '../../components/FaqList.astro';
 import { faqs } from '../../data/faq';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
-import { kindergarten, school, extras, eur } from '../../data/pricing';
+import { kindergarten, school, extras, eur, eurYear } from '../../data/pricing';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
@@ -25,6 +25,7 @@ const meals = [
       <p class="lead">{t('pr.lead')}</p>
       <p class="campus-note"><em>{t('pr.verify')}</em></p>
       <CityTabs lang={lang} year />
+      <p class="campus-note annual-note">{t('pr.annualNote')}</p>
 
       <h2 id="kindergarten" style="margin-top:40px" set:html={hl(t('pr.tab.k'))}></h2>
       <div class="scroll" data-stage="kindergarten" style="--accent-bg:var(--green-bg)">
@@ -33,13 +34,15 @@ const meals = [
           <tbody>
             {kindergarten.map((r) => (
               <Fragment>
-                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}</td></tr>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
                 <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul></td></tr>
               </Fragment>
             ))}
           </tbody>
         </table>
       </div>
+      <p class="campus-note pr-note">{t('pr.note.k.1')} <a class="link" href="#school">{t('pr.note.k.link')}</a></p>
+      <p class="campus-note pr-note">{t('pr.note.k.3')}</p>
 
       <h2 id="school" style="margin-top:48px" set:html={hl(t('pr.tab.s'))}></h2>
       <div class="scroll" data-stage="school" style="--accent-bg:var(--blue-bg)">
@@ -48,13 +51,14 @@ const meals = [
           <tbody>
             {school.map((r) => (
               <Fragment>
-                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}</td></tr>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
                 <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul></td></tr>
               </Fragment>
             ))}
           </tbody>
         </table>
       </div>
+      <p class="campus-note pr-note">{t('pr.note.s')}</p>
 
       <div class="grid g2" style="margin-top:40px">
         <div class="card p"><h3>{t('pr.extras.title')}</h3>

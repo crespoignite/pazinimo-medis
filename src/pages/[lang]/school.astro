@@ -16,6 +16,11 @@ const map = (k: string) => 'https://www.google.com/maps/search/?api=1&query=' + 
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 import BrandArcs from '../../components/BrandArcs.astro';
+const campuses = [
+  { city: 'vilnius', photo: '/photos/campus/gymnasium-kalinausko.jpg', addr: 'sc.addr.vg', map: 'ft.vg' },
+  { city: 'vilnius', photo: '/photos/campus/ozas.jpg', addr: 'sc.addr.vp', map: 'ft.vp' },
+  { city: 'kaunas', photo: '/photos/campus/kaunas-school.jpg', addr: 'sc.addr.k', map: 'ft.k' },
+];
 ---
 <Layout lang={lang} title={t('sc.title')} description={t('sc.desc')} path="school" stage="school">
   <section class="hero">
@@ -138,15 +143,15 @@ import BrandArcs from '../../components/BrandArcs.astro';
   </section>
 
   <section class="section alt" aria-labelledby="addr">
-    <div class="wrap split rev">
-      <div>
-        <h2 id="addr" set:html={hl(t('sc.addr.title'))}></h2>
-        <div id="vilnius" data-city="vilnius"><h3>{t('sc.addr.vilnius')}</h3><ul class="tick"><li>{t('sc.addr.vg')} <a class="link" href={map('ft.vg')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li><li>{t('sc.addr.vp')} <a class="link" href={map('ft.vp')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li></ul></div>
-        <div id="kaunas" data-city="kaunas"><h3>{t('sc.addr.kaunas')}</h3><ul class="tick"><li>{t('sc.addr.k')} <a class="link" href={map('ft.k')} target="_blank" rel="noopener">{t('st.addr.map')}</a></li></ul></div>
-      </div>
-      <div>
-        <div data-city="vilnius"><Photo lang={lang} tone="s" ratio="4/3" label={t('st.addr.photo.vilnius')} /></div>
-        <div data-city="kaunas"><Photo lang={lang} tone="s" ratio="4/3" label={t('st.addr.photo.kaunas')} /></div>
+    <div class="wrap">
+      <h2 id="addr" set:html={hl(t('sc.addr.title'))}></h2>
+      <div class="grid g3 campus-grid">
+        {campuses.map((c) => (
+          <div class="card campus-card" data-city={c.city}>
+            <Photo lang={lang} tone="s" ratio="4/3" src={c.photo} alt={t(c.addr)} />
+            <p class="campus-addr">{t(c.addr)} <a class="link" href={map(c.map)} target="_blank" rel="noopener">{t('st.addr.map')}</a></p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
