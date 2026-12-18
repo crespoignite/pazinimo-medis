@@ -211,23 +211,37 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
     <div class="wrap">
       <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
       {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
-      <div class="grid g3">
-        {['student', 'parent', 'teacher'].map((r) => (
-          <div class="card p voice">
-            <h3>{t(`voice.${r}`)}</h3>
-            {has(lang, `home.quote.${r}.text`) ? (
-              <blockquote class="voice-quote">
-                {t(`home.quote.${r}.text`).split('\n').map((para) => <p>{para}</p>)}
-                <cite>{t(`home.quote.${r}.author`)}</cite>
-              </blockquote>
-            ) : (
-              <>
-                <p class="campus-note">{t('home.quotes.note')}</p>
-                <Photo lang={lang} ratio="4/3" label={t(`voice.${r}`)} />
-              </>
-            )}
+      <div class="voices card p" data-voices>
+        <div class="tabs" role="tablist" aria-label={t('home.quotes.title')}>
+          {['student', 'parent', 'teacher'].map((r, i) => (
+            <button type="button" role="tab" id={`vt-${r}`} data-voice-tab={r} aria-controls={`vp-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`voice.${r}`)}</button>
+          ))}
+        </div>
+        <div class="voices-body">
+          <div class="voices-media">
+            {['student', 'parent', 'teacher'].map((r, i) => (
+              <div class="voice-media" data-voice={r} class:list={[{ 'is-off': i !== 0 }]}>
+                {has(lang, `home.quote.${r}.photo`)
+                  ? <Photo lang={lang} ratio="4/5" src={t(`home.quote.${r}.photo`)} alt={t(`home.quote.${r}.author`)} />
+                  : <Photo lang={lang} ratio="4/5" label={t(`voice.${r}`)} />}
+              </div>
+            ))}
           </div>
-        ))}
+          <div class="voices-quote">
+            {['student', 'parent', 'teacher'].map((r, i) => (
+              <div class="voice-panel" id={`vp-${r}`} data-voice={r} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" class:list={[{ 'is-off': i !== 0 }]}>
+                {has(lang, `home.quote.${r}.text`) ? (
+                  <blockquote class="voice-quote-text">
+                    {t(`home.quote.${r}.text`).split('\n').map((para) => <p>{para}</p>)}
+                    <cite>{t(`home.quote.${r}.author`)}</cite>
+                  </blockquote>
+                ) : (
+                  <p class="campus-note">{t('home.quotes.note')}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
       <h2 id="news" style="margin-top:48px" set:html={hl(t('home.news.title'))}></h2>
       {t('home.news.sub') && <p class="lead">{t('home.news.sub')}</p>}
@@ -239,3 +253,23 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
 </Layout>
 <script>import '../../scripts/home-motion.ts';</script>
 <script>import '../../scripts/section-reveal.ts';</script>
+<script>
+  const vwrap = document.querySelector<HTMLElement>('[data-voices]');
+  if (vwrap) {
+    const tabs = [...vwrap.querySelectorAll<HTMLElement>('[data-voice-tab]')];
+    const show = (role: string) => {
+      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.voiceTab === role)));
+      vwrap.querySelectorAll<HTMLElement>('[data-voice]').forEach((el) => el.classList.toggle('is-off', el.dataset.voice !== role));
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(b.dataset.voiceTab!));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        show(next.dataset.voiceTab!);
+      });
+    });
+  }
+</script>
