@@ -1,5 +1,10 @@
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(?<!\*)\*(?!\*)(.+?)\*/g, '<em>$1</em>');
+const inline = (s: string) =>
+  esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(?<!\*)\*(?!\*)(.+?)\*/g, '<em>$1</em>');
 
 export function parseMd(raw: string) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -26,6 +31,7 @@ export function parseMd(raw: string) {
     if ((x = l.match(/^(#{2,3})\s+(.*)$/))) { flush(); out.push(`<h${x[1].length}>${inline(x[2])}</h${x[1].length}>`); }
     else if ((x = l.match(/^[-*]\s+(.*)$/))) { if (quote.length) flush(); list.push(x[1]); }
     else if ((x = l.match(/^>\s?(.*)$/))) { if (list.length) flush(); quote.push(x[1]); }
+    else if (/^!\[[^\]]*\]\([^)\s]+\)$/.test(l)) { flush(); out.push(inline(l)); }
     else { flush(); out.push(`<p>${inline(l)}</p>`); }
   }
   flush();
