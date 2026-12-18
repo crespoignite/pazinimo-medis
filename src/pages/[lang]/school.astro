@@ -158,7 +158,12 @@ const campuses = [
 
   <section class="section" aria-labelledby="voice">
     <div class="wrap grid g2">
-      <div class="card s voice"><h2 id="voice" style="font-size:1.4rem">{t('sc.voice.title')}</h2><p class="campus-note">{t('home.quotes.note')}</p></div>
+      <div class="card s voice"><h2 id="voice" style="font-size:1.4rem">{t('sc.voice.title')}</h2>
+        <blockquote class="voice-quote-text">
+          {t('home.quote.student.text').split('\n').map((para) => <p>{para}</p>)}
+          <cite>{t('home.quote.student.author')}</cite>
+        </blockquote>
+      </div>
       <div>
         <h2 style="font-size:1.4rem">{t('home.faq.title')}</h2>
         <FaqList lang={lang} items={topFaqs('s')} short />

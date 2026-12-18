@@ -143,6 +143,13 @@ p{margin:0 0 1em}
 .faq details[open] summary::after{content:"–"}
 .faq .ans{padding:0 20px 18px;color:var(--ink-soft)}
 .faq .ans p{margin:0 0 .8em}
+/* Palette-tinted FAQ boxes, cycling three soft shades. Dark text keeps high contrast. */
+.faq details:nth-child(3n+1){background:var(--ice-pale);border-color:transparent}
+.faq details:nth-child(3n+2){background:var(--teal-pale);border-color:transparent}
+.faq details:nth-child(3n+3){background:var(--violet-pale);border-color:transparent}
+.faq details:nth-child(3n+1) summary::after{color:var(--blue-ink)}
+.faq details:nth-child(3n+2) summary::after{color:var(--green-ink)}
+.faq details:nth-child(3n+3) summary::after{color:var(--purple-ink)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 .tabs button{font:inherit;font-weight:700;padding:.55em 1.1em;border:1.5px solid var(--ink);background:#fff;border-radius:999px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
