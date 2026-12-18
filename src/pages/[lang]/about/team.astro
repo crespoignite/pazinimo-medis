@@ -3,33 +3,23 @@ import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
 import { useT, pick, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
-import { team, type TeamGroup } from '../../../data/team';
+import { team } from '../../../data/team';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
-const groups: TeamGroup[] = ['directors', 'specialists', 'admissions'];
 ---
 <Layout lang={lang} title={t('tm.title')} description={t('tm.desc')} path="about/team">
   <section class="section"><div class="wrap">
     <h1>{t('tm.h1')}</h1><p class="lead">{t('tm.lead')}</p>
-    {groups.map((g) => {
-      const members = team.filter((m) => m.group === g);
-      if (!members.length) return null;
-      return (
-        <Fragment>
-          <h2 style="margin-top:36px">{t(`tm.group.${g}`)}</h2>
-          <div class="grid team-grid">
-            {members.map((m) => (
-              <div class="card member">
-                <Photo lang={lang} ratio="1/1" src={m.photo} alt={m.name} />
-                <h3 class="member-name">{m.name}</h3>
-                <p class="member-role">{pick(m.role, lang)}</p>
-                <p class="member-bio">{pick(m.bio, lang)}</p>
-              </div>
-            ))}
-          </div>
-        </Fragment>
-      );
-    })}
+    <div class="grid team-grid" style="margin-top:28px">
+      {team.map((m) => (
+        <div class="card member">
+          <Photo lang={lang} ratio="1/1" src={m.photo} alt={m.name} />
+          <h3 class="member-name">{m.name}</h3>
+          <p class="member-role">{pick(m.role, lang)}</p>
+          <p class="member-bio">{pick(m.bio, lang)}</p>
+        </div>
+      ))}
+    </div>
   </div></section>
 </Layout>

@@ -9,7 +9,7 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const cards = [['about/programs','nav.programs','ab.programs.d'],['about/international','nav.international','ab.international.d'],['about/news','nav.news','ab.news.d'],['about/methodologies','nav.methodologies','ab.methodologies.d'],['about/team','nav.team','ab.team.d']];
-const featured = ['giedre-blazgiene', 'rita-navikiene', 'kristina-balci', 'dalia-trapinskiene']
+const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'ruta-statkute']
   .map((s) => team.find((m) => m.slug === s)!);
 ---
 <Layout lang={lang} title={t('ab.title')} description={t('ab.desc')} path="about">
