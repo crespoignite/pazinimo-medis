@@ -10,6 +10,25 @@ const store = {
 };
 let consent = store.get('pzm_consent');
 
+// First page and referrer of this visit, captured once per session so a lead
+// carries where the journey started, not the page the form happens to sit on.
+function firstTouch() {
+  try {
+    if (!sessionStorage.getItem('pzm_landing')) {
+      sessionStorage.setItem('pzm_landing', location.pathname + location.search);
+      sessionStorage.setItem('pzm_referrer', document.referrer || '');
+    }
+  } catch {}
+}
+firstTouch();
+
+// GA4 client id from the _ga cookie (GA1.1.<id1>.<id2> -> "<id1>.<id2>").
+// Present only after analytics consent, which is what links a lead to its GA journey.
+function gaClientId() {
+  const m = document.cookie.match(/(?:^|;\s*)_ga=GA\d\.\d\.(\d+\.\d+)/);
+  return m ? m[1] : '';
+}
+
 // Loads GA4, Google Ads and the Meta Pixel. Runs once, only after consent.
 function loadTags() {
   if (window.__tagsLoaded) return;
@@ -109,7 +128,20 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
   const phoneHidden = form.querySelector('input[type="hidden"][name="phone"]');
   const syncPhone = () => { if (phoneHidden) phoneHidden.value = num && num.value.trim() ? `${cc ? cc.value + ' ' : ''}${num.value.trim()}` : ''; };
 
-  const syncAll = () => { syncGroups(); syncPhone(); };
+  // Tracking fields that fill the Pipedrive custom fields: first-touch landing page
+  // and referrer, the GA client id, and the marketing-consent record. setField writes
+  // even an empty value, so "No" consent and a direct (no-referrer) visit are recorded.
+  const setField = (n, v) => { const i = form.querySelector(`input[type="hidden"][name="${n}"]`); if (i) i.value = v; };
+  const syncTracking = () => {
+    try {
+      setField('landing_page', sessionStorage.getItem('pzm_landing') || location.pathname + location.search);
+      setField('referrer', sessionStorage.getItem('pzm_referrer') || document.referrer || '');
+    } catch {}
+    setField('marketing_consent', consent === 'yes' ? 'Yes' : consent === 'no' ? 'No' : '');
+    setField('ga_client_id', consent === 'yes' ? gaClientId() : '');
+  };
+
+  const syncAll = () => { syncGroups(); syncPhone(); syncTracking(); };
   syncAll();
   form.addEventListener('change', syncAll);
 
