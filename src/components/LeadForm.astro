@@ -45,7 +45,7 @@ const countries: [string, string, string][] = [
   data-thanks={localePath(lang, 'thank-you')} data-sending={T('form.sending')} data-error={T('form.error')} data-pick={T('form.pick')}>
   <input type="hidden" name="form-name" value={name} />
   <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-  {['lang','page','source','ab_variant','faq_topic','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map((n) => <input type="hidden" name={n} value={n === 'source' ? name : ''} />)}
+  {['lang','page','source','ab_variant','faq_topic','utm_source','utm_medium','utm_campaign','utm_content','utm_term','ga_client_id','landing_page','referrer','marketing_consent'].map((n) => <input type="hidden" name={n} value={n === 'source' ? name : ''} />)}
 
   <div class="f"><label for={`${name}-name`}><span class="lt">{T('form.name')}</span><span class="en">{E('form.name')}</span></label><input id={`${name}-name`} name="name" autocomplete="name" required /></div>
   <div class="f"><label for={`${name}-email`}><span class="lt">{T('form.email')}</span><span class="en">{E('form.email')}</span></label><input id={`${name}-email`} name="email" type="email" autocomplete="email" required /></div>

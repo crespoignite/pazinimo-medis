@@ -48,19 +48,64 @@ function base(version) {
   return version === 'v2' ? `https://${HOST}/api/v2` : `https://${HOST}/v1`;
 }
 
-async function pd(version, path, body) {
+async function pd(version, path, body, method = 'POST') {
   const url = `${base(version)}${path}?api_token=${encodeURIComponent(TOKEN)}`;
   const res = await fetch(url, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.success === false) {
     const detail = json.error || json.message || `HTTP ${res.status}`;
-    throw new Error(`Pipedrive ${version} POST ${path} failed: ${detail}`);
+    throw new Error(`Pipedrive ${version} ${method} ${path} failed: ${detail}`);
   }
   return json.data;
+}
+
+// --- Tracking custom fields on the Person ---------------------------------
+// The school creates these fields in Pipedrive (utm_source, utm_medium,
+// utm_campaign, ga_client_id, landing_page, referrer, marketing_consent) and
+// the website fills them here. Fields are resolved by name, so a field renamed
+// to "UTM Source" still matches. The map is fetched once per warm function.
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+let fieldCache = null;
+async function personFieldMap() {
+  if (fieldCache) return fieldCache;
+  const fields = await pd('v1', '/personFields', undefined, 'GET');
+  const map = {};
+  for (const f of fields || []) {
+    if (f && f.name && f.key) map[norm(f.name)] = { key: f.key, type: f.field_type, options: f.options || [] };
+  }
+  fieldCache = map;
+  return map;
+}
+// Yes/No text to the option id of a single-option field.
+const optionId = (field, label) => {
+  const want = norm(label);
+  const o = (field.options || []).find((x) => norm(x.label) === want);
+  return o ? o.id : null;
+};
+// Builds { fieldKey: value } for the tracking fields that exist and have a value.
+async function trackingCustomFields(data) {
+  const map = await personFieldMap();
+  const out = {};
+  const text = {
+    utm_source: data.utm_source, utm_medium: data.utm_medium, utm_campaign: data.utm_campaign,
+    ga_client_id: data.ga_client_id, landing_page: data.landing_page, referrer: data.referrer,
+  };
+  for (const [name, value] of Object.entries(text)) {
+    const f = map[norm(name)];
+    const v = (value || '').trim();
+    if (f && v) out[f.key] = v;
+  }
+  const consentField = map[norm('marketing_consent')];
+  if (consentField && data.marketing_consent) {
+    const isEnum = consentField.type === 'enum' || consentField.type === 'set';
+    const v = isEnum ? optionId(consentField, data.marketing_consent) : data.marketing_consent;
+    if (v != null && v !== '') out[consentField.key] = v;
+  }
+  return out;
 }
 
 export default async (req) => {
@@ -97,6 +142,15 @@ export default async (req) => {
       emails: data.email ? [{ value: data.email, primary: true, label: 'home' }] : [],
       phones: data.phone ? [{ value: data.phone, primary: true, label: 'mobile' }] : [],
     });
+
+    // 1b. Tracking fields onto the Person (custom fields). Best-effort: a failure
+    // here must not lose the lead, so it is caught and logged on its own.
+    try {
+      const cf = await trackingCustomFields(data);
+      if (Object.keys(cf).length) await pd('v1', `/persons/${person.id}`, cf, 'PUT');
+    } catch (e) {
+      console.error('Pipedrive custom-field update failed:', e.message);
+    }
 
     // 2. Lead
     const title = isBooking
