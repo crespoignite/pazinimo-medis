@@ -155,6 +155,8 @@ const lt: Record<string, string> = {
   'kg.addr.vk': 'Vilnius, Pievų g. 4. Darželis.',
   'kg.addr.k': 'Kaunas, Vilties g. 2 – darželis ir mokykla nuo priešmokyklinės iki 5 klasės.',
   'kg.voice.title': 'Tėvų atsiliepimai',
+  'kg.voice.family': 'Šeima',
+  'kg.voice.father': 'Tėtis',
   'kg.proof': 'Lietuvos privati mokykla Nr. 1 pagal 2026 m. valstybinių brandos egzaminų rezultatus',
 
   // ---- 3. School ----

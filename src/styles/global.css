@@ -333,6 +333,7 @@ body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
 .voice-quote-text{margin:0;border:0}
 .voice-quote-text p{margin:0 0 12px;color:var(--ink-soft);font-size:1.05rem}
 .voice-quote-text cite{display:block;margin-top:14px;font-style:normal;font-weight:700;color:var(--ink)}
+.kgv-photo{display:block;width:auto;height:auto;max-width:100%;max-height:260px;border-radius:14px;margin-bottom:14px;box-shadow:var(--shadow)}
 [data-voice].is-off{display:none}
 @media (max-width:720px){.voices-body{grid-template-columns:1fr}}
 .team-grid{grid-template-columns:repeat(4,1fr);align-items:start}

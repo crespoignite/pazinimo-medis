@@ -120,7 +120,27 @@ const campuses = [
 
   <section class="section" aria-labelledby="voice">
     <div class="wrap grid g2">
-      <div class="card k voice"><h2 id="voice" style="font-size:1.4rem">{t('kg.voice.title')}</h2><p class="campus-note">{t('home.quotes.note')}</p></div>
+      <div class="card k voice" data-kg-voices>
+        <h2 id="voice" style="font-size:1.4rem">{t('kg.voice.title')}</h2>
+        <div class="tabs" role="tablist" aria-label={t('kg.voice.title')}>
+          <button type="button" role="tab" id="kgt-family" aria-controls="kgp-family" aria-selected="true" data-kgtab="family">{t('kg.voice.family')}</button>
+          <button type="button" role="tab" id="kgt-father" aria-controls="kgp-father" aria-selected="false" data-kgtab="father">{t('kg.voice.father')}</button>
+        </div>
+        <div class="voice-panel kgv" role="tabpanel" id="kgp-family" aria-labelledby="kgt-family" data-kgpanel="family">
+          <img class="kgv-photo" src="/photos/voices/kg-family.jpg" alt="" aria-hidden="true" loading="lazy" width="534" height="800" />
+          <blockquote class="voice-quote-text">
+            <p>Nuostabus ir jaukus, namus primenantis, meile ir rūpesčiu dvelkiantis darželis. Pati geriausia ir tinkamiausia vieta mažyliui adaptuotis, socializuotis ir augti! Ramybės jausmas nuvedus vaikutį į šį darželį – garantuotas. Atvedusi sūnelį į darželį, visada jaučiuosi jį palikusi patikimiausiose, o svarbiausia, mylinčiose rankose.</p>
+            <cite>— Vyčio tėveliai Vilus ir Vilmantė</cite>
+          </blockquote>
+        </div>
+        <div class="voice-panel kgv is-off" role="tabpanel" id="kgp-father" aria-labelledby="kgt-father" data-kgpanel="father">
+          <img class="kgv-photo" src="/photos/voices/kg-father.jpg" alt="" aria-hidden="true" loading="lazy" width="533" height="800" />
+          <blockquote class="voice-quote-text">
+            <p>Jauki aplinka ir atsidavusios auklėtojos leidžia mūsų vaikui čia jaustis kaip namuose. Taip pat labai vertiname vidines šventes, kurios suburia visą bendruomenę ir sukuria ypatingą jausmą.</p>
+            <cite>— Tėtis Tomas</cite>
+          </blockquote>
+        </div>
+      </div>
       <div>
         <h2 style="font-size:1.4rem">{t('home.faq.title')}</h2>
         <FaqList lang={lang} items={topFaqs('k')} short />
@@ -159,6 +179,18 @@ const campuses = [
         }, { threshold: 0.2 });
         sgCards.forEach((c) => io.observe(c));
       }
+    }
+
+    // Parent comments: tab switch between the two testimonials.
+    const kgVoices = document.querySelector<HTMLElement>('[data-kg-voices]');
+    if (kgVoices) {
+      const tabs = [...kgVoices.querySelectorAll<HTMLElement>('[data-kgtab]')];
+      const panels = [...kgVoices.querySelectorAll<HTMLElement>('[data-kgpanel]')];
+      const show = (k: string) => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.kgtab === k)));
+        panels.forEach((pp) => pp.classList.toggle('is-off', pp.dataset.kgpanel !== k));
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.kgtab!)));
     }
   </script>
 </Layout>
