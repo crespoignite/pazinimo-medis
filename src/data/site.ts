@@ -18,8 +18,12 @@ export const site = {
     k: { name: 'Kaunas, Vilties g. 2', city: 'kaunas' },
   },
   campaign: {
-    enabled: true,
+    enabled: false,
     slug: 'summer-camp',
+    // ISO date (YYYY-MM-DD). The banner hides itself after this day, in the
+    // browser too, so an expired campaign disappears without a rebuild.
+    // Empty means no expiry. The content engine will set enabled, slug and ends.
+    ends: '',
     // The banner links to a standalone landing page with its own URL and form ID.
   },
 };

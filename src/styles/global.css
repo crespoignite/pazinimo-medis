@@ -107,6 +107,8 @@ p{margin:0 0 1em}
 
 /* hero carousel */
 .hero{padding:clamp(24px,4vw,48px) 0 0}
+/* City tabs sit centered in the white gap between the hero and the next band. */
+.citytabs-gap{padding-top:clamp(16px,3vw,28px);padding-bottom:clamp(16px,3vw,28px)}
 .hero-copy{max-width:48rem;margin-bottom:28px}
 .carousel{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
 .slides{display:flex;transition:transform .5s ease}
