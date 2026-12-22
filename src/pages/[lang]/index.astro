@@ -198,8 +198,12 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
       });
       panels.forEach((p) => {
         const btn = p.querySelector<HTMLElement>('.pa-trigger');
-        p.addEventListener('mouseenter', () => { if (fine.matches) open(p); });
-        btn?.addEventListener('focus', () => open(p));
+        // Desktop opens on hover/focus. Touch opens on tap only: binding hover
+        // and focus on touch made the text flash open then close on the same tap.
+        if (fine.matches) {
+          p.addEventListener('mouseenter', () => open(p));
+          btn?.addEventListener('focus', () => open(p));
+        }
         btn?.addEventListener('click', () => open(p));
       });
     });

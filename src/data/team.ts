@@ -78,6 +78,61 @@ export const team: Member[] = [
     },
   },
   {
+    slug: 'daiva-mickeviciene',
+    name: 'Daiva Mickevičienė',
+    photo: '/photos/team/daiva-mickeviciene.jpg',
+    group: 'directors',
+    role: { lt: 'Kalinausko padalinio pavaduotoja pradiniam ugdymui', en: 'Deputy Head for Primary, Kalinausko campus' },
+    bio: {
+      lt: 'Koordinuoja 0–4 klasių ugdymo procesą, rūpinasi ugdymo kokybe, mokinių pažanga ir mokytojų bendradarbiavimu bei tobulėjimu.',
+      en: 'Coordinates teaching across grades 0 to 4 and looks after teaching quality, student progress and the collaboration and growth of teachers.',
+    },
+  },
+  {
+    slug: 'ausra-degutyte-kancauskiene',
+    name: 'Aušra Degutytė-Kančauskienė',
+    photo: '/photos/team/ausra-degutyte-kancauskiene.jpg',
+    group: 'directors',
+    role: { lt: 'Tarptautinių projektų vadovė', en: 'Head of International Projects' },
+    bio: {
+      lt: 'Inicijuoja ir įgyvendina tarptautinius švietimo projektus, plėtoja tarptautines partnerystes, rūpinasi mokinių ir darbuotojų tarptautinio mokymosi galimybėmis bei koordinuoja Cambridge ugdymo programos įgyvendinimą.',
+      en: 'Initiates and delivers international education projects, builds international partnerships, opens up international learning for students and staff, and coordinates the Cambridge programme.',
+    },
+  },
+  {
+    slug: 'genovaite-kyne',
+    name: 'Genovaitė Kynė',
+    photo: '/photos/team/genovaite-kyne.jpg',
+    group: 'directors',
+    role: { lt: '9–12 klasių ugdymo kokybės vadovė', en: 'Lead for Grades 9 to 12 Learning Quality' },
+    bio: {
+      lt: 'Atsako už 9–12 klasių ugdymo kokybę ir mokinių pažangą, diegia tyrinėjimais grįstą mokymąsi. Geografijos mokytoja ekspertė, geografijos vadovėlių autorė ir edukologijos doktorantė.',
+      en: 'Responsible for teaching quality and student progress in grades 9 to 12, bringing in inquiry-based learning. An expert geography teacher, author of geography textbooks and a doctoral candidate in education.',
+    },
+  },
+  {
+    slug: 'laura-monkeviciute-aliukone',
+    name: 'Laura Monkevičiūtė-Aliukonė',
+    photo: '/photos/team/laura-monkeviciute-aliukone.jpg',
+    group: 'directors',
+    role: { lt: 'Ozo darželio-mokyklos padalinio vadovė', en: 'Head of the Ozo Kindergarten-School' },
+    bio: {
+      lt: 'Vadovauja Ozo darželio-mokyklos padalinio veiklai, rūpinasi ugdymo kokybe ir kasdienės veiklos organizavimu. Telkia pedagogų komandą bendram tikslui, skatina bendradarbiavimą bei profesinį augimą ir kuria saugią, palaikančią ir kiekvieno vaiko poreikius atliepiančią ugdymo aplinką.',
+      en: 'Leads the Ozo kindergarten-school, caring for teaching quality and the running of each day. She brings the teaching team together around a shared goal, encourages collaboration and professional growth, and builds a safe, supportive environment that answers every child\u2019s needs.',
+    },
+  },
+  {
+    slug: 'ana-raciuviene',
+    name: 'Ana Račiuvienė',
+    photo: '/photos/team/ana-raciuviene.jpg',
+    group: 'directors',
+    role: { lt: 'Pavaduotoja ikimokykliniam ugdymui ir Pievų padalinio vadovė', en: 'Deputy Head for Preschool and Head of the Pievų branch' },
+    bio: {
+      lt: 'Organizuoja, koordinuoja ir užtikrina ikimokyklinio ugdymo proceso įgyvendinimą, vykdo jo stebėseną ir vertinimą, rūpinasi nuosekliu ugdymo kokybės užtikrinimu bei nuolatiniu tobulinimu darželyje.',
+      en: 'Organises, coordinates and ensures the delivery of preschool education, monitors and evaluates it, and looks after consistent quality and continuous improvement in the kindergarten.',
+    },
+  },
+  {
     slug: 'irmina-dobiliene',
     name: 'Irmina Dobilienė',
     photo: '/photos/team/irmina-dobiliene.jpg',

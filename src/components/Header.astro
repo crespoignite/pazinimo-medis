@@ -15,7 +15,7 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
       <img class="brand-logo" src={logo} alt={t('site.name')} width="111" height="44" />
       <small>{t('site.cities')}</small>
     </a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" id="burger">{t('nav.menu')}</button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" id="burger" aria-label={t('nav.menu')} data-open={t('nav.menu')} data-close={t('nav.close')}>{t('nav.menu')}</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href={p('kindergarten')} aria-current={is('kindergarten') ? 'page' : undefined}>{t('nav.kindergarten')}</a>
       <a href={p('school')} aria-current={is('school') ? 'page' : undefined}>{t('nav.school')}</a>
@@ -23,8 +23,9 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
       <a href={p('admissions')} aria-current={is('admissions') ? 'page' : undefined}>{t('nav.admissions')}</a>
       <a href={p('faq')} aria-current={is('faq') ? 'page' : undefined}>{t('nav.faq')}</a>
       <div class="has-sub">
-        <a href={p('about')} aria-haspopup="true" aria-current={cur === p('about') ? 'page' : undefined}>{t('nav.about')} ▾</a>
-        <div class="sub">
+        <a href={p('about')} aria-haspopup="true" aria-current={cur === p('about') ? 'page' : undefined}>{t('nav.about')}</a>
+        <button type="button" class="subtoggle" aria-expanded="false" aria-controls="about-sub" aria-label={t('nav.about')}>▾</button>
+        <div class="sub" id="about-sub">
           {sub.map(([h, k]) => <a href={p(h)} aria-current={is(h) ? 'page' : undefined}>{t(k)}</a>)}
         </div>
       </div>
@@ -39,5 +40,18 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
 </header>
 <script>
   const h = document.getElementById('header'); const b = document.getElementById('burger');
-  b?.addEventListener('click', () => { const o = h!.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  b?.addEventListener('click', () => {
+    const o = h!.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(o));
+    b.textContent = (o ? b.dataset.close : b.dataset.open) || '';
+    b.setAttribute('aria-label', (o ? b.dataset.close : b.dataset.open) || '');
+    document.documentElement.classList.toggle('nav-open', o);
+  });
+  h?.querySelectorAll('.subtoggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const parent = btn.closest('.has-sub');
+      const open = parent!.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
 </script>

@@ -26,6 +26,8 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+html.nav-open{overflow:hidden}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--head);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em;font-weight:500}
 h1{font-size:clamp(2.1rem,4.8vw,3.6rem);font-weight:500}
@@ -61,6 +63,7 @@ p{margin:0 0 1em}
 .nav a,.nav button.navbtn{font:inherit;font-weight:700;font-size:.96rem;text-decoration:none;padding:.5em .85em;border-radius:var(--pill);color:var(--ink);background:none;border:0;cursor:pointer}
 .nav a:hover,.nav button.navbtn:hover,.nav a[aria-current="page"]{background:var(--accent-bg)}
 .has-sub{position:relative}
+.subtoggle{all:unset;pointer-events:none;cursor:default;padding:0 .15em;font-size:.72em;line-height:1;vertical-align:middle}
 .sub{display:none;position:absolute;right:0;top:100%;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px;flex-direction:column}
 .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:flex}
 .sub a{display:block}
@@ -71,13 +74,22 @@ p{margin:0 0 1em}
 .lang a[aria-current="true"]{background:var(--ink);color:#fff}
 .burger{display:none;margin-left:auto;font:inherit;font-weight:700;background:none;border:1.5px solid var(--ink);border-radius:var(--radius);padding:.45em .8em;cursor:pointer}
 @media (max-width:1080px){
-  .burger{display:inline-block}
+  .burger{display:inline-block;order:1;margin-left:auto}
   .nav,.head-tools{display:none}
-  .header.open .nav,.header.open .head-tools{display:flex}
-  .header.open .wrap{flex-wrap:wrap;padding-bottom:16px}
-  .header.open .nav{flex-direction:column;align-items:stretch;width:100%;margin:0}
-  .header.open .head-tools{width:100%;justify-content:space-between}
-  .sub{position:static;display:flex;box-shadow:none;border:0;padding:0 0 0 14px}
+  /* Open menu is a full-screen overlay; the sticky header becomes fixed and opaque. */
+  .header.open{position:fixed;inset:0;z-index:100;background:#fff;overflow-y:auto;border-bottom:0}
+  .header.open .wrap{min-height:100%;flex-wrap:wrap;align-items:flex-start;gap:12px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:40px}
+  .header.open .brand{order:0}
+  .header.open .nav{order:3;display:flex;flex-direction:column;align-items:stretch;width:100%;margin:0;gap:2px}
+  .header.open .head-tools{order:4;display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:10px}
+  .header.open .nav>a,.header.open .has-sub>a{padding:.6em .1em;font-size:1.12rem;border-bottom:1px solid var(--line)}
+  .has-sub{flex-wrap:wrap;align-items:center}
+  .has-sub>a{flex:1 1 auto}
+  .subtoggle{pointer-events:auto;cursor:pointer;font-size:1rem;padding:.4em .6em;margin-left:auto}
+  .sub{position:static;display:none;box-shadow:none;border:0;padding:2px 0 8px 16px}
+  .has-sub.open .sub{display:flex}
+  /* Keep the floating Book button from covering the open menu. */
+  .header.open~.float-book{display:none}
 }
 
 /* banner */
@@ -87,7 +99,7 @@ p{margin:0 0 1em}
 .campaign .c-t{display:block;font-size:clamp(1.3rem,3vw,2rem);font-weight:800;line-height:1.15}
 .campaign .c-s{display:block;opacity:.92;margin-top:6px}
 .campaign .c-b{flex:none;background:#fff;color:var(--ink);font-weight:800;padding:.75em 1.3em;border-radius:var(--radius)}
-@media (max-width:560px){.campaign{padding:0 18px}.campaign .c-s{display:none}.campaign .c-b{padding:.6em 1em;font-size:.92rem}}
+@media (max-width:560px){.campaign{height:auto;min-height:120px;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 18px}.campaign .c-s{display:block;font-size:.9rem;margin-top:4px}.campaign .c-b{padding:.6em 1.1em;font-size:.92rem;align-self:flex-start}}
 .crumbs{padding:14px 0 0;font-size:.9rem;color:var(--ink-soft)}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .crumbs li+li::before{content:"›";margin-right:6px}
@@ -225,7 +237,7 @@ body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
 
 /* floating button */
 .float-book{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 8px 24px rgba(10,27,91,.3);padding:1em 1.5em}
-@media (max-width:600px){.float-book{left:16px;right:16px}}
+@media (max-width:600px){.float-book{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}
 
 /* Slow ink-spill colour cycle on the floating button: blue -> green -> violet -> blue.
    Each colour floods in from the lower-left with a soft bleeding edge, then settles
@@ -257,6 +269,8 @@ body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
 
 /* footer */
 .footer{background:var(--navy);color:#dfe6f7;padding:56px 0 28px;margin-top:40px}
+/* Clear the fixed floating Book button so it never hides the copyright line. */
+@media (max-width:600px){.footer{padding-bottom:104px}}
 .footer a{color:#fff}
 .footer h4{margin:0 0 10px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#a9b8e0}
 .footer ul{list-style:none;padding:0;margin:0}
@@ -390,7 +404,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
   .hero-cover{display:block;min-height:0}
   .hc-media{position:relative;width:100%;height:300px;order:2}
   .hero-cover{display:flex;flex-direction:column}
-  .hc-ctl{top:auto;bottom:10px;right:10px}
+  .hc-ctl{top:10px;bottom:auto;right:10px}
   .hc-copy{order:1;padding-bottom:12px}
   .hc-copy>*{max-width:none}
   .hc-fade{inset:auto 0 0 0;height:300px;background:linear-gradient(180deg,rgb(var(--hc-rgb)) 0%,rgba(var(--hc-rgb),0) 35%)}
@@ -709,6 +723,7 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
   .pa-open{position:static;inset:auto;opacity:0;max-height:0;overflow:hidden;padding:0 20px;transition:none}
   .pa.is-open .pa-open{opacity:1;max-height:none;padding:18px 20px 22px}
   .pa-desc{max-height:none;overflow:visible}
+  .progacc-photos .pa.is-open .pa-trigger{min-height:260px}
 }
 @media (prefers-reduced-motion:reduce){.pa,.pa-tab,.pa-open{transition:none}}
 
