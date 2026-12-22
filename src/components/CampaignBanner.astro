@@ -4,12 +4,23 @@ import { site } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 // Switch the banner on or off with site.campaign.enabled. Text and link come from the active campaign.
+// An optional end date (site.campaign.ends) hides it after that day, at build time and in the browser.
+const c = site.campaign as { enabled: boolean; slug: string; ends?: string };
+const endTs = c.ends ? new Date(`${c.ends}T23:59:59`).getTime() : 0;
+const expired = endTs > 0 && Date.now() > endTs;
+const show = c.enabled && !expired;
 ---
-{site.campaign.enabled && (
-  <div class="campbar"><div class="wrap">
-    <a class="campaign" role="region" aria-label={t('banner.aria')} href={localePath(lang, `campaign/${site.campaign.slug}`)} data-cta="campaign_banner">
+{show && (
+  <div class="campbar" data-campaign-ends={c.ends || undefined}><div class="wrap">
+    <a class="campaign" role="region" aria-label={t('banner.aria')} href={localePath(lang, `campaign/${c.slug}`)} data-cta="campaign_banner">
       <span><span class="c-t">{t('banner.head')}</span><span class="c-s">{t('banner.sub')}</span></span>
       <span class="c-b">{t('banner.cta')}</span>
     </a>
   </div></div>
 )}
+<script>
+  // Hide an expired campaign banner even if a cached build is still being served.
+  const el = document.querySelector<HTMLElement>('[data-campaign-ends]');
+  const ends = el?.getAttribute('data-campaign-ends');
+  if (el && ends && Date.now() > new Date(`${ends}T23:59:59`).getTime()) el.remove();
+</script>
