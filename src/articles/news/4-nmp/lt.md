@@ -1,7 +1,7 @@
 ---
 title: „Pažinimo medžio“ ketvirtokų sėkmė NMPP: vidurkiai viršijo Lietuvos rezultatus, o kas trečias mokinys pasiekė aukštesnįjį lygį
 date: 2026-06-18
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/Svetaines-naujienos-foto-2.jpg
+image: /photos/news/4-nmp.jpg
 ---
 „Pažinimo medžio“ ugdymo filosofija grindžiama įsitikinimu, kad visapusiškas vaiko ugdymas lemia aukštus akademinius pasiekimus. Tai patvirtina ir 2025–2026 m. m. nacionalinių mokinių pasiekimų patikrinimų (NMPP) rezultatai – 42 Vilniaus ir Kauno mokyklų „Pažinimo medžio“ ketvirtokai pademonstravo tvirtas akademines žinias ir rezultatus, viršijančius šalies vidurkį jau kelerius metus iš eilės.
 

@@ -1,7 +1,7 @@
 ---
 title: Pažinimo medis fourth graders succeed in the national tests: averages beat Lithuania's, and one in three pupils reached the higher level
 date: 2026-06-18
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/Svetaines-naujienos-foto-2.jpg
+image: /photos/news/4-nmp.jpg
 ---
 The Pažinimo medis philosophy rests on the belief that educating the whole child leads to high academic achievement. The 2025–2026 results of the national student achievement tests (NMPP) confirm it. Forty-two fourth graders from the Pažinimo medis schools in Vilnius and Kaunas showed solid academic knowledge, with results above the national average for several years in a row.
 

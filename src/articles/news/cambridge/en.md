@@ -1,7 +1,7 @@
 ---
 title: Pažinimo medis becomes a school in the international Cambridge network
 date: 2026-06-09
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/5939_GS-photo-scaled.jpg
+image: /photos/news/cambridge.jpg
 ---
 We are proud to announce that Pažinimo medis has received international Cambridge accreditation. We now belong to one of the most widely recognised international education models in the world, used by schools in more than 160 countries.
 

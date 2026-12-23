@@ -7,8 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "i18n:report": "node scripts/i18n-report.mjs",
-    "prebuild": "node scripts/fetch-news-images.mjs"
+    "i18n:report": "node scripts/i18n-report.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

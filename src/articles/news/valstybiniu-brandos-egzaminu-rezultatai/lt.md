@@ -1,7 +1,7 @@
 ---
 title: IV-osios laidos abiturientai valstybiniuose brandos egzaminuose pasiekė aukštą akademinį lygį
 date: 2026-07-15
-image: https://pazinimomedis.lt/wp-content/uploads/2026/07/Svetaines-naujienos-foto.png
+image: /photos/news/valstybiniu-brandos-egzaminu-rezultatai.jpg
 ---
 IV-osios „Pažinimo medžio“ gimnazijos laidos abiturientai vėl įrodė, kad nuoseklus darbas atneša puikių rezultatų – visi 12 mokinių įgijo vidurinį išsilavinimą ir sėkmingai įveikė valstybinių brandos egzaminų (VBE) maratoną.
 
