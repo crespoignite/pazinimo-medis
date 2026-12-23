@@ -157,6 +157,10 @@ const lt: Record<string, string> = {
   'kg.voice.title': 'Tėvų atsiliepimai',
   'kg.voice.family': 'Šeima',
   'kg.voice.father': 'Tėtis',
+  'kg.voice.family.text': 'Nuostabus ir jaukus, namus primenantis, meile ir rūpesčiu dvelkiantis darželis. Pati geriausia ir tinkamiausia vieta mažyliui adaptuotis, socializuotis ir augti! Ramybės jausmas nuvedus vaikutį į šį darželį – garantuotas. Atvedusi sūnelį į darželį, visada jaučiuosi jį palikusi patikimiausiose, o svarbiausia, mylinčiose rankose.',
+  'kg.voice.family.author': '— Vyčio tėveliai Vilus ir Vilmantė',
+  'kg.voice.father.text': 'Jauki aplinka ir atsidavusios auklėtojos leidžia mūsų vaikui čia jaustis kaip namuose. Taip pat labai vertiname vidines šventes, kurios suburia visą bendruomenę ir sukuria ypatingą jausmą.',
+  'kg.voice.father.author': '— Tėtis Tomas',
   'kg.proof': 'Lietuvos privati mokykla Nr. 1 pagal 2026 m. valstybinių brandos egzaminų rezultatus',
 
   // ---- 3. School ----
