@@ -1,7 +1,7 @@
 ---
 title: „Pažinimo medžio“ gimnazistų PUPP rezultatai vėl viršijo šalies vidurkius
 date: 2026-06-19
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/Svetaines-naujienos-foto.png
+image: /photos/news/gimnazistu-pupp-rezultatai-virsijo-salies-vidurkius.jpg
 ---
 2025–2026 m. m. dešimtokų pagrindinio ugdymo pasiekimų patikrinimų (PUPP) rezultatai parodė tvirtą „Pažinimo medžio“ gimnazijos mokinių pasirengimą tolesniam mokymosi etapui. Lietuvių kalbos ir literatūros bei matematikos rezultatų vidurkiai viršijo šalies vidurkius, o lyginant su praėjusiais metais išaugo ir matematikos pasiekimai.
 

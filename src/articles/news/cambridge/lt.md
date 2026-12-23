@@ -1,7 +1,7 @@
 ---
 title: „Pažinimo medis“ tapo tarptautinio Cambridge tinklo mokykla
 date: 2026-06-09
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/5939_GS-photo-scaled.jpg
+image: /photos/news/cambridge.jpg
 ---
 Didžiuojamės galėdami pranešti, kad mokykla „Pažinimo medis“ gavo tarptautinę Cambridge akreditaciją ir tapo viena iš plačiausiai pasaulyje pripažintų tarptautinio ugdymo modelių, taikomų daugiau nei 160 šalių mokyklose, bendruomenės dalimi.
 
