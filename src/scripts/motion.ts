@@ -31,7 +31,6 @@ $$('[data-rh]').forEach((root) => {
   };
   let i = 0;
   let playing = motion;
-  let progress = 0;
   const go = async (n: number) => {
     const next = slides[n];
     load(next);
@@ -42,10 +41,14 @@ $$('[data-rh]').forEach((root) => {
     load(slides[(n + 1) % slides.length]);
   };
   if (slides.length > 1) {
-    const tick = () => { if (playing && progress < 0.05 && !document.hidden) go((i + 1) % slides.length); gsap.delayedCall(5.5, tick); };
-    addEventListener('load', () => gsap.delayedCall(4.5, tick));
+    // A new photo every 3 seconds, in the circle and at full screen, while the opening is in view.
+    let inView = true;
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(root);
+    const tick = () => { if (playing && inView && !document.hidden) go((i + 1) % slides.length); };
+    let timer = setInterval(tick, 3000);
+    addEventListener('load', () => load(slides[1]));
     const label = () => { if (!btn) return; btn.setAttribute('aria-label', btn.dataset[playing ? 'lPause' : 'lPlay']!); btn.dataset.state = playing ? 'on' : 'off'; root.classList.toggle('still', !playing); };
-    btn?.addEventListener('click', () => { playing = !playing; label(); if (playing) go((i + 1) % slides.length); });
+    btn?.addEventListener('click', () => { playing = !playing; label(); if (playing) { clearInterval(timer); tick(); timer = setInterval(tick, 3000); } });
     label();
   }
   if (motion && root.classList.contains('rh-open')) {
@@ -65,7 +68,6 @@ $$('[data-rh]').forEach((root) => {
       p: 1, ease: 'none',
       scrollTrigger: { trigger: root, start: () => `top+=${extra()} top`, end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
       onUpdate: () => {
-        progress = st.p;
         stage.style.setProperty('--p', st.p.toFixed(4));
         copy.toggleAttribute('inert', st.p > 0.45);
         after?.toggleAttribute('inert', st.p < 0.6);
