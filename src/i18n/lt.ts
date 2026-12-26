@@ -556,7 +556,7 @@ const lt: Record<string, string> = {
   'ft.events': 'Renginiai',
   'doc.desc': 'Vieši „Pažinimo medžio“ dokumentai: ugdymo planai, valgiaraščiai, kainynas ir mokyklos taisyklės.',
   'doc.lead': 'Dokumentai, kuriuos mokykla skelbia viešai. Jie atidaromi PDF formatu.',
-  'consent.text': 'Naudojame analitinius slapukus, kad suprastume, kaip naudojamasi svetaine. Jie įjungiami tik jums sutikus.',
+  'consent.text': 'Analitiniai slapukai įjungiami tik jums sutikus.',
   'consent.accept': 'Sutinku',
   'consent.decline': 'Nesutinku',
   '404.title': 'Puslapis nerastas | „Pažinimo medis“',

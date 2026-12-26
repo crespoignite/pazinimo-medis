@@ -16,7 +16,7 @@ const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'rut
   .map((s) => team.find((m) => m.slug === s)!);
 ---
 <Layout lang={lang} title={t('ab.title')} description={t('ab.desc')} path="about">
-  <PageHead title={t('ab.h1')} lead={t('ab.lead')} photo="/photos/school-girls-g5.jpg" pos="58% 40%"><p class="rh-proof" style="margin:28px 0 0">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a></p></PageHead>
+  <PageHead title={t('ab.h1')} lead={t('ab.lead')} photo="/photos/school-girls-g5.jpg" pos="58% 40%" wide><p class="rh-proof" style="margin:28px 0 0">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a></p></PageHead>
   <section class="duo" aria-labelledby="story">
     <div class="duo-pic"><Img src="/photos/campus/gymnasium-kalinausko.jpg" alt="" eager="low" sizes="(max-width: 860px) 100vw, 55vw" /></div>
     <div class="duo-t"><h2 id="story" set:html={hl(t('ab.story.title'))}></h2><p class="lead">{t('ab.story.body')}</p></div>

@@ -736,3 +736,39 @@ body:has(.consent:not([hidden])) .rh-pause{bottom:86px}
 
 .form-top a{white-space:nowrap;display:inline-block}
 a.link{width:fit-content}
+
+/* The rings answer the open value: each value fills one ring, the last fills them all */
+.vals-rings .rm{opacity:.35;transition:opacity .6s,color .6s}
+.vals-rings{opacity:.75}
+.vals:has(.vr1[data-open="true"]) .vals-rings .rm4,.vals:has(.vr2[data-open="true"]) .vals-rings .rm3,.vals:has(.vr3[data-open="true"]) .vals-rings .rm2,.vals:has(.vr4[data-open="true"]) .vals-rings .rm1{opacity:1}
+.vals:has(.vr2[data-open="true"]) .vals-rings .rm3{color:var(--violet)}
+.vals:has(.vr3[data-open="true"]) .vals-rings .rm2{color:var(--teal)}
+.vals:has(.vr4[data-open="true"]) .vals-rings .rm1{color:#fff}
+.vals:has(.vr5[data-open="true"]) .vals-rings .rm{opacity:1;color:#fff}
+
+/* Page openings with their own use of the rings */
+.phead-steps.tags{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:clamp(1.9rem,3.7vw,4rem);padding-left:10%}
+.phead .phead-steps .tg{display:block;white-space:nowrap;padding:.12em .4em .18em .3em;letter-spacing:-.035em}
+.phead .phead-steps .tg i{font-style:normal;opacity:.75;margin-right:.35em}
+body[data-tone] .phead .phead-steps .tg1{background:var(--cobalt);color:#fff}
+body[data-tone] .phead .phead-steps .tg2{background:var(--sky);color:var(--navy);margin-left:1.6em}
+body[data-tone] .phead .phead-steps .tg3{background:var(--teal);color:var(--navy);margin-left:.7em}
+body[data-tone] .phead .phead-steps .tg4{background:var(--navy);color:#fff;margin-left:2.2em}
+.orb{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--tone);translate:-50% -50%}
+.phead-lens .orb img{position:static;inset:auto;width:100%;height:100%}
+.orb1{left:10%;top:26%}.orb2{left:4.5%;top:58%}.orb3{left:24%;top:88%}
+.phead.wide .phead-lens{width:150%;margin:-16% 0 -26%}
+.ev-p{display:block;font-size:.86rem;font-weight:600;margin-top:2px}
+@media (max-width:860px){
+  .phead-lens:has(.phead-steps){margin:4px 0 -16vw;width:100%}
+  .phead-steps.tags{font-size:min(8.4vw,2.2rem);padding-left:0}
+  .orb{border-width:4px}
+  .phead.wide .phead-lens{width:108vw;margin:0 -30vw -40vw auto}
+}
+@media (max-width:760px){
+  .consent div{flex-direction:row}
+  .filters{grid-template-columns:1fr 1fr!important;gap:12px!important;padding:16px!important}
+  .filters>div{min-width:0}
+}
+@media (max-width:860px) and (min-height:780px){html:lang(en) .rh-stage{--cy:86}}
+@media (max-width:860px){html:lang(lt) .rh-stage{--cy:95;min-height:760px}.rh:not(.rh-open) .rh-stage{min-height:740px}}

@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
 <Layout lang={lang} tone="navy" title={t('tm.title')} description={t('tm.desc')} path="about/team">
-  <PageHead title={t('tm.h1')} lead={t('tm.lead')} photo="/photos/campus/kaunas-school.jpg" pos="50% 70%" />
+  <PageHead title={t('tm.h1')} lead={t('tm.lead')} photo="/photos/campus/kaunas-school.jpg" pos="50% 70%" orbit={[team[0], team[1], team[2]].map((m) => m.photo)} />
   <section class="section"><div class="wrap">
     <div class="grid team-grid" style="margin-top:28px">
       {team.map((m, i) => (

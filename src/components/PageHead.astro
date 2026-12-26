@@ -1,14 +1,15 @@
 ---
 // The opening of every inner page. photo: shown inside the rings. figure: a short figure shown inside the rings instead.
-// Without either, the rings stand alone. The page colour comes from the tone prop on Layout.
+// steps: a short path of labels across the rings. orbit: small portraits that sit on the outer ring, around the photo.
+// Without any of them, the rings stand alone. The page colour comes from the tone prop on Layout.
 import RingMark from './RingMark.astro';
 import Img from './Img.astro';
-const { title, lead = '', photo = '', pos = '50% 50%', figure, note = '' } = Astro.props as {
-  title: string; lead?: string; photo?: string; pos?: string; figure?: { pre?: string; big: string; sub?: string }; note?: string;
+const { title, lead = '', photo = '', pos = '50% 50%', figure, steps, orbit = [], wide = false } = Astro.props as {
+  title: string; lead?: string; photo?: string; pos?: string; figure?: { pre?: string; big: string; sub?: string }; steps?: string[]; orbit?: string[]; wide?: boolean;
 };
-const lens = !!photo || !!figure;
+const lens = !!photo || !!figure || !!steps;
 ---
-<section class:list={['phead', { lens }]} aria-labelledby="h1">
+<section class:list={['phead', { lens, wide }]} aria-labelledby="h1">
   {!lens && <RingMark class="phead-rings" />}
   <div class="wrap">
     <div class="phead-t">
@@ -20,7 +21,9 @@ const lens = !!photo || !!figure;
       <div class="phead-lens">
         <RingMark rings={2} />
         {photo ? <Img src={photo} alt="" eager pos={pos} sizes="(max-width: 860px) 60vw, 30vw" />
+          : steps ? <div class="phead-steps tags" aria-hidden="true">{steps.map((s, i) => <span class={`tg tg${i + 1}`}><i>{i + 1}</i>{s}</span>)}</div>
           : <p class="phead-fig">{figure!.pre && <span>{figure!.pre}</span>}<b>{figure!.big}</b>{figure!.sub && <span>{figure!.sub}</span>}</p>}
+        {orbit.map((src, i) => <span class={`orb orb${i + 1}`}><Img src={src} alt="" eager sizes="140px" /></span>)}
       </div>
     )}
   </div>

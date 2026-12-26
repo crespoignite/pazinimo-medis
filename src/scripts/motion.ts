@@ -81,7 +81,7 @@ if (motion) {
     gsap.fromTo(el, { clipPath: 'circle(0% at 50% 40vh)' }, {
       clipPath: 'circle(150% at 50% 40vh)', ease: 'power1.in',
       scrollTrigger: {
-        trigger: el, start: 'top 98%', end: 'top 42%', scrub: 0.5,
+        trigger: el, start: 'top 98%', end: 'top 60%', scrub: 0.5,
         onUpdate: ({ progress: p }) => {
           el.style.setProperty('--rv', p.toFixed(3));
           if (p <= 0 || p >= 1) { layer.style.opacity = '0'; return; }
