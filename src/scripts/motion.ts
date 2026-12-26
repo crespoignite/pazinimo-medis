@@ -120,7 +120,17 @@ const accordion = (root: HTMLElement, items: HTMLElement[]) => {
     b.addEventListener('click', () => open(it));
   });
 };
-$$('[data-values]').forEach((r) => accordion(r, $$('.vr', r)));
+$$('[data-values]').forEach((r) => {
+  const rows = $$('.vr', r);
+  accordion(r, rows);
+  // The bars keep one height, so each text gets the length it needs, up to the edge of the page.
+  const fit = () => rows.forEach((v) => {
+    const room = r.clientWidth - parseFloat(getComputedStyle(v).marginLeft) - v.querySelector<HTMLElement>('.vr-h')!.offsetWidth;
+    v.style.setProperty('--vw', `${Math.floor(Math.min(room, 520))}px`);
+  });
+  new ResizeObserver(fit).observe(r);
+  document.fonts.ready.then(fit);
+});
 $$('[data-pacc]').forEach((r) => accordion(r, $$('.pc', r)));
 
 // ---- Tabs (voices)

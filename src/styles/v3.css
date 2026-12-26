@@ -193,22 +193,26 @@ html:not(.js) .rh-pause{display:none}
 .vlist{display:flex;flex-direction:column;align-items:flex-start}
 .vr{--c:var(--sky);--on:var(--navy);display:flex;max-width:100%;background:var(--c);color:var(--on)}
 .vr2{--c:var(--violet);--on:#fff}.vr3{--c:var(--teal);--on:var(--navy)}.vr4{--c:#fff;--on:var(--navy)}.vr5{--c:var(--navy);--on:#fff}
-.vr-h{display:flex;align-items:center;gap:.5em;border:0;background:none;color:inherit;font:500 clamp(1.6rem,3.7vw,3.6rem)/1.02 var(--head);letter-spacing:-.035em;text-align:left;padding:.24em .5em .3em .3em;cursor:pointer;flex:none}
+.vr-h{display:flex;align-items:center;gap:.5em;border:0;background:none;color:inherit;font:500 clamp(1.45rem,3.1vw,3.3rem)/1.06 var(--head);letter-spacing:-.035em;text-align:left;padding:0 .5em 0 .3em;cursor:pointer;flex:none}
 .vr-n{position:relative;width:1.25em;aspect-ratio:1;display:grid;place-items:center;flex:none}
 .vr-n .ringmark{position:absolute!important;inset:0;transition:rotate .9s var(--ease)}
 .vr[data-open="true"] .vr-n .ringmark{rotate:140deg}
 .vr-n i{font:600 .4em/1 var(--head);letter-spacing:0;font-style:normal}
 .vr-p{display:grid;grid-template-columns:0fr;opacity:0;visibility:hidden;transition:grid-template-columns .6s var(--ease),opacity .3s,visibility 0s .5s}
 .vr-p>div{overflow:hidden;min-width:0;display:flex;align-items:center}
-.vr-p p{margin:0;flex:none;width:min(27rem,30vw);padding:12px 28px 12px 12px;font-size:1.02rem;line-height:1.4}
+.vr-p p{margin:0;flex:none;width:max-content;max-width:var(--vw,min(30rem,28vw));padding:0 28px 0 8px;font-size:1rem;line-height:1.35}
 .vr[data-open="true"] .vr-p{grid-template-columns:1fr;opacity:1;visibility:visible;transition:grid-template-columns .6s var(--ease),opacity .4s .15s,visibility 0s}
-@media (min-width:861px){.vr2{margin-left:3.4vw}.vr3{margin-left:1.2vw}.vr4{margin-left:5.4vw}.vr5{margin-left:2.2vw}.vr{min-height:calc(clamp(1.6rem,3.7vw,3.6rem)*1.8)}}
-@media (max-width:860px){
+/* Every bar has the same height. The open one grows in length until its text fits. */
+@media (min-width:1101px){.vr2{margin-left:3.4vw}.vr3{margin-left:1.2vw}.vr4{margin-left:5.4vw}.vr5{margin-left:2.2vw}.js .vr{height:clamp(100px,7.4vw,116px)}}
+@media (max-width:1100px){
   .vr{flex-direction:column;width:100%}
   .vr-p{grid-template-columns:1fr;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease),opacity .3s,visibility 0s .4s}
   .vr[data-open="true"] .vr-p{grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease),opacity .3s .1s,visibility 0s}
   .vr-p>div{min-height:0}
-  .vr-p p{width:auto;flex:1;padding:0 20px 22px 20px}
+  .vr-p p{width:auto;max-width:none;flex:1;padding:0 20px 22px 20px}
+  .vr-h{min-height:68px}
+}
+@media (max-width:860px){
   .vals-rings{width:150vw;right:-70vw;top:24%}
 }
 html:not(.js) .vr-p{grid-template-columns:1fr;opacity:1;visibility:visible}
