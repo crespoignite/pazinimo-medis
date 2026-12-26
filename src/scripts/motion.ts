@@ -126,7 +126,7 @@ $$('[data-values]').forEach((r) => {
   // The bars keep one height, so each text gets the length it needs, up to the edge of the page.
   const fit = () => rows.forEach((v) => {
     const room = r.clientWidth - parseFloat(getComputedStyle(v).marginLeft) - v.querySelector<HTMLElement>('.vr-h')!.offsetWidth;
-    v.style.setProperty('--vw', `${Math.floor(Math.min(room, 520))}px`);
+    v.style.setProperty('--vw', `${Math.floor(Math.min(room, 640))}px`);
   });
   new ResizeObserver(fit).observe(r);
   document.fonts.ready.then(fit);
