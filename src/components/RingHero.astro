@@ -9,8 +9,10 @@ import { useT, type Lang } from '../i18n';
 export interface Slide { src: string; alt: string; x: number; y: number; z?: number }
 const { lang, slides, eyebrow, title, blocks, open = false } = Astro.props as { lang: Lang; slides: Slide[]; eyebrow: string; title: string; blocks: string; open?: boolean };
 const t = useT(lang);
+// Without "after" text the photo opens clean, with nothing over it.
+const after = Astro.slots.has('after');
 ---
-<section class:list={['rh', { 'rh-open': open }]} data-rh aria-labelledby="h1">
+<section class:list={['rh', { 'rh-open': open, 'rh-clean': open && !after }]} data-rh aria-labelledby="h1">
   <div class="rh-pin">
     <div class="rh-stage">
       <RingMark weight={2.1} rings={2} class="rh-rings" />
@@ -33,6 +35,6 @@ const t = useT(lang);
         </button>
       )}
     </div>
-    {open && <div class="rh-after"><div class="wrap"><slot name="after" /></div></div>}
+    {open && after && <div class="rh-after"><div class="wrap"><slot name="after" /></div></div>}
   </div>
 </section>

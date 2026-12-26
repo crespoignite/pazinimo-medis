@@ -29,7 +29,7 @@ const slides = [
 const inside = ['cambridge', 'entrepreneurship', 'lab'].map((n, i) => ({ photo: `/photos/sc-prog-${n}.jpg`, t: t(`sc.prog.${i + 1}.t`), d: t(`sc.prog.${i + 1}.d`) }));
 ---
 <Layout lang={lang} title={t('sc.title')} description={t('sc.desc')} path="school" stage="school">
-  <RingHero lang={lang} slides={slides} eyebrow={t('nav.school')} title={t('sc.h1')} blocks={t('sc.h1Blocks')}>
+  <RingHero lang={lang} slides={slides} eyebrow={t('nav.school')} title={t('sc.h1')} blocks={t('sc.h1Blocks')} open>
     <p class="rh-lead">{t('sc.lead')}</p>
     <p class="rh-proof">{t('sc.proof.title')}. <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('sc.proof.d')}</a></p>
     <div class="row"><a class="btn on-tone" href={p('admissions/book')} data-cta="sc_book">{t('cta.book')}</a><a class="btn line" href={p('pricing') + '#school'}>{t('cta.seePricing')}</a></div>

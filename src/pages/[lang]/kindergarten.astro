@@ -33,7 +33,7 @@ const inside = [
 ];
 ---
 <Layout lang={lang} title={t('kg.title')} description={t('kg.desc')} path="kindergarten" stage="kindergarten">
-  <RingHero lang={lang} slides={slides} eyebrow={t('nav.kindergarten')} title={t('kg.h1')} blocks={t('kg.h1Blocks')}>
+  <RingHero lang={lang} slides={slides} eyebrow={t('nav.kindergarten')} title={t('kg.h1')} blocks={t('kg.h1Blocks')} open>
     <p class="rh-lead">{t('kg.lead')}</p>
     <div class="row"><a class="btn on-tone" href={p('admissions/book')} data-cta="kg_come_see">{t('cta.book')}</a><a class="btn line" href={p('pricing') + '#kindergarten'}>{t('cta.seePricing')}</a></div>
     <CityTabs lang={lang} scrollTo="addr" />

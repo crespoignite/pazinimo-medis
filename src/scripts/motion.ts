@@ -51,16 +51,24 @@ $$('[data-rh]').forEach((root) => {
   if (motion && root.classList.contains('rh-open')) {
     const stage = root.querySelector<HTMLElement>('.rh-pin')!;
     const copy = root.querySelector<HTMLElement>('.rh-copy')!;
-    const after = root.querySelector<HTMLElement>('.rh-after')!;
+    const after = root.querySelector<HTMLElement>('.rh-after');
     const st = { p: 0 };
+    // On short screens the opening is taller than the window: scroll to its end first, then pin and open the photo.
+    const extra = () => {
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 0;
+      return Math.max(0, stage.offsetHeight + top - innerHeight);
+    };
+    const measure = () => root.style.setProperty('--extra', `${extra()}px`);
+    measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
     gsap.to(st, {
       p: 1, ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: root, start: () => `top+=${extra()} top`, end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
       onUpdate: () => {
         progress = st.p;
         stage.style.setProperty('--p', st.p.toFixed(4));
         copy.toggleAttribute('inert', st.p > 0.45);
-        after.toggleAttribute('inert', st.p < 0.6);
+        after?.toggleAttribute('inert', st.p < 0.6);
       },
     });
   }
