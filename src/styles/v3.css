@@ -559,3 +559,13 @@ body:has(.consent:not([hidden])) .float-book{bottom:78px}
 /* A picture that lives on another host and fails to load leaves the logo rings in its place */
 .nw-pic{background:var(--ice) url(/brand/symbol-white.png) center/auto 60% no-repeat}
 .nw-pic:not(:has(img)){background-color:var(--cobalt)}
+.menu-cta,.menu-rings{display:none}
+.subtoggle{transition:rotate .35s var(--ease)}
+.has-sub.open .subtoggle{rotate:180deg}
+@media (max-width:1080px){
+  .header.open .nav>.menu-cta{display:inline-flex;align-self:flex-start;margin-top:22px;color:var(--navy);font:600 1.1rem/1 var(--head);letter-spacing:0;padding:.95em 1.5em}
+  .header.open .menu-rings{display:block;position:fixed;z-index:-1;right:-52vw;bottom:-34vw;width:104vw;height:auto;color:var(--sky);opacity:.45;pointer-events:none}
+  .header.open .has-sub .subtoggle{margin:0;padding:0;min-width:48px;font-size:1.3rem}
+}
+
+.f input,.f select,.f textarea{min-width:0;max-width:100%}

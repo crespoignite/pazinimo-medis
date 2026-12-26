@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Photo from '../../../components/Photo.astro';
+import PageHead from '../../../components/PageHead.astro';
 import { useT, locales, type Lang } from '../../../i18n';
 import { site } from '../../../data/site';
 export const getStaticPaths = () => locales.map((lang) => ({ params: { lang, slug: site.campaign.slug } }));
@@ -9,19 +9,11 @@ const lang = Astro.params.lang as Lang;
 const slug = Astro.params.slug;
 const t = useT(lang);
 ---
-<Layout lang={lang} title={t('cp.title')} path={`campaign/${slug}`} noindex bare>
-  <section class="section alt" aria-labelledby="opener">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 id="opener">{t('cp.h1')}</h1>
-        <p class="lead">{t('cp.lead')}</p>
-        <a class="btn accent" href="#form" data-cta="campaign_form">{t('banner.cta')}</a>
-      </div>
-      <Photo lang={lang} ratio="4/3" label={t('cp.h1')} />
-    </div>
-  </section>
+<Layout lang={lang} title={t('cp.title')} path={`campaign/${slug}`} noindex bare bodyTone="cobalt" description={t('cp.lead')}>
+  <PageHead title={t('cp.h1')} lead={t('cp.lead')}>
+    <p style="margin-top:28px"><a class="btn on-tone" href="#form" data-cta="campaign_form">{t('banner.cta')}</a></p>
+  </PageHead>
   <section class="section" id="form" aria-label={t('cta.book')}>
     <div class="wrap"><LeadForm lang={lang} kind="campaign" /><p class="campus-note" style="margin-top:16px">{t('cp.slogan')}</p></div>
   </section>
-  <section class="strip"><div class="wrap"><strong>{t('site.slogan')}</strong></div></section>
 </Layout>

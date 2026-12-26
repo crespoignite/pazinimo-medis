@@ -1,5 +1,6 @@
 ---
 import { useT, localePath, otherLang, locales, type Lang } from '../i18n';
+import RingMark from './RingMark.astro';
 import { site } from '../data/site';
 const { lang, path = '', stage } = Astro.props as { lang: Lang; path?: string; stage?: 'kindergarten' | 'school' };
 const logo = stage === 'kindergarten' ? site.logoDark : site.logoWhite;
@@ -29,7 +30,9 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
           {sub.map(([h, k]) => <a href={p(h)} aria-current={is(h) ? 'page' : undefined}>{t(k)}</a>)}
         </div>
       </div>
+      <a class="btn on-tone menu-cta" href={p('admissions/book')} data-cta="menu_book">{t('cta.book')}</a>
     </nav>
+    <RingMark class="menu-rings" />
     <div class="head-tools">
       <a class="phone" href={site.phoneHref}>{site.phone}</a>
       <div class="lang" role="group" aria-label={t('nav.language')}>
@@ -40,13 +43,22 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
 </header>
 <script>
   const h = document.getElementById('header'); const b = document.getElementById('burger');
-  b?.addEventListener('click', () => {
-    const o = h!.classList.toggle('open');
+  const setMenu = (o: boolean) => {
+    if (!b) return;
+    h!.classList.toggle('open', o);
     b.setAttribute('aria-expanded', String(o));
     b.textContent = (o ? b.dataset.close : b.dataset.open) || '';
     b.setAttribute('aria-label', (o ? b.dataset.close : b.dataset.open) || '');
     document.documentElement.classList.toggle('nav-open', o);
+    // While the menu covers the page, the page behind it stays out of the tab order.
+    document.querySelectorAll<HTMLElement>('main, .crumbs, .footer').forEach((e) => { e.inert = o; });
+  };
+  b?.addEventListener('click', () => setMenu(!h!.classList.contains('open')));
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (h!.classList.contains('open')) { setMenu(false); b?.focus(); }
   });
+  matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   h?.querySelectorAll('.subtoggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const parent = btn.closest('.has-sub');
