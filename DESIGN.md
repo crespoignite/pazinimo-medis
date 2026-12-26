@@ -17,7 +17,12 @@ Branch `website-v3`. It starts from `website-v2` and keeps every page, address, 
 - **Rings:** `RingMark.astro` draws the arcs of the logo itself, measured from `favicon.svg`. Do not draw other ring patterns.
 
 ## Homepage order
-Who we are, where your child begins (stage finder with prices), what we stand for, how we learn, how to join, voices, questions, news, closing.
+Who we are, where your child begins (kindergarten or school, then Vilnius or Kaunas), what we stand for, how we learn, how to join, voices, questions, news, closing.
 
 ## Photos
 Originals live in `public/photos`. Run `npm run images` after adding one: it writes the WebP sizes and `src/data/images.json`.
+
+## Text and photos
+- All wording is the approved wording from `website-v2`. Design work never adds, drops or rewrites a line.
+- Rings never sit behind running text.
+- Only use photos that the approved site already used.

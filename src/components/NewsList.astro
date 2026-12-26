@@ -31,8 +31,9 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
     {list.map((n, i) => (
       <a class="nw-item" href={href(n)} {...ext(n)}>
         {imgOf(n) && <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
-        <span class="nw-date">{fmt(n.date)}{n.textLang && ` · ${t('nw.lt')}`}</span>
+        <span class="nw-date">{fmt(n.date)}</span>
         <h3 lang={n.textLang}>{n.title}</h3>
+        <span class="link">{t('cta.readMore')}</span>
       </a>
     ))}
   </div>
@@ -54,15 +55,15 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
       {grid.map((n) => (
         <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
           {imgOf(n) ? <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-          <span class="campus-note">{fmt(n.date)}{n.textLang && ` · ${t('nw.lt')}`}</span>
+          <span class="campus-note">{fmt(n.date)}</span>
           <h3 lang={n.textLang}>{n.title}</h3>
         </a>
       ))}
     </div>
     <h2 style="margin-top:48px" set:html={hl(t('nw.older'))}></h2>
-    {years.map((y, i) => (
-      <details class="older-d" open={i === 0}>
-        <summary><h3 class="older-y">{y}</h3><span>{older.filter((n) => n.date.startsWith(y)).length}</span></summary>
+    {years.map((y) => (
+      <details class="older-d" open>
+        <summary><h3 class="older-y">{y}</h3><i aria-hidden="true"></i></summary>
         <ul class="older">
           {older.filter((n) => n.date.startsWith(y)).map((n) => (
             <li data-news-item data-tags={tags(n.title)}><a href={href(n)} lang={n.textLang} {...ext(n)}>{n.title}</a><span>{fmt(n.date)}</span></li>
@@ -76,7 +77,6 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         const btns = [...bar.querySelectorAll<HTMLElement>('button')];
         btns.forEach((b) => b.addEventListener('click', () => {
           const f = b.dataset.f!;
-          if (f !== 'all') document.querySelectorAll<HTMLDetailsElement>('.older-d').forEach((d) => { d.open = true; });
           btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
           document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((el) => {
             el.style.display = f === 'all' || (el.dataset.tags || '').split(' ').includes(f) ? '' : 'none';

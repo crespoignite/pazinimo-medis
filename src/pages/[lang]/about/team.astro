@@ -1,9 +1,8 @@
 ---
 import PageHead from '../../../components/PageHead.astro';
-import RingMark from '../../../components/RingMark.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
-import { useT, pick, localePath, type Lang } from '../../../i18n';
+import { useT, pick, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
 import { team } from '../../../data/team';
 export const getStaticPaths = langPaths;
@@ -22,7 +21,6 @@ const t = useT(lang);
           <p class="member-bio">{pick(m.bio, lang)}</p>
         </div>
       ))}
-      <a class="door team-door" href={localePath(lang, 'admissions/book')} data-cta="team_book"><RingMark /><h2>{t('ad.book.t')}</h2><p>{t('ad.book.d')}</p></a>
     </div>
   </div></section>
 </Layout>

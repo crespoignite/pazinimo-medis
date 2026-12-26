@@ -1,7 +1,6 @@
 ---
 import PageHead from '../../../components/PageHead.astro';
 import RingMark from '../../../components/RingMark.astro';
-import ClosingCta from '../../../components/ClosingCta.astro';
 import { hl } from '../../../i18n/hl';
 import JoinSteps from '../../../components/JoinSteps.astro';
 import Layout from '../../../layouts/Layout.astro';
@@ -33,5 +32,4 @@ const items = ['admission', 'after-signing', 'price', 'subsidies'].map((id) => f
   <section class="section" aria-labelledby="fq">
     <div class="wrap"><h2 id="fq" set:html={hl(t('ad.faq.title'))}></h2><FaqList lang={lang} items={items} /></div>
   </section>
-  <ClosingCta lang={lang} />
 </Layout>

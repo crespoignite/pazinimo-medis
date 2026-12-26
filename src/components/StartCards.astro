@@ -1,0 +1,29 @@
+---
+// Where to start: kindergarten or school, then straight to the family's city.
+import RingMark from './RingMark.astro';
+import Img from './Img.astro';
+import { hl } from '../i18n/hl';
+import { useT, localePath, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const cards = [
+  { k: 'k', page: 'kindergarten', photo: '/photos/kindergarten-teacher-paint.jpg', pos: '50% 40%' },
+  { k: 's', page: 'school', photo: '/photos/school-hand-up.jpg', pos: '52% 40%' },
+];
+---
+<section class="starts" aria-labelledby="stage">
+  <div class="wrap"><h2 id="stage" set:html={hl(t('home.stage.title'))}></h2></div>
+  <div class="starts-2">
+    {cards.map(({ k, page, photo, pos }) => (
+      <div class={`starts-i st-${k}`}>
+        <div class="st-lens" aria-hidden="true"><RingMark weight={3} rings={2} /><Img src={photo} alt="" pos={pos} sizes="(max-width: 860px) 60vw, 26vw" /></div>
+        <h3><a href={localePath(lang, page)}>{t(`home.stage.${k}.t`)}</a></h3>
+        <p>{t(`home.stage.${k}.d`)}</p>
+        <div class="st-go">
+          {(['vilnius', 'kaunas'] as const).map((c) => <a class="btn on-tone" href={`${localePath(lang, page)}#${c}`} data-cta={`home_${k}_${c}`}>{t(`home.city.${c}`)}</a>)}
+          <a class="btn line" href={localePath(lang, page)}>{t('cta.learnMore')}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

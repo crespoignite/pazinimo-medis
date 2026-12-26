@@ -5,8 +5,8 @@ import RingHero from '../../components/RingHero.astro';
 import RingMark from '../../components/RingMark.astro';
 import PhotoAccordion from '../../components/PhotoAccordion.astro';
 import Img from '../../components/Img.astro';
+import CityTabs from '../../components/CityTabs.astro';
 import FaqList from '../../components/FaqList.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
 import { topFaqs } from '../../data/faq';
@@ -31,13 +31,12 @@ const inside = [
   { photo: '/photos/kg-inc-outdoors.jpg', t: t('kg.inc.2.t'), d: t('kg.inc.2.d') },
   { photo: '/photos/kg-inc-gentle.jpg', t: t('kg.adapt.title'), d: t('kg.adapt.body') },
 ];
-// "Vilnius, Ozo g. 37. Text" and "Vilnius, Ozo g. 37 – text" both become "Text".
-const about = (k: string) => { const s = t(k).replace(/^.*?\bg\. \d+\s*[.–]?\s*/, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 ---
 <Layout lang={lang} title={t('kg.title')} description={t('kg.desc')} path="kindergarten" stage="kindergarten">
-  <RingHero lang={lang} slides={slides} eyebrow={t('hero.1.t')} title={t('kg.h1')} blocks={t('kg.h1Blocks')}>
+  <RingHero lang={lang} slides={slides} eyebrow={t('nav.kindergarten')} title={t('kg.h1')} blocks={t('kg.h1Blocks')}>
     <p class="rh-lead">{t('kg.lead')}</p>
     <div class="row"><a class="btn on-tone" href={p('admissions/book')} data-cta="kg_come_see">{t('cta.book')}</a><a class="btn line" href={p('pricing') + '#kindergarten'}>{t('cta.seePricing')}</a></div>
+    <CityTabs lang={lang} scrollTo="addr" />
   </RingHero>
 
   <section class="section" aria-labelledby="day">
@@ -67,7 +66,7 @@ const about = (k: string) => { const s = t(k).replace(/^.*?\bg\. \d+\s*[.–]?\s
   <section class="section fee" aria-labelledby="price" data-reveal>
     <RingMark class="fee-rings" />
     <div class="wrap">
-      <div><h2 id="price">{t('kg.price.title')}</h2><p class="big">{t('pr.fromAmount', { n: startingFrom.kindergarten })} <small>{t('fee.month')}</small></p></div>
+      <div><h2 id="price">{t('kg.price.title')}</h2><p class="big">{t('pr.fromAmount', { n: startingFrom.kindergarten })} <small>{t("pr.monthlyNote")}.</small></p></div>
       <div class="fee-r"><p>{t('kg.price.d')}</p><a class="btn on-tone" href={p('pricing') + '#kindergarten'} data-cta="kg_pricing">{t('cta.seePricing')}</a></div>
     </div>
   </section>
@@ -77,10 +76,9 @@ const about = (k: string) => { const s = t(k).replace(/^.*?\bg\. \d+\s*[.–]?\s
       <h2 id="addr" set:html={hl(t('kg.addr.title'))}></h2>
       <div class="camps">
         {campuses.map((c) => (
-          <article class="camp">
+          <article class="camp" data-city={c.city}>
             <span class="cp-pic"><Img src={c.photo} alt="" sizes="(max-width: 860px) 100vw, 32vw" /></span>
-            <h3><small>{t(`home.city.${c.city}`)}</small>{c.street}</h3>
-            <p>{about(c.addr)}</p>
+            <p class="camp-a">{t(c.addr)}</p>
             <a class="link" href={map(`${c.street}, ${c.city === 'vilnius' ? 'Vilnius' : 'Kaunas'}`)} target="_blank" rel="noopener">{t('st.addr.map')}<span class="sr">, {c.street}</span></a>
           </article>
         ))}
@@ -113,5 +111,4 @@ const about = (k: string) => { const s = t(k).replace(/^.*?\bg\. \d+\s*[.–]?\s
       <FaqList lang={lang} items={topFaqs('k')} short />
     </div>
   </section>
-  <ClosingCta lang={lang} />
 </Layout>

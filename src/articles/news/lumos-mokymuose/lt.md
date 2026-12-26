@@ -8,6 +8,20 @@ Ar gabus vaikas visada mokosi puikiai? Ar greitai užduotis atlikusiam mokiniui 
 
 „Pažinimo medžio“ koordinuojamo „Erasmus+“ projekto LUMOS mokymai skirti mokytojams ir švietimo pagalbos specialistams, siekiantiems geriau atpažinti bei ugdyti gabius ir didelį potencialą turinčius mokinius įvairių gebėjimų klasėse. Pirmuosiuose susitikimuose Turkijos partnerių ir kviestinių lektorių patirtis susijungė su skirtingų šalių pedagogų klausimais bei kasdieniais iššūkiais.
 
+## Kaip atpažinti gabius mokinius ir atliepti jų poreikius?
+
+Spalio 20 d. prof. dr. Mustafa Serdar Köksal ir mokytoja Mine Türker kvietė peržiūrėti įprastus įsitikinimus apie gabumus. Aukšti pažymiai ar vieno intelekto testo rezultatas neatskleidžia viso vaiko potencialo. Svarbu stebėti, kokius klausimus mokinys kelia, kaip sprendžia problemas, kur atsiskleidžia jo kūrybiškumas ir kas skatina gilintis. Atpažinimui reikalingi įvairūs informacijos šaltiniai – mokytojų ir tėvų pastebėjimai, mokinių darbai, vertinimai ir veikla skirtingose situacijose.
+
+Mokymuose pabrėžta, kad gabiems mokiniams taip pat reikia kryptingos pagalbos. Pernelyg lengvos užduotys ir nuolatinis laukimas, kol darbą baigs bendraklasiai, gali mažinti motyvaciją, skatinti nuobodulį ir elgesio sunkumus. Todėl svarbu pasiūlyti gilesnį, sudėtingesnį turinį, atviras problemas ir mokinio mokymosi tempą atitinkančias veiklas. Kartu būtina pastebėti emocinius bei socialinius poreikius – perfekcionizmą, aplinkinių lūkesčių spaudimą ar sunkumus užmezgant ryšius su bendraamžiais.
+
+## Kūrybiškumas ir praktiniai sprendimai klasėje
+
+Spalio 22 d. dėmesys persikėlė į praktinius sprendimus. Universiteto dėstytoja ir vaikų knygų autorė Zeynep Olgun Pamuk dalijosi būdais, kaip pamokose jungti smalsumą, pasakojimą, meną ir savęs pažinimą. Vienas pavyzdžių – veikla apie Rozetės akmenį: mokiniai pirmiausia spėliojo, tyrinėjo ir kūrė savo paaiškinimus, o susipažinę su istoriniu kontekstu rašė dėkingumo žinutes bei grupėse kūrė savąją ženklų sistemą. Taip istorijos ir kalbos pažinimas virto kūrybos, bendradarbiavimo ir refleksijos patirtimi.
+
+Svarbi šios sesijos mintis – suteikti mokiniams galimybę rinktis, klausti ir pagrįsti savo mintis. Emociškai saugioje aplinkoje vaikai gali išbandyti idėjas, priimti neapibrėžtumą ir keisti nuomonę. Mokytojo vaidmuo čia – kurti sąlygas tyrinėjimui ir padėti mokiniams atrasti jiems prasmingus mokymosi kelius.
+
+Mine Türker taip pat pristatė kasdienėje klasės veikloje pritaikomų diferenciavimo idėjų: anksčiau užduotis baigusių mokinių kampelius, loginius galvosūkius, tyrinėjimo korteles, skaitmeninių istorijų bei žaidimų kūrimą. Dalyviai iš Graikijos, Kroatijos ir Lietuvos dalijosi savo patirtimis, aptarė mokytojų laiko ir darbo krūvio iššūkius bei bendrų, pakartotinai naudojamų užduočių rinkinių naudą.
+
 ![](/photos/news/lumos-mokymuose-1.jpg)
 
 ## Kaip atpažinti gabius mokinius ir atliepti jų poreikius?
@@ -55,6 +69,8 @@ Diskusijoje aptarta ir tai, kaip reaguoti į vaiko nusivylimą. Inga atkreipė d
 Abiejų „Pažinimo medžio“ specialisčių sesijose išryškėjo glaudus ryšys tarp mokymosi aplinkos, ugdymo metodų ir vaiko emocinės gerovės. Aiškus mokymosi tikslas, tinkamas iššūkis ir galimybė rinktis padeda mokiniui augti, o saugus santykis su suaugusiuoju suteikia drąsos bandyti, klysti ir mokytis iš savo patirties.
 
 Vitalija ir Inga kvietė pedagogus pradėti nuo nedidelių, kasdienėje praktikoje įgyvendinamų pokyčių – peržiūrėti vieną užduotį, suteikti mokiniui prasmingą pasirinkimą ar pasidomėti ne tik jo pasiektu rezultatu, bet ir tuo, kaip jis jautėsi mokydamasis.
+
+## Kviečiame prisijungti prie kitų LUMOS mokymų!
 
 Spalio 20–lapkričio 12 dienomis vykstantis LUMOS mokymų ciklas apima šešias tiesiogines nuotolines sesijas ir dvi savarankiško mokymosi veiklas. Artimiausiuose susitikimuose dėmesys bus skiriamas technologijų integravimui į ugdymą ir tėvų įtraukimui.
 

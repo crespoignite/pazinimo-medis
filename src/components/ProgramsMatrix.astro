@@ -32,11 +32,10 @@ const dirColor: Record<string, string> = { tech: 'var(--blue)', think: 'var(--pu
   <div class="daytabs" role="tablist" aria-label={t('pg.week')}>
     {events.map((e) => <button type="button" role="tab" data-day={e.d} aria-selected="false">{dayName(e.d).slice(0, 3)}</button>)}
   </div>
-  <h2 class="sr">{t('pg.week')}</h2>
   <div class="week" id="m-week">
     {events.map((e) => (
       <section class="day" data-day={e.d} aria-label={dayName(e.d)}>
-        <h3>{dayName(e.d)}</h3>
+        <h2>{dayName(e.d)}</h2>
         {e.list.map(({ it, x }: any) => (
           <button type="button" class="ev" style={`--c:${dirColor[it.direction] || 'var(--ink)'}`} aria-haspopup="dialog" {...attrs(it)}>
             <span class="ev-t">{x.time}</span>
@@ -50,7 +49,7 @@ const dirColor: Record<string, string> = { tech: 'var(--blue)', think: 'var(--pu
       </section>
     ))}
   </div>
-  <h3 style="margin-top:32px">{t('pg.flex')}</h3>
+  <h2 class="flex-h">{t('pg.flex')}</h2>
   <div class="others">
     {others.map((it) => (
       <button type="button" class="ev" style={`--c:${dirColor[it.direction] || 'var(--ink)'}`} aria-haspopup="dialog" {...attrs(it)}>

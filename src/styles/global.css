@@ -424,7 +424,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 .daytabs{display:none}
 .week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start}
 .day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:8px}
-.day h3{font-size:1rem;margin:0 0 2px}
+.day h2{font-size:1rem;margin:0 0 2px}
 .day-none{display:none;margin:0;color:var(--ink-soft);font-size:.88rem}
 .day.is-empty .day-none{display:block}
 .ev{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;padding:9px 10px 9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);box-shadow:0 1px 2px rgba(10,27,91,.05);transition:transform .12s,box-shadow .12s}
@@ -449,7 +449,7 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
   .week{grid-template-columns:1fr}
   .day{display:none}
   .day.on{display:flex}
-  .day h3{display:none}
+  .day h2{display:none}
 }
 
 /* brand graphic element: concentric arcs from the 2026 identity, used sparingly */

@@ -1,7 +1,6 @@
 ---
 import PageHead from '../../../components/PageHead.astro';
 import RingMark from '../../../components/RingMark.astro';
-import ClosingCta from '../../../components/ClosingCta.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { useT, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
@@ -13,8 +12,7 @@ const t = useT(lang);
   <PageHead title={t('me.h1')} lead={t('me.lead')} photo="/photos/school-lab-micro.jpg" pos="50% 50%" />
   <section class="mt">
     {[1, 2, 3, 4].map((n) => (
-      <article><RingMark /><h2>{t(`sc.b${n}.t`)}</h2><p class="mt-d">{t(`sc.b${n}.d`)}</p><p>{t(`me.b${n}.x`)}</p></article>
+      <article><RingMark /><h2>{t(`sc.b${n}.t`)}</h2><p class="mt-d">{t(`sc.b${n}.d`)}</p><p>{t(`me.b${n}.x`)}</p>{t('me.more') && <p class="mt-more">{t('me.more')}</p>}</article>
     ))}
   </section>
-  <ClosingCta lang={lang} />
 </Layout>

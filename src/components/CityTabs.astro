@@ -12,7 +12,9 @@ const t = useT(lang);
   const tabs = document.querySelector('[data-city-tabs]');
   if (tabs) {
     const btns = [...tabs.querySelectorAll<HTMLElement>('[data-tab]')];
+    // The chosen city is remembered for the visit and used by the booking form, so a family picks it once.
     const show = (city: string) => {
+      try { sessionStorage.setItem('pzm_city', city); } catch {}
       btns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === city)));
       document.querySelectorAll<HTMLElement>('[data-city]').forEach((el) => el.classList.toggle('is-off', el.dataset.city !== city));
     };
@@ -21,6 +23,9 @@ const t = useT(lang);
       const target = (tabs as HTMLElement).dataset.scroll;
       if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
-    show(location.hash === '#kaunas' ? 'kaunas' : 'vilnius');
+    let saved: string | null = null;
+    try { saved = sessionStorage.getItem('pzm_city'); } catch {}
+    const asked = location.hash.slice(1);
+    show(asked === 'kaunas' || asked === 'vilnius' ? asked : saved === 'kaunas' ? 'kaunas' : 'vilnius');
   }
 </script>

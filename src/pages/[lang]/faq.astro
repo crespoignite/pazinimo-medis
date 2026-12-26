@@ -1,6 +1,5 @@
 ---
 import PageHead from '../../components/PageHead.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
 import Layout from '../../layouts/Layout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { useT, localePath, pick, type Lang } from '../../i18n';
@@ -28,7 +27,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f
       <p style="margin-top:24px"><a class="btn accent" href={localePath(lang, 'admissions/ask')}>{t('cta.ask')}</a></p>
     </div>
   </section>
-  <ClosingCta lang={lang} />
 </Layout>
 <script>
   const tabs = [...document.querySelectorAll<HTMLElement>('[data-tab]')];

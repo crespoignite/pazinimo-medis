@@ -2,7 +2,7 @@
 import Img from '../../../../components/Img.astro';
 import RingMark from '../../../../components/RingMark.astro';
 import Layout from '../../../../layouts/Layout.astro';
-import { getArticles } from '../../../../data/articles';
+import news from '../../../../data/news.json';
 import { parseMd } from '../../../../lib-md';
 import { useT, localePath, type Lang } from '../../../../i18n';
 
@@ -18,10 +18,10 @@ const slug = Astro.params.slug as string;
 const t = useT(lang);
 const ltOnly = lang === 'en' && !get(slug, 'en');
 const raw = get(slug, lang) ?? get(slug, 'lt');
+const orig = news.find((n) => n.slug === slug);
 const { meta, html } = parseMd(raw);
 const p = (x: string) => localePath(lang, x);
 const date = new Date(meta.date).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const more = getArticles(lang).filter((n) => n.local && n.slug !== slug).slice(0, 3);
 const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
 ---
 <Layout lang={lang} title={`${meta.title} | ${t('site.brand')}`} description={lead} path={`about/news/${slug}`}>
@@ -32,14 +32,13 @@ const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 
       <p class="phead-lead">{date}</p>
     </div></header>
     <div class="section"><div class="wrap">
-    {ltOnly && <p class="campus-note">{t('nw.draft')}</p>}
+    {lang === 'en' && <p class="campus-note">{t('nw.draft')} {orig && <a class="link" href={orig.url} rel="noopener">{t('nw.original')}</a>}</p>}
     {meta.image && <Img class="art-pic" src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
     <div class="art-cols">
       <div class="prose" lang={ltOnly ? 'lt' : undefined} set:html={html} />
       <aside class="art-side">
         <a class="door" href={p('admissions/book')} data-cta="news_book"><RingMark /><h2>{t('nw.ctaTitle')}</h2><p>{t('cta.book')}</p></a>
-        <h2 class="art-more">{t('nw.more')}</h2>
-        <ul class="older">{more.map((n) => <li><a href={p(`about/news/${n.slug}`)} lang={n.textLang}>{n.title}</a></li>)}</ul>
+        <p><a class="link" href={p('admissions/ask')} data-cta="news_ask">{t('cta.ask')}</a></p>
       </aside>
     </div>
     </div></div>

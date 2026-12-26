@@ -8,7 +8,7 @@ import FaqList from '../../components/FaqList.astro';
 import { faqs } from '../../data/faq';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
-import { kindergarten, school, extras, eur, eurYear, startingFrom } from '../../data/pricing';
+import { kindergarten, school, extras, eur, eurYear } from '../../data/pricing';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
@@ -21,10 +21,11 @@ const meals = [
 ];
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
-  <PageHead title={t('pr.h1')} lead={t('pr.lead')} figure={{ pre: t('fig.from'), big: t('money', { n: startingFrom.kindergarten }), sub: t('fee.month') }}><CityTabs lang={lang} year /></PageHead>
+  <PageHead title={t('pr.h1')} lead={t('pr.lead')} photo="/photos/how-self.jpg" pos="50% 40%"><CityTabs lang={lang} year /></PageHead>
   <section class="section">
     <div class="wrap">
 
+      {t('pr.verify') && <p class="campus-note"><em>{t('pr.verify')}</em></p>}
       <div class="pt" style="--k:var(--teal)">
       <div class="pt-side"><h2 id="kindergarten" set:html={hl(t('pr.tab.k'))}></h2>
         <p>{t('pr.annualNote')}</p><p>{t('pr.note.k.1')} <a class="link" href="#school">{t('pr.note.k.link')}</a></p></div>
@@ -65,10 +66,10 @@ const meals = [
 
   <section class="tri">
     <div><h2>{t('pr.extras.title')}</h2>
-      <ul><li>{t('pr.enrol')} <b>{t('money', { n: extras.enrolment })}</b></li><li>{t('pr.after')} <b>{t('money.month', { n: extras.afterSchool })}</b></li></ul></div>
+      <ul><li>{t('pr.enrol')}: <b>{t('money', { n: extras.enrolment })}</b></li><li>{t('pr.after')}: <b>{t('money.month', { n: extras.afterSchool })}</b></li></ul></div>
     <div><h2>{t('pr.discounts.title')}</h2>
       <ul>{[1, 2, 3, 4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
-      <p>{t('pr.discounts.note')} <a class="link" href={p('admissions/ask')} data-cta="pricing_discount">{t('pr.discounts.ask')}</a></p></div>
+      <p>{t('pr.discounts.note')} {t('pr.d.pct')}</p></div>
     <div><h2>{t('pr.meals.title')}</h2>
       <ul>{meals.map((m) => <li><span>{t(m.g)}</span><span>{([['d3', m.d3], ['d2', m.d2], ['d1', m.d1]] as const).filter(([, v]) => v).map(([k, v]) => <Fragment><b>{t('money', { n: v })}</b> {t(`pr.meals.${k}`)}<br /></Fragment>)}</span></li>)}</ul></div>
   </section>

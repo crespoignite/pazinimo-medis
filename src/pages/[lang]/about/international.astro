@@ -1,6 +1,5 @@
 ---
 import RingMark from '../../../components/RingMark.astro';
-import ClosingCta from '../../../components/ClosingCta.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { useT, type Lang } from '../../../i18n';
@@ -13,9 +12,8 @@ const t = useT(lang);
   <PageHead title={t('in.h1')} lead={t('in.lead')} photo="/photos/school-teacher-group.jpg" pos="42% 40%" />
   <section class="mt four">
     <article><RingMark /><h2>{t('in.erasmus.t')}</h2><p>{t('in.erasmus.d')}</p></article>
-    <article><RingMark /><h2>{t('in.nordplus.t')}</h2><p>{t('in.nordplus.d')} {[1, 2, 3, 4].map((n) => t(`in.np.${n}`)).join(', ')}.</p></article>
+    <article><RingMark /><h2>{t('in.nordplus.t')}</h2><p>{t('in.nordplus.d')}</p><ul>{[1, 2, 3, 4].map((n) => <li>{t(`in.np.${n}`)}</li>)}</ul></article>
     <article><RingMark /><h2>{t('in.lumos.t')}</h2><p>{t('in.lumos.d')}</p></article>
     <article><RingMark /><h2>{t('in.dofe.t')}</h2><p>{t('in.dofe.d')}</p></article>
   </section>
-  <ClosingCta lang={lang} />
 </Layout>

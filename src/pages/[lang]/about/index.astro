@@ -1,7 +1,7 @@
 ---
 import Img from '../../../components/Img.astro';
+import RingMark from '../../../components/RingMark.astro';
 import PageHead from '../../../components/PageHead.astro';
-import ClosingCta from '../../../components/ClosingCta.astro';
 import { hl } from '../../../i18n/hl';
 import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
@@ -16,7 +16,7 @@ const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'rut
   .map((s) => team.find((m) => m.slug === s)!);
 ---
 <Layout lang={lang} title={t('ab.title')} description={t('ab.desc')} path="about">
-  <PageHead title={t('ab.h1')} lead={t('ab.lead')} photo="/photos/school-girls-g5.jpg" pos="58% 40%" wide><p class="rh-proof" style="margin:28px 0 0">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a></p></PageHead>
+  <PageHead title={t('ab.h1')} lead={t('ab.lead')} photo="/photos/school-highschool.jpg" pos="36% 40%" wide><p class="rh-proof" style="margin:28px 0 0">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">({t('home.proofSource')})</a></p></PageHead>
   <section class="duo" aria-labelledby="story">
     <div class="duo-pic"><Img src="/photos/campus/gymnasium-kalinausko.jpg" alt="" eager="low" sizes="(max-width: 860px) 100vw, 55vw" /></div>
     <div class="duo-t"><h2 id="story" set:html={hl(t('ab.story.title'))}></h2><p class="lead">{t('ab.story.body')}</p></div>
@@ -38,5 +38,11 @@ const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'rut
       {cards.map(([h, k, d]) => <li><a href={localePath(lang, h)}><b>{t(k)}</b><span>{t(d)}</span></a></li>)}
     </ul>
   </div></section>
-  <ClosingCta lang={lang} />
+  <section class="section fee" aria-labelledby="next" data-reveal>
+    <RingMark class="fee-rings" />
+    <div class="wrap">
+      <h2 id="next" class="big-h">{t('ab.next.title')}</h2>
+      <a class="btn on-tone" href={localePath(lang, 'admissions/book')} data-cta="about_book">{t('cta.book')}</a>
+    </div>
+  </section>
 </Layout>
