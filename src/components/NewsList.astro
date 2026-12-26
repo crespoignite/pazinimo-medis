@@ -30,8 +30,8 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
   <div class="nw3">
     {list.map((n, i) => (
       <a class="nw-item" href={href(n)} {...ext(n)}>
-        {imgOf(n) && <span class="nw-pic"><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
-        <span class="nw-date">{fmt(n.date)}{n.textLang && `, ${t('nw.lt').toLowerCase()}`}</span>
+        {imgOf(n) && <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
+        <span class="nw-date">{fmt(n.date)}{n.textLang && ` · ${t('nw.lt')}`}</span>
         <h3 lang={n.textLang}>{n.title}</h3>
       </a>
     ))}
@@ -45,7 +45,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
       <section aria-labelledby="feat" style="margin-top:32px" data-news-item data-tags={tags(featured.title)}>
         <h2 id="feat" class="sr">{t('nw.featured')}</h2>
         <a class="feat" href={href(featured)}>
-          {imgOf(featured) ? <span class="nw-pic"><Img src={imgOf(featured)!} eager sizes="(max-width: 760px) 100vw, 50vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+          {imgOf(featured) ? <span class:list={["nw-pic", { whole: featured.fit }]}><Img src={imgOf(featured)!} eager sizes="(max-width: 760px) 100vw, 50vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
           <div><p class="campus-note">{fmt(featured.date)}</p><h3 lang={featured.textLang}>{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
         </a>
       </section>
@@ -53,8 +53,8 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
     <div class="grid g3" style="margin-top:32px">
       {grid.map((n) => (
         <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
-          {imgOf(n) ? <span class="nw-pic"><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-          <span class="campus-note">{fmt(n.date)}</span>
+          {imgOf(n) ? <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+          <span class="campus-note">{fmt(n.date)}{n.textLang && ` · ${t('nw.lt')}`}</span>
           <h3 lang={n.textLang}>{n.title}</h3>
         </a>
       ))}

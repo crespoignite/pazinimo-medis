@@ -8,9 +8,9 @@ export const site = {
   googleAdsLabel: '',   // Conversion label for a sent lead (the part after the slash in AW-123456789/AbC-D_efG)
   metaPixel: '',        // Meta (Facebook) Pixel ID, e.g. '1234567890'
   // 2026 identity (Taktika studio). One logo for the whole school: navy on light, white on dark, cobalt as an option.
-  logoDark: '/brand/logo-navy.webp',
+  logoDark: '/brand/logo-navy-232.webp',
   logoBlue: '/brand/logo-cobalt.png',
-  logoWhite: '/brand/logo-white.webp',
+  logoWhite: '/brand/logo-white-232.webp',
   campuses: {
     vg: { name: 'Vilnius, K. Kalinausko g. 13', city: 'vilnius' },
     vp: { name: 'Vilnius, Ozo g. 37', city: 'vilnius' },

@@ -68,7 +68,7 @@ const meals = [
       <ul><li>{t('pr.enrol')} <b>{t('money', { n: extras.enrolment })}</b></li><li>{t('pr.after')} <b>{t('money.month', { n: extras.afterSchool })}</b></li></ul></div>
     <div><h2>{t('pr.discounts.title')}</h2>
       <ul>{[1, 2, 3, 4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
-      <p>{t('pr.discounts.note')}</p></div>
+      <p>{t('pr.discounts.note')} <a class="link" href={p('admissions/ask')} data-cta="pricing_discount">{t('pr.discounts.ask')}</a></p></div>
     <div><h2>{t('pr.meals.title')}</h2>
       <ul>{meals.map((m) => <li><span>{t(m.g)}</span><span>{([['d3', m.d3], ['d2', m.d2], ['d1', m.d1]] as const).filter(([, v]) => v).map(([k, v]) => <Fragment><b>{t('money', { n: v })}</b> {t(`pr.meals.${k}`)}<br /></Fragment>)}</span></li>)}</ul></div>
   </section>

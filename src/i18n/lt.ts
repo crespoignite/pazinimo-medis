@@ -606,6 +606,8 @@ const lt: Record<string, string> = {
   'close.d': 'Atvykite ir pamatykite, nuo ko prasideda jūsų vaiko kelionė.',
   'close.call': 'Skambinkite', 'close.write': 'Rašykite',
   // ---- Version 3 (written by Ignite, needs a native check) ----
+  'pr.discounts.ask': 'Pasiteiraukite, kokia nuolaida taikoma jūsų šeimai',
+  'nw.more': 'Daugiau naujienų',
   'fig.from': 'Nuo',
   'form.cc': 'Šalies kodas',
   'nw.lt': '',

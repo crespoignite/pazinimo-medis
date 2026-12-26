@@ -2,6 +2,7 @@
 title: „The Duke of Edinburgh‘s International Award“ (DofE)
 date: 2026-10-28
 image: /photos/news/the-duke-of-edinburghs-international-award-dofe.jpg
+fit: contain
 ---
 
 Nuo 2026 metų “Pažinimo medžio” gimnazija prisijungė prie **„The Duke of Edinburgh‘s International Award“ (DofE)**tarptautinės programos, kurios tikslas – skatinti jaunuolius siekti savo tikslų, puoselėti interesus ir aistrą veikti bei atrasti savo vietą pasaulyje.

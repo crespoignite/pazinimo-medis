@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 import { useT, localePath, type Lang } from '../i18n';
 const { lang, kind } = Astro.props as { lang: Lang; kind: 'ask' | 'book' | 'campaign' };
 const name = kind;
@@ -35,6 +36,7 @@ const countries: [string, string, string][] = [
 <form class="form" name={name} method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-lead
   data-thanks={localePath(lang, 'thank-you')} data-sending={T('form.sending')} data-error={T('form.error')} data-pick={T('form.pick')}>
   <input type="hidden" name="form-name" value={name} />
+  <p class="form-top">{T('form.reply')} <a class="link" href={site.phoneHref}>{site.phone}</a></p>
   <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   {['lang','page','source','ab_variant','faq_topic','utm_source','utm_medium','utm_campaign','utm_content','utm_term','ga_client_id','landing_page','referrer','marketing_consent'].map((n) => <input type="hidden" name={n} value={n === 'source' ? name : ''} />)}
 
@@ -91,5 +93,4 @@ const countries: [string, string, string][] = [
   <div class="f check"><input id={`${name}-consent`} type="checkbox" name="consent" value="yes" required /><label for={`${name}-consent`}><span class="lt">{T('form.consent')}</span></label></div>
   <button class="btn accent" type="submit">{T('cta.send')}</button>
   <p class="status" data-status role="status" aria-live="polite"></p>
-  <p class="campus-note">{T('form.reply')}</p>
 </form>

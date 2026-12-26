@@ -1,9 +1,9 @@
 ---
 import Img from './Img.astro';
 import { useT, type Lang } from '../i18n';
-const { lang = 'en', label = '', ratio = '16/10', tone = '', alt = '', src = '', pos = '50% 50%', sizes = '(max-width: 760px) 100vw, 50vw' } = Astro.props as { lang?: Lang; label?: string; ratio?: string; tone?: 'k' | 's' | ''; alt?: string; src?: string; pos?: string; sizes?: string };
+const { lang = 'en', label = '', ratio = '16/10', tone = '', alt = '', src = '', pos = '50% 50%', sizes = '(max-width: 760px) 50vw, 25vw', eager = false } = Astro.props as { lang?: Lang; label?: string; ratio?: string; tone?: 'k' | 's' | ''; alt?: string; src?: string; pos?: string; sizes?: string; eager?: boolean | 'low' };
 const t = useT(lang);
 ---
 {src
-  ? <Img class="pic" src={src} alt={alt || label} sizes={sizes} style={`aspect-ratio:${ratio};object-position:${pos}`} />
+  ? <Img class="pic" src={src} alt={alt || label} sizes={sizes} eager={eager} style={`aspect-ratio:${ratio};object-position:${pos}`} />
   : <div class={`ph ${tone}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={alt || label || t('photo.label')}>{label || t('photo.label')}</div>}

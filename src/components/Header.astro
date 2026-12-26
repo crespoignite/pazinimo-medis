@@ -14,7 +14,7 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
   <div class="wrap">
     <a class="brand" href={p('')} aria-label={`${t('site.name')}, ${t('site.cities')}`}>
       <RingMark class="brand-rings" />
-      <img class="brand-logo" src={logo} alt={t('site.name')} width="111" height="44" />
+      <img class="brand-logo" src={logo} srcset={[1, 2, 3].map((x) => `${logo.replace('232', String(116 * x))} ${x}x`).join(', ')} alt={t('site.name')} width="111" height="44" />
       <small>{t('site.cities')}</small>
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" id="burger" aria-label={t('nav.menu')} data-open={t('nav.menu')} data-close={t('nav.close')}>{t('nav.menu')}</button>

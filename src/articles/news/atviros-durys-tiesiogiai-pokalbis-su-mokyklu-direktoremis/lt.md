@@ -2,6 +2,7 @@
 title: Atviros durys tiesiogiai: pokalbis su mokyklų direktorėmis
 date: 2026-11-19
 image: /photos/news/atviros-durys-tiesiogiai-pokalbis-su-mokyklu-direktoremis.jpg
+fit: contain
 ---
 
 Šį sezoną mokyklos kviečia į daug atvirų durų dienų. Mūsų bus kitokia: tiesioginis pokalbis, kurį galėsite stebėti iš namų.

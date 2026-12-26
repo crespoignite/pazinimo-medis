@@ -608,6 +608,8 @@ const en: Record<string, string> = {
   'close.d': 'Come and see where your child\'s journey begins.',
   'close.call': 'Call', 'close.write': 'Write',
   // ---- Version 3 ----
+  'pr.discounts.ask': 'Ask what applies to your family',
+  'nw.more': 'More news',
   'fig.from': 'From',
   'form.cc': 'Country code',
   'nw.lt': 'In Lithuanian',

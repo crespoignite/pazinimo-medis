@@ -1,8 +1,9 @@
 ---
 import PageHead from '../../../components/PageHead.astro';
+import RingMark from '../../../components/RingMark.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
-import { useT, pick, type Lang } from '../../../i18n';
+import { useT, pick, localePath, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
 import { team } from '../../../data/team';
 export const getStaticPaths = langPaths;
@@ -13,14 +14,15 @@ const t = useT(lang);
   <PageHead title={t('tm.h1')} lead={t('tm.lead')} photo="/photos/campus/kaunas-school.jpg" pos="50% 70%" />
   <section class="section"><div class="wrap">
     <div class="grid team-grid" style="margin-top:28px">
-      {team.map((m) => (
+      {team.map((m, i) => (
         <div class="card member">
-          <Photo lang={lang} ratio="1/1" src={m.photo} alt={m.name} />
+          <Photo lang={lang} ratio="1/1" src={m.photo} alt={m.name} eager={i < 2 ? 'low' : false} />
           <h2 class="member-name">{m.name}</h2>
           <p class="member-role">{pick(m.role, lang)}</p>
           <p class="member-bio">{pick(m.bio, lang)}</p>
         </div>
       ))}
+      <a class="door team-door" href={localePath(lang, 'admissions/book')} data-cta="team_book"><RingMark /><h2>{t('ad.book.t')}</h2><p>{t('ad.book.d')}</p></a>
     </div>
   </div></section>
 </Layout>

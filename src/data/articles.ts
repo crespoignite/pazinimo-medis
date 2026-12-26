@@ -9,6 +9,7 @@
 //     title: Article title in this language
 //     date: 2026-12-18            # YYYY-MM-DD, controls ordering
 //     image: /photos/news/foo.jpg # optional; a path in /public or a full URL
+//     fit: contain                # optional; for posters and logos, so the picture is never cropped
 //     ---
 //   Body is markdown (## / ### headings, - lists, > quotes, **bold**, *italic*).
 //
@@ -32,6 +33,8 @@ export interface Article {
   date: string;
   image?: string;
   local: boolean;
+  /** Posters and logos: show the whole picture, never crop it. */
+  fit?: boolean;
   /** Set when the text is not in the page language. */
   textLang?: Lang;
   url?: string;
@@ -55,11 +58,14 @@ export function getArticles(lang: Lang): Article[] {
       date: m.date || old?.date || '',
       image: m.image || images[slug],
       local: true,
+      fit: m.fit === 'contain',
       textLang: lang !== 'lt' && !files[`../articles/news/${slug}/${lang}.md`] ? 'lt' : undefined,
     };
   });
   const legacyOnly: Article[] = legacy
     .filter((n) => !localSlugs.includes(n.slug))
     .map((n) => ({ slug: n.slug, title: n.title, date: n.date, image: images[n.slug], local: false, url: n.url, textLang: lang !== 'lt' ? 'lt' as Lang : undefined }));
-  return [...local, ...legacyOnly].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  // The same story can exist twice after the move from the old site. List it once.
+  const seen = new Set<string>();
+  return [...local, ...legacyOnly].filter((n) => !seen.has(n.title) && seen.add(n.title)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

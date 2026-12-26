@@ -3,7 +3,7 @@
 // A photo that is not in the manifest yet (for example a new article picture) is served as it is.
 import manifest from '../data/images.json';
 const { src, alt = '', sizes = '100vw', eager = false, defer = false, pos, class: cls, ...rest } = Astro.props as {
-  src: string; alt?: string; sizes?: string; eager?: boolean; defer?: boolean; pos?: string; class?: string; [k: string]: any;
+  src: string; alt?: string; sizes?: string; eager?: boolean | 'low'; defer?: boolean; pos?: string; class?: string; [k: string]: any;
 };
 const m = (manifest as Record<string, { w: number; h: number; s: number[] }>)[src];
 const at = (w: number) => src.replace('/photos/', '/img/').replace(/\.\w+$/, `-${w}.webp`);
@@ -17,7 +17,7 @@ const set = m && m.s.length > 1 ? m.s.map((w) => `${at(w)} ${w}w`).join(', ') : 
   data-src={defer ? fallback : undefined} data-set={defer ? set : undefined}
   sizes={m && m.s.length > 1 ? sizes : undefined}
   width={m?.w} height={m?.h} alt={alt} class={cls}
-  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async"
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager === true ? 'high' : undefined} decoding="async"
   onerror={m ? undefined : "this.remove()"}
   style={pos ? `object-position:${pos}` : undefined} {...rest}
 />
