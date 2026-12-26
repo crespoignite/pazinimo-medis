@@ -1,174 +1,104 @@
 ---
 import { hl } from '../../i18n/hl';
 import Layout from '../../layouts/Layout.astro';
-import Photo from '../../components/Photo.astro';
-import HeroCover from '../../components/HeroCover.astro';
+import RingHero from '../../components/RingHero.astro';
+import RingMark from '../../components/RingMark.astro';
+import PhotoAccordion from '../../components/PhotoAccordion.astro';
+import Img from '../../components/Img.astro';
 import FaqList from '../../components/FaqList.astro';
-import CityTabs from '../../components/CityTabs.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
 import { topFaqs } from '../../data/faq';
 import { startingFrom } from '../../data/pricing';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const mapUrl: Record<string,string> = {'ft.vg':'K. Kalinausko g. 13, Vilnius','ft.vp':'Ozo g. 37, Vilnius','ft.vk':'Pievų g. 4, Vilnius','ft.k':'Vilties g. 2, Kaunas'};
-const map = (k: string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapUrl[k]);
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
-import BrandArcs from '../../components/BrandArcs.astro';
+const map = (q: string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const campuses = [
-  { city: 'vilnius', photo: '/photos/campus/gymnasium-kalinausko.jpg', addr: 'sc.addr.vg', map: 'ft.vg' },
-  { city: 'vilnius', photo: '/photos/campus/ozas.jpg', addr: 'sc.addr.vp', map: 'ft.vp' },
-  { city: 'kaunas', photo: '/photos/campus/kaunas-school.jpg', addr: 'sc.addr.k', map: 'ft.k' },
+  { city: 'vilnius', street: 'K. Kalinausko g. 13', photo: '/photos/campus/gymnasium-kalinausko.jpg', addr: 'sc.addr.vg' },
+  { city: 'vilnius', street: 'Ozo g. 37', photo: '/photos/campus/ozas.jpg', addr: 'sc.addr.vp' },
+  { city: 'kaunas', street: 'Vilties g. 2', photo: '/photos/campus/kaunas-school.jpg', addr: 'sc.addr.k' },
 ];
+const slides = [
+  { src: '/photos/school-hand-up.jpg', alt: t('img.sc.hand'), x: 0.52, y: 0.45 },
+  { src: '/photos/school-xylophone.jpg', alt: t('img.sc.xylophone'), x: 0.45, y: 0.48 },
+  { src: '/photos/school-lab-micro.jpg', alt: t('img.sc.lab'), x: 0.5, y: 0.45 },
+];
+const inside = ['cambridge', 'entrepreneurship', 'lab'].map((n, i) => ({ photo: `/photos/sc-prog-${n}.jpg`, t: t(`sc.prog.${i + 1}.t`), d: t(`sc.prog.${i + 1}.d`) }));
+// "Vilnius, Ozo g. 37. Text" and "Vilnius, Ozo g. 37 – text" both become "Text".
+const about = (k: string) => { const s = t(k).replace(/^.*?\bg\. \d+\s*[.–]?\s*/, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 ---
 <Layout lang={lang} title={t('sc.title')} description={t('sc.desc')} path="school" stage="school">
-  <section class="hero">
-    <HeroCover lang={lang} stage="s" slides={[
-      { src: '/photos/school-xylophone.jpg', alt: t('img.sc.xylophone'), pos: '50% 40%' },
-      { src: '/photos/school-hand-up.jpg', alt: t('img.sc.hand'), pos: '50% 40%' },
-      { src: '/photos/school-swing-g3.jpg', alt: t('img.sc.swing3'), pos: '50% 40%' },
-      { src: '/photos/school-lab-micro.jpg', alt: t('img.sc.lab'), pos: '50% 32%' },
-    ]}>
-      <p class="eyebrow">{t('nav.school')}</p>
-      <h1 class="hero-blocks" aria-label={t('sc.h1')}>
-        {t('sc.h1Blocks').split('|').map((line, i) => (
-          <span class={`hb hb${i % 3}`}>{line.trim()}</span>
-        ))}
-      </h1>
-      <p class="lead">{t('sc.lead')}</p>
-      <div class="proof" style="margin-bottom:20px"><span>{t('sc.proof.title')}. <small><a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('sc.proof.d')}</a></small></span></div>
-      <div class="row"><a class="btn accent" href={p('admissions/book')} data-cta="sc_book">{t('cta.book')}</a><a class="btn ghost" href={p('pricing') + '#school'}>{t('cta.seePricing')}</a></div>
-    </HeroCover>
-    <div class="wrap citytabs-gap"><CityTabs lang={lang} scrollTo="addr" /></div>
-  </section>
+  <RingHero lang={lang} slides={slides} eyebrow={t('hero.2.t')} title={t('sc.h1')} blocks={t('sc.h1Blocks')}>
+    <p class="rh-lead">{t('sc.lead')}</p>
+    <div class="row"><a class="btn on-tone" href={p('admissions/book')} data-cta="sc_book">{t('cta.book')}</a><a class="btn line" href={p('pricing') + '#school'}>{t('cta.seePricing')}</a></div>
+  </RingHero>
 
-  <section class="section alt" aria-labelledby="stages">
+  <section class="section" aria-labelledby="stages">
     <div class="wrap">
       <h2 id="stages" set:html={hl(t('sc.stages.title'))}></h2>
-      <div class="grid g4 stagecards" data-stagecards>
+      <div class="rows">
         {[1, 2, 3].map((n) => (
-          <div class={`card s sg${n}`}>
-            <h3>{t(`sc.st.${n}.t`)}</h3>
-            <div class="sc-body">
-              <p>{t(`sc.st.${n}.d`)}</p>
-              {t(`sc.st.${n}.x`) && <p class="campus-note">{t(`sc.st.${n}.x`)}</p>}
-            </div>
-          </div>
+          <div class={`rw rw${n}`}><h3>{t(`sc.st.${n}.t`)}</h3><div><p>{t(`sc.st.${n}.d`)}</p>{t(`sc.st.${n}.x`) && <p>{t(`sc.st.${n}.x`)}</p>}</div><RingMark weight={5} rings={4} /></div>
         ))}
-        <div class="card s sg4">
-          <h3>{t('sc.st.4.t')}</h3>
-          <div class="sc-body">
-            <p>{t('sc.after.d')}</p>
-            <a class="link" href={p('about/programs')}>{t('nav.programs')}</a>
-          </div>
-        </div>
+        <div class="rw rw4"><h3>{t('sc.st.4.t')}</h3><div><p>{t('sc.after.d')} <a class="link" href={p('about/programs')}>{t('nav.programs')}</a></p></div><RingMark weight={5} rings={4} /></div>
       </div>
-      <p class="campus-note" style="margin-top:14px">{t('sc.stages.note')}</p>
+      <p class="rows-note">{t('sc.stages.note')}</p>
     </div>
   </section>
 
-  <script>
-    // Stage cards: a gentle, staggered upward reveal as the section enters view. Reduced motion shows them in place.
-    const sgCards = document.querySelectorAll<HTMLElement>('[data-stagecards] .card');
-    if (sgCards.length) {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sgCards.forEach((c) => c.classList.add('in'));
-      } else {
-        sgCards.forEach((c, i) => (c.style.transitionDelay = `${i * 90}ms`));
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { threshold: 0.2 });
-        sgCards.forEach((c) => io.observe(c));
-      }
-    }
-  </script>
+  <section class="duo" aria-labelledby="teacher">
+    <div class="duo-pic"><Img src="/photos/school-teacher-group.jpg" alt={t('img.sc.teacherGroup')} sizes="(max-width: 860px) 100vw, 55vw" pos="50% 40%" /></div>
+    <div class="duo-t"><h2 id="teacher" set:html={hl(t('sc.teacher.title'))}></h2><p class="lead">{t('sc.teacher.body')}</p></div>
+  </section>
 
-  <section class="section has-deco band-peach" aria-labelledby="teacher">
-    <img class="corner-symbol" src="/brand/symbol-cobalt.png" alt="" aria-hidden="true" width="1400" height="1400" loading="lazy" />
-    <div class="wrap split">
-      <Photo lang={lang} tone="s" ratio="4/3" src="/photos/school-teacher-group.jpg" pos="50% 40%" alt={t('img.sc.teacherGroup')} />
-      <div><h2 id="teacher" set:html={hl(t('sc.teacher.title'))}></h2><p class="lead">{t('sc.teacher.body')}</p></div>
+  <section class="section how" aria-labelledby="inside">
+    <div class="wrap how-head">
+      <h2 id="inside" set:html={hl(t('sc.prog.title'))}></h2>
+      <p class="lead">{t('sc.prog.sub')}</p>
+    </div>
+    <PhotoAccordion items={inside} />
+  </section>
+
+  <section class="section fee" aria-labelledby="price" data-reveal>
+    <RingMark class="fee-rings" />
+    <div class="wrap">
+      <div><h2 id="price">{t('sc.price.title')}</h2><p class="big">{t('pr.fromAmount', { n: startingFrom.school })} <small>{t('fee.month')}</small></p></div>
+      <div class="fee-r"><p>{t('sc.price.d')}</p><a class="btn on-tone" href={p('pricing') + '#school'} data-cta="sc_pricing">{t('cta.seePricing')}</a></div>
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="prog">
-    <div class="wrap progslider">
-      <div class="progslider-head">
-        <h2 id="prog" set:html={hl(t('sc.prog.title'))}></h2>
-        <p class="lead">{t('sc.prog.sub')}</p>
-      </div>
-      <div class="progacc progacc-photos" data-progacc>
-        {[1, 2, 3].map((n) => (
-          <article class={`pa pa${n}${n === 1 ? ' is-open' : ''}`}>
-            <button type="button" class="pa-trigger" aria-expanded={n === 1 ? 'true' : 'false'}>
-              <img class="pa-photo" src={['/photos/sc-prog-cambridge.jpg', '/photos/sc-prog-entrepreneurship.jpg', '/photos/sc-prog-lab.jpg'][n - 1]} alt="" aria-hidden="true" loading="lazy" width="1280" height="853" />
-              <span class="pa-tab">{t(`sc.prog.${n}.t`)}</span>
-              <span class="pa-open">
-                <span class="pa-title">{t(`sc.prog.${n}.t`)}</span>
-                <span class="pa-desc">{t(`sc.prog.${n}.d`)}</span>
-              </span>
-            </button>
+  <section class="section" aria-labelledby="addr">
+    <div class="wrap">
+      <h2 id="addr" set:html={hl(t('sc.addr.title'))}></h2>
+      <div class="camps">
+        {campuses.map((c) => (
+          <article class="camp">
+            <span class="cp-pic"><Img src={c.photo} alt="" sizes="(max-width: 860px) 100vw, 32vw" /></span>
+            <h3><small>{t(`home.city.${c.city}`)}</small>{c.street}</h3>
+            <p>{about(c.addr)}</p>
+            <a class="link" href={map(`${c.street}, ${c.city === 'vilnius' ? 'Vilnius' : 'Kaunas'}`)} target="_blank" rel="noopener">{t('st.addr.map')}<span class="sr">, {c.street}</span></a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <script>
-    // "Programmes" horizontal accordion: hover (mouse) or focus/click opens a panel; one stays open. Reduced motion keeps the transitions off via CSS.
-    document.querySelectorAll<HTMLElement>('[data-progacc]').forEach((acc) => {
-      const panels = Array.from(acc.querySelectorAll<HTMLElement>('.pa'));
-      const fine = matchMedia('(hover: hover) and (pointer: fine)');
-      const open = (p: HTMLElement) => panels.forEach((x) => {
-        const on = x === p;
-        x.classList.toggle('is-open', on);
-        x.querySelector('.pa-trigger')?.setAttribute('aria-expanded', String(on));
-      });
-      panels.forEach((p) => {
-        const btn = p.querySelector<HTMLElement>('.pa-trigger');
-        p.addEventListener('mouseenter', () => { if (fine.matches) open(p); });
-        btn?.addEventListener('focus', () => open(p));
-        btn?.addEventListener('click', () => open(p));
-      });
-    });
-  </script>
-
-  <section class="section" aria-labelledby="price">
+  <section class="section quotes" aria-labelledby="voice">
+    <RingMark class="voices-rings" />
     <div class="wrap">
-      <h2 id="price" set:html={hl(t('sc.price.title'))}></h2>
-      <p class="lead">{t('pr.fromAmount', { n: startingFrom.school })} {t('pr.monthlyNote')}. {t('sc.price.d')}</p>
-      <a class="btn ghost" href={p('pricing') + '#school'} data-cta="sc_pricing">{t('cta.seePricing')}</a>
+      <h2 id="voice" set:html={hl(t('sc.voice.title'))}></h2>
+      <div class="vc"><blockquote><p>{t('home.quote.student.text')}</p></blockquote><p class="vc-by">{t('home.quote.student.author')}</p></div>
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="addr">
-    <div class="wrap">
-      <h2 id="addr" set:html={hl(t('sc.addr.title'))}></h2>
-      <div class="grid g3 campus-grid">
-        {campuses.map((c) => (
-          <div class="card campus-card" data-city={c.city}>
-            <Photo lang={lang} tone="s" ratio="4/3" src={c.photo} alt={t(c.addr)} />
-            <p class="campus-addr">{t(c.addr)} <a class="link" href={map(c.map)} target="_blank" rel="noopener">{t('st.addr.map')}</a></p>
-          </div>
-        ))}
-      </div>
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap fq one">
+      <div class="fq-head"><h2 id="faq-h" set:html={hl(t('home.faq.title'))}></h2><a class="btn line" href={p('faq')}>{t('cta.allFaq')}</a></div>
+      <FaqList lang={lang} items={topFaqs('s')} short />
     </div>
   </section>
-
-  <section class="section" aria-labelledby="voice">
-    <div class="wrap grid g2">
-      <div class="card s voice"><h2 id="voice" style="font-size:1.4rem">{t('sc.voice.title')}</h2>
-        <blockquote class="voice-quote-text">
-          {t('home.quote.student.text').split('\n').map((para) => <p>{para}</p>)}
-          <cite>{t('home.quote.student.author')}</cite>
-        </blockquote>
-      </div>
-      <div>
-        <h2 style="font-size:1.4rem">{t('home.faq.title')}</h2>
-        <FaqList lang={lang} items={topFaqs('s')} short />
-        <p><a class="link" href={p('faq')}>{t('cta.allFaq')}</a></p>
-      </div>
-    </div>
-  </section>
+  <ClosingCta lang={lang} />
 </Layout>

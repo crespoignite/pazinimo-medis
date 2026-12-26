@@ -1,4 +1,6 @@
 ---
+import Img from '../../../../components/Img.astro';
+import RingMark from '../../../../components/RingMark.astro';
 import { hl } from '../../../../i18n/hl';
 import Layout from '../../../../layouts/Layout.astro';
 import { parseMd } from '../../../../lib-md';
@@ -24,12 +26,15 @@ const date = new Date(meta.date).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'e
 const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
 ---
 <Layout lang={lang} title={`${meta.title} | ${t('site.brand')}`} description={lead} path={`about/news/${slug}`}>
-  <article class="section"><div class="wrap">
-    <a class="link" href={p('about/news')}>← {t('nw.back')}</a>
-    <p class="campus-note" style="margin-top:16px">{date}</p>
-    <h1>{meta.title}</h1>
+  <article>
+    <header class="phead art"><RingMark class="phead-rings" /><div class="wrap">
+      <p><a class="art-back" href={p('about/news')}>← {t('nw.back')}</a></p>
+      <h1 class="tags"><span class="tg">{meta.title}</span></h1>
+      <p class="phead-lead">{date}</p>
+    </div></header>
+    <div class="section"><div class="wrap">
     {isDraft && <p class="campus-note">{t('nw.draft')} {orig && <a class="link" href={orig.url} rel="noopener">{t('nw.original')}</a>}</p>}
-    {meta.image && <img src={meta.image} alt="" loading="lazy" style="max-width:46em;width:100%;border-radius:var(--radius);margin:16px 0" />}
+    {meta.image && <Img class="art-pic" src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
     <div class="prose" set:html={html} />
     <div class="card" style="margin-top:40px;max-width:46em">
       <h2 set:html={hl(t('nw.ctaTitle'))}></h2>
@@ -38,5 +43,6 @@ const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 
         <a class="btn ghost" href={p('admissions/ask')} data-cta="news_ask">{t('cta.ask')}</a>
       </p>
     </div>
-  </div></article>
+    </div></div>
+  </article>
 </Layout>

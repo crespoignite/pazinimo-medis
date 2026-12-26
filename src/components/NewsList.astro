@@ -1,6 +1,7 @@
 ---
 import { hl } from '../i18n/hl';
 import Photo from './Photo.astro';
+import Img from './Img.astro';
 import { useT, localePath, type Lang } from '../i18n';
 import { getArticles, type Article } from '../data/articles';
 const { lang, limit = 0 } = Astro.props as { lang: Lang; limit?: number };
@@ -26,35 +27,33 @@ const years = [...new Set(older.map((n) => n.date.slice(0, 4)))];
 const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.erasmus'], ['k', 'nw.f.k'], ['s', 'nw.f.s']];
 ---
 {limit ? (
-  <div class="grid g3">
-    {list.map((n) => (
-      <a class="card news-item" href={href(n)} {...ext(n)}>
-        {imgOf(n) ? <img class="news-img" src={imgOf(n)} alt="" loading="lazy" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-        <span class="campus-note">{fmt(n.date)}</span>
+  <div class="nw3">
+    {list.map((n, i) => (
+      <a class="nw-item" href={href(n)} {...ext(n)}>
+        {imgOf(n) && <span class="nw-pic"><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
+        <span class="nw-date">{fmt(n.date)}</span>
         <h3>{n.title}</h3>
-        <span class="link">{t('cta.readMore')}</span>
       </a>
     ))}
   </div>
 ) : (
   <>
-    <p class="campus-note">{t('nw.note')}</p>
-    <div class="tabs" role="group" aria-label="Filters" data-news-filters>
-      {filters.map(([k, l], i) => <button type="button" data-f={k} aria-selected={i === 0 ? 'true' : 'false'}>{t(l)}</button>)}
+    <div class="seg" role="group" aria-label="Filters" data-news-filters>
+      {filters.map(([k, l], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t(l)}</button>)}
     </div>
     {featured && (
       <section aria-labelledby="feat" style="margin-top:32px" data-news-item data-tags={tags(featured.title)}>
-        <h2 id="feat" class="campus-note" style="font-size:.9rem;letter-spacing:.06em;text-transform:uppercase">{t('nw.featured')}</h2>
+        <h2 id="feat" class="sr">{t('nw.featured')}</h2>
         <a class="feat" href={href(featured)}>
-          {imgOf(featured) ? <img src={imgOf(featured)} alt="" loading="lazy" style="width:100%;border-radius:var(--radius)" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-          <div><p class="campus-note">{fmt(featured.date)}</p><h3 style="font-size:1.6rem">{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
+          {imgOf(featured) ? <span class="nw-pic"><Img src={imgOf(featured)!} sizes="(max-width: 760px) 100vw, 50vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+          <div><p class="campus-note">{fmt(featured.date)}</p><h3 >{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
         </a>
       </section>
     )}
     <div class="grid g3" style="margin-top:32px">
       {grid.map((n) => (
         <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
-          {imgOf(n) ? <img src={imgOf(n)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);margin-bottom:12px" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+          {imgOf(n) ? <span class="nw-pic"><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
           <span class="campus-note">{fmt(n.date)}</span>
           <h3>{n.title}</h3>
         </a>
@@ -63,10 +62,10 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
     <h2 style="margin-top:48px" set:html={hl(t('nw.older'))}></h2>
     {years.map((y) => (
       <section>
-        <h3 style="margin-top:24px">{y}</h3>
-        <ul class="tick" style="--accent:var(--purple)">
+        <h3 class="older-y">{y}</h3>
+        <ul class="older">
           {older.filter((n) => n.date.startsWith(y)).map((n) => (
-            <li data-news-item data-tags={tags(n.title)}><a class="link" href={href(n)} {...ext(n)}>{n.title}</a> <span class="campus-note">{fmt(n.date)}</span></li>
+            <li data-news-item data-tags={tags(n.title)}><a href={href(n)} {...ext(n)}>{n.title}</a><span>{fmt(n.date)}</span></li>
           ))}
         </ul>
       </section>
@@ -77,7 +76,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         const btns = [...bar.querySelectorAll<HTMLElement>('button')];
         btns.forEach((b) => b.addEventListener('click', () => {
           const f = b.dataset.f!;
-          btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+          btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
           document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((el) => {
             el.style.display = f === 'all' || (el.dataset.tags || '').split(' ').includes(f) ? '' : 'none';
           });

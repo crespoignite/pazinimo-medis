@@ -7,11 +7,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "images": "node scripts/images.mjs",
     "i18n:report": "node scripts/i18n-report.mjs",
     "prebuild": "node scripts/fetch-news-images.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
     "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

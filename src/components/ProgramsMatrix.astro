@@ -32,6 +32,7 @@ const dirColor: Record<string, string> = { tech: 'var(--blue)', think: 'var(--pu
   <div class="daytabs" role="tablist" aria-label={t('pg.week')}>
     {events.map((e) => <button type="button" role="tab" data-day={e.d} aria-selected="false">{dayName(e.d).slice(0, 3)}</button>)}
   </div>
+  <h2 class="sr">{t('pg.week')}</h2>
   <div class="week" id="m-week">
     {events.map((e) => (
       <section class="day" data-day={e.d} aria-label={dayName(e.d)}>

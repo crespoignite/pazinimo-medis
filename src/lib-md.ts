@@ -1,7 +1,17 @@
+import manifest from './data/images.json';
+
+// Local pictures that went through scripts/images.mjs get WebP sizes and fixed dimensions; anything else is served as written.
+const picture = (_: string, alt: string, src: string) => {
+  const m = (manifest as Record<string, { w: number; h: number; s: number[] }>)[src];
+  if (!m) return `<img src="${src}" alt="${alt}" loading="lazy" />`;
+  const at = (w: number) => src.replace('/photos/', '/img/').replace(/\.\w+$/, `-${w}.webp`);
+  return `<img src="${at(m.s[m.s.length - 1])}" srcset="${m.s.map((w) => `${at(w)} ${w}w`).join(', ')}" sizes="(max-width: 860px) 92vw, 736px" width="${m.w}" height="${m.h}" alt="${alt}" loading="lazy" decoding="async" />`;
+};
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s: string) =>
   esc(s)
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, picture)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(?<!\*)\*(?!\*)(.+?)\*/g, '<em>$1</em>');

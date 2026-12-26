@@ -1,0 +1,17 @@
+---
+// Four photo panels side by side. The open one is wide and shows its text; hover, focus or tap opens another.
+import Img from './Img.astro';
+export interface Panel { photo: string; pos?: string; t: string; d: string }
+const { items } = Astro.props as { items: Panel[] };
+---
+<div class="pacc" data-pacc>
+  {items.map((it, i) => (
+    <article class={`pc pc${(i % 4) + 1}`} data-open={i === 0 ? 'true' : 'false'}>
+      <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+        <Img src={it.photo} pos={it.pos ?? '50% 40%'} sizes="(max-width: 860px) 100vw, 60vw" />
+        <span class="pc-t">{it.t}</span>
+        <span class="pc-d"><span>{it.d}</span></span>
+      </button>
+    </article>
+  ))}
+</div>

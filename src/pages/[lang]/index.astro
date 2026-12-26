@@ -2,278 +2,123 @@
 import { hl } from '../../i18n/hl';
 import FaqList from '../../components/FaqList.astro';
 import Layout from '../../layouts/Layout.astro';
-import HeroCover from '../../components/HeroCover.astro';
-import Photo from '../../components/Photo.astro';
+import RingHero from '../../components/RingHero.astro';
+import RingMark from '../../components/RingMark.astro';
+import StageFinder from '../../components/StageFinder.astro';
+import PhotoAccordion from '../../components/PhotoAccordion.astro';
+import Tags from '../../components/Tags.astro';
+import Img from '../../components/Img.astro';
 import NewsList from '../../components/NewsList.astro';
-import Benefits from '../../components/Benefits.astro';
-import { useT, localePath, pick, has, type Lang } from '../../i18n';
+import JoinSteps from '../../components/JoinSteps.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import CampaignBanner from '../../components/CampaignBanner.astro';
+import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
 import { topFaqs } from '../../data/faq';
-import { startingFrom } from '../../data/pricing';
+import { site } from '../../data/site';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
-// The benefit accordions only show in a language that has its own text for them (no English inside the Lithuanian page).
-const showBenefits = has(lang, 'ben.k.1.t');
-const valRot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60], [220, 340, 100]];
-const how = [['home.how.1', 'about/methodologies'], ['home.how.2', 'about/programs'], ['home.how.3', 'faq#k-meals'], ['home.how.4', 'faq#s-class-size']];
-const howPhotos = ['/photos/how-self.jpg', '/photos/how-programmes.jpg', '/photos/how-food.jpg', '/photos/how-small.jpg'];
-const heroSlides = [
-  { src: '/photos/kindergarten-hands-up.jpg', alt: t('img.kg.hands'), pos: '50% 45%' },
-  { src: '/photos/school-drum.jpg', alt: t('img.sc.drum'), pos: '50% 40%' },
-  { src: '/photos/school-craft-g7.jpg', alt: t('img.sc.craft7'), pos: '45% 32%' },
-  { src: '/photos/school-teen-g10.jpg', alt: t('img.sc.teen10'), pos: '58% 32%' },
-  { src: '/photos/school-highschool.jpg', alt: t('img.sc.high'), pos: '50% 30%' },
+const how = ['/photos/how-self.jpg', '/photos/how-programmes.jpg', '/photos/how-food.jpg', '/photos/how-small.jpg']
+  .map((photo, i) => ({ photo, t: t(`home.how.${i + 1}.t`), d: t(`home.how.${i + 1}.d`) }));
+// x and y put the child's face in the middle of the ring.
+const slides = [
+  { src: '/photos/school-swing-g3.jpg', alt: t('img.sc.swing3'), x: 0.5, y: 0.42, z: 0.95 },
+  { src: '/photos/school-drum.jpg', alt: t('img.sc.drum'), x: 0.55, y: 0.46 },
+  { src: '/photos/school-craft-g7.jpg', alt: t('img.sc.craft7'), x: 0.46, y: 0.46 },
+  { src: '/photos/school-teen-g10.jpg', alt: t('img.sc.teen10'), x: 0.7, y: 0.42 },
+  { src: '/photos/school-highschool.jpg', alt: t('img.sc.high'), x: 0.37, y: 0.45 },
 ];
-import JoinSteps from '../../components/JoinSteps.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
-import CampaignBanner from '../../components/CampaignBanner.astro';
+const values = [5, 3, 1, 4, 2];
+const voices = ['student', 'parent'] as const;
+const org = {
+  '@context': 'https://schema.org', '@type': 'School', name: 'Pažinimo medis', url: Astro.site?.origin,
+  telephone: site.phone, email: site.email, slogan: t('site.slogan'),
+  address: [
+    ['K. Kalinausko g. 13', 'Vilnius'], ['Ozo g. 37', 'Vilnius'], ['Pievų g. 4', 'Vilnius'], ['Vilties g. 2', 'Kaunas'],
+  ].map(([streetAddress, addressLocality]) => ({ '@type': 'PostalAddress', streetAddress, addressLocality, addressCountry: 'LT' })),
+};
 ---
-<Layout lang={lang} title={t('home.title')} description={t('home.desc')} path="">
-  <section class="hero" aria-labelledby="h1">
-    <HeroCover lang={lang} slides={heroSlides}>
-      <p class="eyebrow">{t('home.eyebrow')}</p>
-      <h1 id="h1" class="hero-blocks" aria-label={t('home.opener')}>
-        {t('home.openerBlocks').split('|').map((line, i) => (
-          <span class={`hb hb${i % 3}`}>{line.trim()}</span>
-        ))}
-      </h1>
-      {t('home.tagline') && <p class="hero-tag"><span class="mark">{t('home.tagline')}</span></p>}
-      <p class="lead">{t('home.valueprop')}</p>
-      <p><a class="btn accent" href={p('admissions/book')} data-cta="home_book">{t('home.hero.cta')}</a></p>
-      <div class="hero-foot">
-        <p class="proof-line proof-hero"><strong>{t('home.proof')}</strong> <small class="campus-note">(<a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a>)</small></p>
-        <span class="slogan mark">{t('site.slogan')}</span>
-      </div>
-    </HeroCover>
-  </section>
+<Layout lang={lang} title={t('home.title')} description={t('home.desc')} path="" ld={org}>
+  <RingHero lang={lang} slides={slides} eyebrow={t('home.eyebrow')} title={t('home.opener')} blocks={t('home.openerBlocks')} open>
+    <a class="btn on-tone" href={p('admissions/book')} data-cta="home_book">{t('home.hero.cta')}</a>
+    <p class="rh-proof">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a></p>
+    <Fragment slot="after">
+      <Tags as="p" text={t('home.after')} class="tags-xl" />
+      <p class="rh-value">{t('home.valueprop')}</p>
+    </Fragment>
+  </RingHero>
 
-  <div class="camp-below-hero"><CampaignBanner lang={lang} /></div>
+  {site.campaign.enabled && <div class="camp-below-hero"><CampaignBanner lang={lang} /></div>}
 
-  <section class="section band-sky" aria-labelledby="stage" data-reveal>
-    <div class="wrap">
-      <h2 id="stage" set:html={hl(t('home.stage.title'))}></h2>
-      <div class="grid g2">
-        <div class="card k stage-card">
-          <img class="stage-sym" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
-          <h3>{t('home.stage.k.t')}</h3><p>{t('home.stage.k.d')}</p>
-          <div class="cities">
-            <a class="btn sm cobalt" href={p('kindergarten') + '#vilnius'} data-cta="home_k_vilnius">{t('home.city.vilnius')}</a>
-            <a class="btn sm cobalt" href={p('kindergarten') + '#kaunas'} data-cta="home_k_kaunas">{t('home.city.kaunas')}</a>
-            <a class="btn sm ghost" href={p('kindergarten')}>{t('cta.learnMore')}</a>
-          </div>
-        </div>
-        <div class="card s stage-card">
-          <img class="stage-sym" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1399" loading="lazy" />
-          <h3>{t('home.stage.s.t')}</h3><p>{t('home.stage.s.d')}</p>
-          <div class="cities">
-            <a class="btn sm teal" href={p('school') + '#vilnius'} data-cta="home_s_vilnius">{t('home.city.vilnius')}</a>
-            <a class="btn sm teal" href={p('school') + '#kaunas'} data-cta="home_s_kaunas">{t('home.city.kaunas')}</a>
-            <a class="btn sm ghost" href={p('school')}>{t('cta.learnMore')}</a>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <StageFinder lang={lang} />
 
-  <section class="section values-sec" aria-labelledby="values" data-reveal>
-    <img class="vsec-photo" src="/photos/values-class.jpg" alt="" aria-hidden="true" width="1500" height="1000" loading="lazy" />
+  <section class="section vals" aria-labelledby="values" data-reveal>
+    <RingMark class="vals-rings" weight={4.07} />
     <div class="wrap">
       <h2 id="values" set:html={hl(t('home.values.title'))}></h2>
-      {t('home.values.g1') && <h3 class="vals-h">{t('home.values.g1')}</h3>}
-      <div class="vstack" data-values>
-        {[5, 3, 1, 4, 2].map((c, idx) => { const n = idx + 1; return (
-          <div class={`vrow v${n}`}>
-            <button type="button" class="vrow-h" id={`vh-${n}`} aria-expanded="false" aria-controls={`vp-${n}`}>
-              <span class="vrow-n" aria-hidden="true">
-                <svg viewBox="0 0 56 56"><g fill="none" stroke-linecap="round" stroke-width="3.4">
-                  {[25, 19.5, 14].map((r, i) => <circle cx="28" cy="28" r={r} pathLength="100" stroke-dasharray={`${76 - i * 6} ${24 + i * 6}`} transform={`rotate(${valRot[n - 1][i]} 28 28)`} />)}
-                </g></svg><i>{n}</i>
-              </span>
-              <span class="vrow-t">{t(`home.values.${c}.t`)}</span>
-              <span class="vrow-i" aria-hidden="true"></span>
+      <p class="lead">{t('home.values.g1')}</p>
+      <div class="vlist" data-values>
+        {values.map((c, i) => (
+          <div class={`vr vr${i + 1}`} data-open={i === 0 ? 'true' : 'false'}>
+            <button type="button" class="vr-h" id={`vh-${i + 1}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`vp-${i + 1}`}>
+              <span class="vr-n" aria-hidden="true"><RingMark weight={6} rings={2} /><i>{i + 1}</i></span>
+              <span class="vr-t">{t(`home.values.${c}.t`)}</span>
             </button>
-            <div class="vrow-p" id={`vp-${n}`} role="region" aria-labelledby={`vh-${n}`}>
-              <div class="vrow-pi"><p>{t(`home.values.${c}.d`)}</p></div>
-            </div>
+            <div class="vr-p" id={`vp-${i + 1}`} role="region" aria-labelledby={`vh-${i + 1}`}><div><p>{t(`home.values.${c}.d`)}</p></div></div>
           </div>
-        );})}
-      </div>
-    </div>
-  </section>
-
-  <script>
-    // "What we stand for": rows open on hover (mouse), focus (keyboard) or tap (touch) and close when the pointer or focus leaves.
-    const rows = document.querySelectorAll<HTMLElement>('[data-values] .vrow');
-    const set = (row: HTMLElement, open: boolean) => {
-      row.classList.toggle('is-open', open);
-      row.querySelector('.vrow-h')?.setAttribute('aria-expanded', String(open));
-    };
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    rows.forEach((row) => {
-      row.addEventListener('mouseenter', () => { if (fine.matches) set(row, true); });
-      row.addEventListener('mouseleave', () => { if (fine.matches) set(row, false); });
-      // Only keyboard focus opens a row; a tap also focuses the button, and the click handler below handles that.
-      row.addEventListener('focusin', () => { if (row.querySelector('.vrow-h:focus-visible')) set(row, true); });
-      row.addEventListener('focusout', (e) => { if (!row.contains((e as FocusEvent).relatedTarget as Node)) set(row, false); });
-      row.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape') set(row, false); });
-      row.querySelector('.vrow-h')?.addEventListener('click', () => {
-        if (fine.matches) return;
-        const open = !row.classList.contains('is-open');
-        rows.forEach((r) => set(r, false));
-        set(row, open);
-      });
-    });
-  </script>
-
-  <section class="section band-peach" aria-labelledby="price" data-reveal>
-    <div class="wrap">
-      <h2 id="price" set:html={hl(t('home.pricing.title'))}></h2>
-      <p class="lead">{t('home.pricing.sub')}</p>
-      <div class="grid g2">
-        <div class="stage-col">
-          <a class="card k" href={p('pricing') + '#kindergarten'} style="text-decoration:none;display:block"><h3>{t('pr.tab.k')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.kindergarten })}<sup class="num-star">*</sup></p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
-          {showBenefits && <h3 class="ben-h" style="color:var(--green-ink)">{t('home.benefits.k')}</h3>}
-          {showBenefits && <Benefits lang={lang} stage="k" />}
-        </div>
-        <div class="stage-col">
-          <a class="card s" href={p('pricing') + '#school'} style="text-decoration:none;display:block"><h3>{t('pr.tab.s')}</h3><p class="num">{t('pr.fromAmount', { n: startingFrom.school })}<sup class="num-star">*</sup></p><p class="campus-note">{t('pr.monthlyNote')}</p></a>
-          {showBenefits && <h3 class="ben-h" style="color:var(--blue-ink)">{t('home.benefits.s')}</h3>}
-          {showBenefits && <Benefits lang={lang} stage="s" />}
-        </div>
-      </div>
-      {showBenefits && <p class="campus-note price-note">{t('ben.note')}</p>}
-      <p style="margin-top:20px"><a class="btn" href={p('pricing')}>{t('home.pricing.cta')}</a></p>
-    </div>
-  </section>
-
-  <section class="section how-sec" aria-labelledby="how" data-reveal>
-    <div class="wrap progslider progslider-stack">
-      <div class="progslider-head">
-        <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
-        {t('home.how.sub') && <p class="lead">{t('home.how.sub')}</p>}
-      </div>
-      <div class="progacc progacc-photos" data-progacc>
-        {how.map(([k], i) => (
-          <article class={`pa pa${i + 1}${i === 0 ? ' is-open' : ''}`}>
-            <button type="button" class="pa-trigger" aria-expanded={i === 0 ? 'true' : 'false'}>
-              <img class="pa-photo" src={howPhotos[i]} alt="" aria-hidden="true" loading="lazy" width="1280" height="853" />
-              <span class="pa-tab">{t(`${k}.t`)}</span>
-              <span class="pa-open">
-                <span class="pa-title">{t(`${k}.t`)}</span>
-                <span class="pa-desc">{t(`${k}.d`)}</span>
-              </span>
-            </button>
-          </article>
         ))}
       </div>
     </div>
-    <div class="wrap">
-      <h3 style="margin-top:48px">{t('home.faq.title')}</h3>
-      <div class="grid g2">
-        <div>
-          <h3 style="color:var(--teal)">{t('home.faq.k')}</h3>
-          <FaqList lang={lang} items={topFaqs('k')} short />
-        </div>
-        <div>
-          <h3 style="color:var(--ice)">{t('home.faq.s')}</h3>
-          <FaqList lang={lang} items={topFaqs('s')} short />
-        </div>
-      </div>
-      <p style="margin-top:12px"><a class="link" href={p('faq')}>{t('cta.allFaq')}</a></p>
-    </div>
   </section>
 
-  <script>
-    // "How we learn and grow" horizontal accordion: hover (mouse) or focus/click opens a panel; one stays open.
-    document.querySelectorAll<HTMLElement>('[data-progacc]').forEach((acc) => {
-      const panels = Array.from(acc.querySelectorAll<HTMLElement>('.pa'));
-      const fine = matchMedia('(hover: hover) and (pointer: fine)');
-      const open = (p: HTMLElement) => panels.forEach((x) => {
-        const on = x === p;
-        x.classList.toggle('is-open', on);
-        x.querySelector('.pa-trigger')?.setAttribute('aria-expanded', String(on));
-      });
-      panels.forEach((p) => {
-        const btn = p.querySelector<HTMLElement>('.pa-trigger');
-        // Desktop opens on hover/focus. Touch opens on tap only: binding hover
-        // and focus on touch made the text flash open then close on the same tap.
-        if (fine.matches) {
-          p.addEventListener('mouseenter', () => open(p));
-          btn?.addEventListener('focus', () => open(p));
-        }
-        btn?.addEventListener('click', () => open(p));
-      });
-    });
-  </script>
+  <section class="section how" aria-labelledby="how">
+    <div class="wrap how-head">
+      <h2 id="how" set:html={hl(t('home.how.title'))}></h2>
+      <p class="lead">{t('home.how.sub')}</p>
+    </div>
+    <PhotoAccordion items={how} />
+  </section>
 
   <JoinSteps lang={lang} />
 
-  <section class="section" aria-labelledby="quotes" data-reveal>
+  <section class="section voices" aria-labelledby="quotes">
+    <RingMark class="voices-rings" />
     <div class="wrap">
-      <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
-      {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
-      <div class="voices card p" data-voices>
-        <div class="tabs" role="tablist" aria-label={t('home.quotes.title')}>
-          {['student', 'parent', 'teacher'].map((r, i) => (
-            <button type="button" role="tab" id={`vt-${r}`} data-voice-tab={r} aria-controls={`vp-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`voice.${r}`)}</button>
-          ))}
-        </div>
-        <div class="voices-body">
-          <div class="voices-media">
-            {['student', 'parent', 'teacher'].map((r, i) => (
-              <div class="voice-media" data-voice={r} class:list={[{ 'is-off': i !== 0 }]}>
-                {has(lang, `home.quote.${r}.photo`)
-                  ? <Photo lang={lang} ratio="4/5" src={t(`home.quote.${r}.photo`)} alt={t(`home.quote.${r}.author`)} />
-                  : <Photo lang={lang} ratio="4/5" label={t(`voice.${r}`)} />}
-              </div>
-            ))}
-          </div>
-          <div class="voices-quote">
-            {['student', 'parent', 'teacher'].map((r, i) => (
-              <div class="voice-panel" id={`vp-${r}`} data-voice={r} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" class:list={[{ 'is-off': i !== 0 }]}>
-                {has(lang, `home.quote.${r}.text`) ? (
-                  <blockquote class="voice-quote-text">
-                    {t(`home.quote.${r}.text`).split('\n').map((para) => <p>{para}</p>)}
-                    <cite>{t(`home.quote.${r}.author`)}</cite>
-                  </blockquote>
-                ) : (
-                  <p class="campus-note">{t('home.quotes.note')}</p>
-                )}
-              </div>
-            ))}
-          </div>
+      <div class="vc-head">
+        <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
+        <div class="seg" role="tablist" aria-label={t('home.quotes.title')} data-tabset="voice">
+          {voices.map((r, i) => <button type="button" role="tab" id={`vt-${r}`} data-tab-for={r} aria-controls={`vq-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`voice.${r}`)}</button>)}
         </div>
       </div>
-      <h2 id="news" style="margin-top:48px" set:html={hl(t('home.news.title'))}></h2>
-      {t('home.news.sub') && <p class="lead">{t('home.news.sub')}</p>}
-      <NewsList lang={lang} limit={3} />
-      <p style="margin-top:16px"><a class="link" href={p('about/news')}>{t('cta.allNews')}</a></p>
+      {voices.map((r, i) => (
+        <div class={`vc vc-${r}`} id={`vq-${r}`} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" data-panel-of="voice" data-key={r} hidden={i !== 0}>
+          {t(`home.quote.${r}.photo`) !== `home.quote.${r}.photo` && <div class="vc-pic"><RingMark weight={3} rings={2} /><div class="vc-core"><Img src={t(`home.quote.${r}.photo`)} alt={t(`home.quote.${r}.author`)} sizes="400px" /></div></div>}
+          <blockquote>{t(`home.quote.${r}.text`).split('\n').map((x) => <p>{x}</p>)}</blockquote>
+          <p class="vc-by">{t(`home.quote.${r}.author`)}</p>
+        </div>
+      ))}
     </div>
   </section>
+
+  <section class="section faqs" aria-labelledby="faq-h">
+    <div class="wrap fq">
+      <div class="fq-head">
+        <h2 id="faq-h" set:html={hl(t('home.faq.title'))}></h2>
+        <a class="btn line" href={p('faq')}>{t('cta.allFaq')}</a>
+      </div>
+      <div class="fq-col"><h3>{t('home.faq.k')}</h3><FaqList lang={lang} items={topFaqs('k')} short /></div>
+      <div class="fq-col"><h3>{t('home.faq.s')}</h3><FaqList lang={lang} items={topFaqs('s')} short /></div>
+    </div>
+  </section>
+
+  <section class="section newsrow" aria-labelledby="news">
+    <div class="wrap">
+      <div class="nw-head"><h2 id="news" set:html={hl(t('home.news.title'))}></h2><a class="link" href={p('about/news')}>{t('cta.allNews')}</a></div>
+      <NewsList lang={lang} limit={3} />
+    </div>
+  </section>
+
   <ClosingCta lang={lang} />
 </Layout>
-<script>import '../../scripts/home-motion.ts';</script>
-<script>import '../../scripts/section-reveal.ts';</script>
-<script>
-  const vwrap = document.querySelector<HTMLElement>('[data-voices]');
-  if (vwrap) {
-    const tabs = [...vwrap.querySelectorAll<HTMLElement>('[data-voice-tab]')];
-    const show = (role: string) => {
-      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.voiceTab === role)));
-      vwrap.querySelectorAll<HTMLElement>('[data-voice]').forEach((el) => el.classList.toggle('is-off', el.dataset.voice !== role));
-    };
-    tabs.forEach((b, i) => {
-      b.addEventListener('click', () => show(b.dataset.voiceTab!));
-      b.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-        next.focus();
-        show(next.dataset.voiceTab!);
-      });
-    });
-  }
-</script>

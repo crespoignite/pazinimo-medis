@@ -141,6 +141,11 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
     setField('ga_client_id', consent === 'yes' ? gaClientId() : '');
   };
 
+  // The stage finder on the homepage links here with ?stage=...&city=..., so the family does not pick twice.
+  const stageSel = form.querySelector('select[name="stage"]');
+  if (stageSel && [...stageSel.options].some((o) => o.value === q.get('stage'))) stageSel.value = q.get('stage');
+  if (q.get('city') === 'kaunas') { const c = form.querySelector('[data-cbgroup="campus"] input[value="vilties"]'); if (c) c.checked = true; }
+
   const syncAll = () => { syncGroups(); syncPhone(); syncTracking(); };
   syncAll();
   form.addEventListener('change', syncAll);

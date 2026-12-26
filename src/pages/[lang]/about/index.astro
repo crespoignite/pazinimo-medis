@@ -1,4 +1,7 @@
 ---
+import Img from '../../../components/Img.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
 import { hl } from '../../../i18n/hl';
 import Layout from '../../../layouts/Layout.astro';
 import Photo from '../../../components/Photo.astro';
@@ -13,14 +16,11 @@ const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'rut
   .map((s) => team.find((m) => m.slug === s)!);
 ---
 <Layout lang={lang} title={t('ab.title')} description={t('ab.desc')} path="about">
-  <section class="section"><div class="wrap">
-    <h1>{t('ab.h1')}</h1><p class="lead">{t('ab.lead')}</p>
-    <div class="proof" style="margin-top:20px"><span>{t('home.proof')} <small>({t('home.proofSource')})</small></span></div>
-  </div></section>
-  <section class="section alt" aria-labelledby="story"><div class="wrap split">
-    <Photo lang={lang} ratio="4/3" src="/photos/campus/gymnasium-kalinausko.jpg" alt={t('ab.story.title')} />
-    <div><h2 id="story" set:html={hl(t('ab.story.title'))}></h2><p class="lead">{t('ab.story.body')}</p></div>
-  </div></section>
+  <PageHead title={t('ab.h1')} lead={t('ab.lead')}><p class="rh-proof" style="margin:28px 0 0">{t('home.proof')} <a href="https://topmokyklos.lt/" target="_blank" rel="noopener">{t('home.proofSource')}</a></p></PageHead>
+  <section class="duo" aria-labelledby="story">
+    <div class="duo-pic"><Img src="/photos/campus/gymnasium-kalinausko.jpg" alt="" sizes="(max-width: 860px) 100vw, 55vw" /></div>
+    <div class="duo-t"><h2 id="story" set:html={hl(t('ab.story.title'))}></h2><p class="lead">{t('ab.story.body')}</p></div>
+  </section>
   <section class="section" aria-labelledby="team"><div class="wrap">
     <h2 id="team" set:html={hl(t('ab.team.title'))}></h2>
     <div class="team4">{featured.map((m) => (
@@ -32,14 +32,11 @@ const featured = ['giedre-blazgiene', 'rita-navikiene', 'irmina-dobiliene', 'rut
     ))}</div>
     <p style="margin-top:16px"><a class="link" href={localePath(lang, 'about/team')}>{t('cta.learnMore')}</a></p>
   </div></section>
-  <section class="section alt"><div class="wrap">
+  <section class="section" style="padding-top:0"><div class="wrap">
     <h2 set:html={hl(t('ab.more.title'))}></h2>
-    <div class="grid g3">
-      {cards.map(([h, k, d]) => <a class="card p" style="text-decoration:none" href={localePath(lang, h)}><h3>{t(k)}</h3><p>{t(d)}</p><span class="link">{t('cta.learnMore')}</span></a>)}
-    </div>
+    <ul class="idx">
+      {cards.map(([h, k, d]) => <li><a href={localePath(lang, h)}><b>{t(k)}</b><span>{t(d)}</span></a></li>)}
+    </ul>
   </div></section>
-  <section class="section"><div class="wrap" style="text-align:center">
-    <h2 set:html={hl(t('ab.next.title'))}></h2>
-    <p><a class="btn accent" href={localePath(lang, 'admissions/book')} data-cta="about_book">{t('cta.book')}</a></p>
-  </div></section>
+  <ClosingCta lang={lang} />
 </Layout>

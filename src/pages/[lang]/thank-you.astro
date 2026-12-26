@@ -1,4 +1,5 @@
 ---
+import RingMark from '../../components/RingMark.astro';
 import Layout from '../../layouts/Layout.astro';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
@@ -6,9 +7,9 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
-<Layout lang={lang} title={t('ty.title')} path="thank-you" bare noindex>
-  <section class="section"><div class="wrap" style="text-align:center">
-    <h1>{t('ty.h1')}</h1><p class="lead" style="margin-inline:auto">{t('ty.d')}</p>
-    <a class="btn" href={localePath(lang)}>{t('ty.back')}</a>
+<Layout lang={lang} title={t('ty.title')} path="thank-you" bare bodyTone="cobalt" noindex>
+  <section class="lost"><RingMark class="lost-rings" /><div class="wrap">
+    <h1 class="tags tags-xl"><span class="tg tg3">{t('ty.h1')}</span></h1><p class="lead">{t('ty.d')}</p>
+    <a class="btn on-tone" href={localePath(lang)}>{t('ty.back')}</a>
   </div></section>
 </Layout>

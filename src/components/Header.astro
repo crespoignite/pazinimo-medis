@@ -2,7 +2,7 @@
 import { useT, localePath, otherLang, locales, type Lang } from '../i18n';
 import { site } from '../data/site';
 const { lang, path = '', stage } = Astro.props as { lang: Lang; path?: string; stage?: 'kindergarten' | 'school' };
-const logo = site.logoDark;
+const logo = stage === 'kindergarten' ? site.logoDark : site.logoWhite;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 const cur = Astro.url.pathname;
@@ -16,7 +16,7 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
       <small>{t('site.cities')}</small>
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" id="burger" aria-label={t('nav.menu')} data-open={t('nav.menu')} data-close={t('nav.close')}>{t('nav.menu')}</button>
-    <nav class="nav" id="nav" aria-label="Main">
+    <nav class="nav" id="nav" aria-label={t('nav.main')}>
       <a href={p('kindergarten')} aria-current={is('kindergarten') ? 'page' : undefined}>{t('nav.kindergarten')}</a>
       <a href={p('school')} aria-current={is('school') ? 'page' : undefined}>{t('nav.school')}</a>
       <a href={p('pricing')} aria-current={is('pricing') ? 'page' : undefined}>{t('nav.pricing')}</a>

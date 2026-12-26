@@ -1,22 +1,21 @@
 ---
-// Ported from the concept: the closing poster with the drifting arcs and the call to action.
+// The last poster of the page: the slogan at full size, the symbol cropped behind it, one call to action.
+import RingMark from './RingMark.astro';
+import Tags from './Tags.astro';
 import { useT, localePath, type Lang } from '../i18n';
 import { site } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 ---
-<section class="cclose cx cx-cobalt" id="closing" aria-labelledby="h-close" data-reveal>
-  <div class="cclose-rings" aria-hidden="true"><img src="/brand/symbol-white.png" alt="" width="1400" height="1400" loading="lazy" /></div>
+<section class="closing" id="closing" aria-labelledby="h-close" data-reveal>
+  <RingMark class="closing-rings" />
   <div class="wrap">
-    <h2 class="slogan hero-blocks" id="h-close" aria-label={t('site.slogan')}>
-      {t('close.sloganBlocks').split('|').map((line, i) => (
-        <span class={`hb hb${i % 3}`}>{line.trim()}</span>
-      ))}
-    </h2>
-    <div class="cx-ctas">
-      <a class="cx-btn primary" href={p('admissions/book')} data-cta="close_book">{t('cta.book')} <span class="arr" aria-hidden="true">→</span></a>
+    <Tags as="h2" id="h-close" text={t('close.sloganBlocks')} label={t('site.slogan')} class="tags-xl" />
+    <div class="closing-foot">
+      <a class="btn on-tone" href={p('admissions/book')} data-cta="close_book">{t('cta.book')}</a>
+      <p>{t('close.call')} <a href={site.phoneHref}>{site.phone}</a></p>
+      <p>{t('close.write')} <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
-    <p class="contact"><span>{t('close.call')} <b><a href={site.phoneHref}>{site.phone}</a></b></span><span>{t('close.write')} <b><a href={`mailto:${site.email}`}>{site.email}</a></b></span></p>
   </div>
 </section>

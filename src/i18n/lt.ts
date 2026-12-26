@@ -39,7 +39,6 @@ const lt: Record<string, string> = {
   // ---- 1. Home ----
   'home.title': '„Pažinimo medis“. Darželis, mokykla',
   'home.desc': '„Pažinimo medyje“ padedame kiekvienam vaikui atrasti savo stiprybes, augti kaip asmenybei ir siekti aukštų akademinių rezultatų.',
-  'home.eyebrow': 'Pažinimo medis',
   'home.opener': 'Vaike įžvelgę potencialą, siekiame jį atskleisti.',
   'home.openerBlocks': 'Vaike įžvelgę|potencialą,|siekiame|jį atskleisti',
   'home.tagline': 'Matome. Tikime. Ugdome.',
@@ -158,9 +157,9 @@ const lt: Record<string, string> = {
   'kg.voice.family': 'Šeima',
   'kg.voice.father': 'Tėtis',
   'kg.voice.family.text': 'Nuostabus ir jaukus, namus primenantis, meile ir rūpesčiu dvelkiantis darželis. Pati geriausia ir tinkamiausia vieta mažyliui adaptuotis, socializuotis ir augti! Ramybės jausmas nuvedus vaikutį į šį darželį – garantuotas. Atvedusi sūnelį į darželį, visada jaučiuosi jį palikusi patikimiausiose, o svarbiausia, mylinčiose rankose.',
-  'kg.voice.family.author': '— Vyčio tėveliai Vilus ir Vilmantė',
+  'kg.voice.family.author': 'Vyčio tėveliai Vilus ir Vilmantė',
   'kg.voice.father.text': 'Jauki aplinka ir atsidavusios auklėtojos leidžia mūsų vaikui čia jaustis kaip namuose. Taip pat labai vertiname vidines šventes, kurios suburia visą bendruomenę ir sukuria ypatingą jausmą.',
-  'kg.voice.father.author': '— Tėtis Tomas',
+  'kg.voice.father.author': 'Tėtis Tomas',
   'kg.proof': 'Lietuvos privati mokykla Nr. 1 pagal 2026 m. valstybinių brandos egzaminų rezultatus',
 
   // ---- 3. School ----
@@ -451,7 +450,7 @@ const lt: Record<string, string> = {
   'hero.pause': 'Sustabdyti skaidrių rodymą',
   'hero.play': 'Tęsti skaidrių rodymą',
   'hero.goto': 'Rodyti {n} skaidrę',
-  'home.quotes.note': 'Atsiliepimą paskelbsime netrukus.',
+  'home.quotes.note': '',
   'voice.student': 'Mokinys',
   'voice.parent': 'Tėvai',
   'voice.teacher': 'Mokytojas',
@@ -509,7 +508,7 @@ const lt: Record<string, string> = {
   'pr.inc.career': 'Karjeros ugdymas nuo 10 klasės',
   'pr.inc.noteKg': 'Maitinimas ir pailgintos dienos grupė įkainojami atskirai.',
   'pr.inc.noteMeals': 'Maitinimas įkainojamas atskirai.',
-  'pr.verify': 'Kainos perkeltos iš dabartinės svetainės ir bus patvirtintos prieš paleidimą.',
+  'pr.verify': '',
   'pr.extras.title': 'Papildomos paslaugos',
   'pr.discounts.title': 'Nuolaidos',
   'pr.q.title': 'Klausimai apie kainas',
@@ -606,5 +605,13 @@ const lt: Record<string, string> = {
   'close.w1': 'Matome.', 'close.w2': 'Tikime.', 'close.w3': 'Ugdome.',
   'close.d': 'Atvykite ir pamatykite, nuo ko prasideda jūsų vaiko kelionė.',
   'close.call': 'Skambinkite', 'close.write': 'Rašykite',
+  // ---- Version 3 (written by Ignite, needs a native check) ----
+  'fee.month': 'per mėnesį',
+  'fd.none': 'Mokykla auga',
+  'fd.more.k': 'Apie darželį',
+  'fd.more.s': 'Apie mokyklą',
+  'home.after': 'Matome.|Tikime.|Ugdome.',
+  'home.eyebrow': 'Privatus darželis ir mokykla Vilniuje ir Kaune',
+  'nav.main': 'Pagrindinis meniu',
 };
 export default lt;

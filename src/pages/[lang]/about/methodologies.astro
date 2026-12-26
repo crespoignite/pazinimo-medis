@@ -1,4 +1,7 @@
 ---
+import PageHead from '../../../components/PageHead.astro';
+import RingMark from '../../../components/RingMark.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { useT, type Lang } from '../../../i18n';
 import { langPaths } from '../../../i18n/paths';
@@ -7,13 +10,11 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
 <Layout lang={lang} title={t('me.title')} description={t('me.desc')} path="about/methodologies">
-  <section class="section"><div class="wrap">
-    <h1>{t('me.h1')}</h1><p class="lead">{t('me.lead')}</p>
-    <div class="meth-list">{[1,2,3,4].map((n) => (
-      <details class="meth">
-        <summary><span><strong class="meth-t">{t(`sc.b${n}.t`)}</strong><span class="meth-d">{t(`sc.b${n}.d`)}</span></span></summary>
-        <div class="meth-x"><p>{t(`me.b${n}.x`)}</p>{t('me.more') && <p class="campus-note">{t('me.more')}</p>}</div>
-      </details>
-    ))}</div>
-  </div></section>
+  <PageHead title={t('me.h1')} lead={t('me.lead')} />
+  <section class="mt">
+    {[1, 2, 3, 4].map((n) => (
+      <article><RingMark /><h2>{t(`sc.b${n}.t`)}</h2><p class="mt-d">{t(`sc.b${n}.d`)}</p><p>{t(`me.b${n}.x`)}</p></article>
+    ))}
+  </section>
+  <ClosingCta lang={lang} />
 </Layout>

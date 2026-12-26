@@ -1,0 +1,22 @@
+---
+// The rings of the school's logo, drawn as strokes. Radii, gaps and arc lengths are measured from favicon.svg,
+// so this is the real mark at any size and line weight. Each ring is its own layer and can turn by itself.
+// weight: line width in logo units (the logo itself uses 4.07). rings: how many rings to draw, from the outside in.
+const { weight = 4.07, rings = 4, class: cls = '' } = Astro.props as { weight?: number; rings?: number; class?: string };
+const C = 58.33;
+const layers = [
+  [[54.28, 89.8, 208.3], [54.28, 322.2, 103.1]],
+  [[40.03, 138, 117.4], [40.03, 288.6, 194]],
+  [[25.78, 9.2, 102.2], [25.78, 159.1, 181.8]],
+  [[11.52, 264.8, 289.1]],
+].slice(0, rings);
+const pt = (r: number, deg: number) => `${(C + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(C + r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`;
+const arc = ([r, start, sweep]: number[]) => `M${pt(r, start)}A${r} ${r} 0 ${sweep > 180 ? 1 : 0} 1 ${pt(r, start + sweep)}`;
+---
+<div class:list={['ringmark', cls]} aria-hidden="true">
+  {layers.map((arcs, i) => (
+    <svg class={`rm rm${i + 1}`} viewBox="0 0 116.66 116.66" focusable="false" fill="none" stroke="currentColor" stroke-width={weight}>
+      {arcs.map((a) => <path d={arc(a)} />)}
+    </svg>
+  ))}
+</div>

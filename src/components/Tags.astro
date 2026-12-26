@@ -1,0 +1,6 @@
+---
+// The headline device of the 2026 identity: one line per colour block, stepped like a stair. Lines are split with "|".
+const { text, as: El = 'h2', id, class: cls = '', label } = Astro.props as { text: string; as?: any; id?: string; class?: string; label?: string };
+const lines = text.split('|').map((l) => l.trim());
+---
+<El id={id} class:list={['tags', cls]} aria-label={label}>{lines.map((l, i) => <><span class={`tg tg${(i % 3) + 1} st${i % 4}`}>{l}</span>{' '}</>)}</El>

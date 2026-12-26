@@ -1,35 +1,33 @@
 ---
 import { hl } from '../i18n/hl';
-// Ported from the concept: "Joining takes four steps", with ring-numbered steps and round photos.
+// How to join: four round photos on one line, each numbered with the school's ring.
+import RingMark from './RingMark.astro';
+import Img from './Img.astro';
 import { useT, localePath, type Lang } from '../i18n';
 import { stepImages } from '../data/site';
 const { lang, title, body, ctas = true } = Astro.props as { lang: Lang; title?: string; body?: string; ctas?: boolean };
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
-const cols = [['#0045b6', '#785dd9', '#00bfbf'], ['#785dd9', '#00bfbf', '#0045b6'], ['#00bfbf', '#0045b6', '#785dd9'], ['#0a1b5b', '#0045b6', '#00bfbf']];
-const rot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60]];
+const text = body ?? t('home.join.body');
 ---
-<section class="cx cx-ice cx-join" aria-labelledby="join" data-reveal>
+<section class="section join" aria-labelledby="join" data-reveal>
   <div class="wrap">
-    <div class="cx-sechead">
+    <div class="jn-head">
       <h2 id="join" set:html={hl(title ?? t('home.join.title'))}></h2>
-      {(body ?? (t('home.join.body') || t('home.join.sub'))) && <p>{body ?? (t('home.join.body') || t('home.join.sub'))}</p>}
+      {text && <p>{text}</p>}
     </div>
-    <ol class="csteps">
+    <ol class="jn">
       {[1, 2, 3, 4].map((n) => (
         <li>
-          <div class="cpic"><img src={stepImages[n - 1]} alt={t(`steps.alt${n}`)} width="800" height="534" loading="lazy" /></div>
-          <span class="n"><span class="sym" aria-hidden="true">
-            <svg viewBox="0 0 56 56"><g fill="none" stroke-linecap="round" stroke-width="3.4">
-              {[25, 19.5, 14].map((r, i) => <circle cx="28" cy="28" r={r} stroke={cols[n - 1][i]} pathLength="100" stroke-dasharray={`${76 - i * 6} ${24 + i * 6}`} transform={`rotate(${rot[n - 1][i]} 28 28)`} />)}
-            </g></svg><i>{n}</i></span>{t(`step.${n}.t`)}</span>
+          <div class="jn-pic"><RingMark weight={3} rings={1} /><Img src={stepImages[n - 1]} alt={t(`steps.alt${n}`)} sizes="(max-width: 860px) 60vw, 22vw" /></div>
+          <h3><i>{n}</i>{t(`step.${n}.t`)}</h3>
           <p>{t(`step.${n}.d`)}</p>
         </li>
       ))}
     </ol>
-    {ctas && <div class="cx-ctas">
-      <a class="cx-btn primary" href={p('admissions/book')} data-cta="home_book_2">{t('cta.book')} <span class="arr" aria-hidden="true">→</span></a>
-      <a class="cx-btn secondary" href={p('admissions/ask')} data-cta="home_ask">{t('cta.ask')}</a>
+    {ctas && <div class="row jn-cta">
+      <a class="btn" href={p('admissions/book')} data-cta="home_book_2">{t('cta.book')}</a>
+      <a class="btn line" href={p('admissions/ask')} data-cta="home_ask">{t('cta.ask')}</a>
     </div>}
   </div>
 </section>

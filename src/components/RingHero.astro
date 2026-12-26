@@ -1,0 +1,38 @@
+---
+// Opening of the home, kindergarten and school pages: photos inside the school's rings.
+// With `open`, the circle opens to the full screen as you scroll and shows the text in the "after" slot.
+import RingMark from './RingMark.astro';
+import Tags from './Tags.astro';
+import Img from './Img.astro';
+import { useT, type Lang } from '../i18n';
+// x, y: the point of the photo that sits in the middle of the circle (0 to 1). z: size of the photo at rest.
+export interface Slide { src: string; alt: string; x: number; y: number; z?: number }
+const { lang, slides, eyebrow, title, blocks, open = false } = Astro.props as { lang: Lang; slides: Slide[]; eyebrow: string; title: string; blocks: string; open?: boolean };
+const t = useT(lang);
+---
+<section class:list={['rh', { 'rh-open': open }]} data-rh aria-labelledby="h1">
+  <div class="rh-pin">
+    <div class="rh-stage">
+      <RingMark weight={2.1} rings={2} class="rh-rings" />
+      <div class="rh-photo">
+        {slides.map((s, i) => (
+          <div class="rh-slide" data-on={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'} style={`--fx:${s.x};--fy:${s.y}${s.z ? `;--zz:${s.z}` : ''}`}>
+            <Img src={s.src} alt={s.alt} eager={i === 0} sizes="(max-width: 860px) 110vw, 100vw" defer={i !== 0} />
+          </div>
+        ))}
+        <div class="rh-shade"></div>
+      </div>
+      <div class="rh-copy">
+        <p class="rh-eyebrow">{eyebrow}</p>
+        <Tags as="h1" id="h1" text={blocks} label={title} />
+        <div class="rh-body"><slot /></div>
+      </div>
+      {slides.length > 1 && (
+        <button class="rh-pause" type="button" data-pause aria-label={t('hero.pause')} data-l-pause={t('hero.pause')} data-l-play={t('hero.play')}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g class="i-pause"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></g><path class="i-play" d="M7 4l13 8-13 8z" /></svg>
+        </button>
+      )}
+    </div>
+    {open && <div class="rh-after"><div class="wrap"><slot name="after" /></div></div>}
+  </div>
+</section>

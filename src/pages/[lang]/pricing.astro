@@ -1,4 +1,6 @@
 ---
+import PageHead from '../../components/PageHead.astro';
+import RingMark from '../../components/RingMark.astro';
 import { hl } from '../../i18n/hl';
 import Layout from '../../layouts/Layout.astro';
 import CityTabs from '../../components/CityTabs.astro';
@@ -19,16 +21,14 @@ const meals = [
 ];
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
+  <PageHead title={t('pr.h1')} lead={t('pr.lead')}><CityTabs lang={lang} year /></PageHead>
   <section class="section">
     <div class="wrap">
-      <h1 set:html={hl(t('pr.h1'))}></h1>
-      <p class="lead">{t('pr.lead')}</p>
-      <p class="campus-note"><em>{t('pr.verify')}</em></p>
-      <CityTabs lang={lang} year />
-      <p class="campus-note annual-note">{t('pr.annualNote')}</p>
 
-      <h2 id="kindergarten" style="margin-top:40px" set:html={hl(t('pr.tab.k'))}></h2>
-      <div class="scroll" data-stage="kindergarten" style="--accent-bg:var(--green-bg)">
+      <div class="pt" style="--k:var(--teal)">
+      <div class="pt-side"><h2 id="kindergarten" set:html={hl(t('pr.tab.k'))}></h2>
+        <p>{t('pr.annualNote')}</p><p>{t('pr.note.k.1')} <a class="link" href="#school">{t('pr.note.k.link')}</a></p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="kindergarten">
         <table class="price">
           <thead><tr><th>{t('pr.tab.k')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
           <tbody>
@@ -41,11 +41,12 @@ const meals = [
           </tbody>
         </table>
       </div>
-      <p class="campus-note pr-note">{t('pr.note.k.1')} <a class="link" href="#school">{t('pr.note.k.link')}</a></p>
-      <p class="campus-note pr-note">{t('pr.note.k.3')}</p>
+      </div>
 
-      <h2 id="school" style="margin-top:48px" set:html={hl(t('pr.tab.s'))}></h2>
-      <div class="scroll" data-stage="school" style="--accent-bg:var(--blue-bg)">
+      <div class="pt">
+      <div class="pt-side"><h2 id="school" set:html={hl(t('pr.tab.s'))}></h2>
+        <p>{t('pr.note.s')}</p><p>{t('pr.note.k.3')}</p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="school">
         <table class="price">
           <thead><tr><th>{t('pr.tab.s')}</th><th class="n">{t('pr.col.full')}</th><th class="n">{t('pr.col.half')}</th></tr></thead>
           <tbody>
@@ -58,38 +59,32 @@ const meals = [
           </tbody>
         </table>
       </div>
-      <p class="campus-note pr-note">{t('pr.note.s')}</p>
-
-      <div class="grid g2" style="margin-top:40px">
-        <div class="card p"><h3>{t('pr.extras.title')}</h3>
-          <ul class="tick"><li>{t('pr.enrol')}: {t('money', { n: extras.enrolment })}</li><li>{t('pr.after')}: {t('money.month', { n: extras.afterSchool })}</li></ul></div>
-        <div class="card p"><h3>{t('pr.discounts.title')}</h3>
-          <ul class="tick">{[1,2,3,4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
-          <p class="campus-note">{t('pr.discounts.note')} {t('pr.d.pct')}</p></div>
       </div>
+    </div>
+  </section>
 
-      <div class="card p" style="margin-top:20px">
-        <h3>{t('pr.meals.title')}</h3>
-        <div class="scroll">
-          <table class="price">
-            <thead><tr><th></th><th class="n">{t('pr.meals.d3')}</th><th class="n">{t('pr.meals.d2')}</th><th class="n">{t('pr.meals.d1')}</th></tr></thead>
-            <tbody>
-              {meals.map((m) => (
-                <tr><td>{t(m.g)}</td><td class="n">{m.d3 ? t('money', { n: m.d3 }) : '–'}</td><td class="n">{t('money', { n: m.d2 })}</td><td class="n">{t('money', { n: m.d1 })}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+  <section class="tri">
+    <div><h2>{t('pr.extras.title')}</h2>
+      <ul><li>{t('pr.enrol')} <b>{t('money', { n: extras.enrolment })}</b></li><li>{t('pr.after')} <b>{t('money.month', { n: extras.afterSchool })}</b></li></ul></div>
+    <div><h2>{t('pr.discounts.title')}</h2>
+      <ul>{[1, 2, 3, 4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
+      <p>{t('pr.discounts.note')}</p></div>
+    <div><h2>{t('pr.meals.title')}</h2>
+      <ul>{meals.map((m) => <li><span>{t(m.g)}</span><span>{([['d3', m.d3], ['d2', m.d2], ['d1', m.d1]] as const).filter(([, v]) => v).map(([k, v]) => <Fragment><b>{t('money', { n: v })}</b> {t(`pr.meals.${k}`)}<br /></Fragment>)}</span></li>)}</ul></div>
+  </section>
 
-      <h2 style="margin-top:48px" set:html={hl(t('pr.q.title'))}></h2>
+  <section class="section" aria-labelledby="fq">
+    <div class="wrap">
+      <h2 id="fq" set:html={hl(t('pr.q.title'))}></h2>
       <FaqList lang={lang} items={[faqs.find((f) => f.id === 'price')!, faqs.find((f) => f.id === 'subsidies')!]} />
+    </div>
+  </section>
 
-      <div class="card cta-deco" style="margin-top:40px;text-align:center">
-        <img class="cta-logo" src="/brand/symbol-white.png" alt="" aria-hidden="true" width="1400" height="1400" loading="lazy" />
-        <div class="cta-in"><h3 set:html={hl(t('pr.cta.title'))}></h3><p>{t('pr.cta.d')}</p>
-        <a class="btn accent" href={p('admissions/ask')} data-cta="pricing_ask">{t('cta.ask')}</a></div>
-      </div>
+  <section class="section fee" aria-labelledby="help" data-reveal>
+    <RingMark class="fee-rings" />
+    <div class="wrap">
+      <h2 id="help" class="big-h">{t('pr.cta.title')}</h2>
+      <div class="fee-r"><p>{t('pr.cta.d')}</p><a class="btn on-tone" href={p('admissions/ask')} data-cta="pricing_ask">{t('cta.ask')}</a></div>
     </div>
   </section>
 </Layout>

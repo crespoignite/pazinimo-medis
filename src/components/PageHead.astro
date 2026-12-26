@@ -1,0 +1,13 @@
+---
+// The coloured band at the top of every inner page.
+import RingMark from './RingMark.astro';
+const { title, lead = '' } = Astro.props as { title: string; lead?: string };
+---
+<section class="phead" aria-labelledby="h1">
+  <RingMark class="phead-rings" />
+  <div class="wrap">
+    <h1 id="h1" class="tags"><span class="tg tg1">{title}</span></h1>
+    {lead && <p class="phead-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

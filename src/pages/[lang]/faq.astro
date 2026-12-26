@@ -1,4 +1,6 @@
 ---
+import PageHead from '../../components/PageHead.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
 import Layout from '../../layouts/Layout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { useT, localePath, pick, type Lang } from '../../i18n';
@@ -12,9 +14,9 @@ const by = (g: Group) => faqs.filter((f) => f.group === g).sort((a, b) => (a.ord
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: pick(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: pick(f.a, lang).replace(/\n\n/g, ' ') } })) };
 ---
 <Layout lang={lang} title={t('faq.title')} description={t('faq.desc')} path="faq" ld={ld}>
-  <section class="section">
+  <PageHead title={t('faq.h1')} />
+  <section class="section faq-page">
     <div class="wrap">
-      <h1>{t('faq.h1')}</h1>
       <div class="tabs" role="tablist" data-tabs>
         {groups.map((g, i) => <button role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`panel-${g}`} id={`tab-${g}`} data-tab={g}>{t(`faq.tab.${g}`)}</button>)}
       </div>
@@ -26,6 +28,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f
       <p style="margin-top:24px"><a class="btn accent" href={localePath(lang, 'admissions/ask')}>{t('cta.ask')}</a></p>
     </div>
   </section>
+  <ClosingCta lang={lang} />
 </Layout>
 <script>
   const tabs = [...document.querySelectorAll<HTMLElement>('[data-tab]')];

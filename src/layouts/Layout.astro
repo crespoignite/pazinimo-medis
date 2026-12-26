@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/v3.css';
 import { useT, localePath, locales, defaultLang, type Lang } from '../i18n';
 import { site } from '../data/site';
 import Header from '../components/Header.astro';
@@ -7,10 +8,11 @@ import Footer from '../components/Footer.astro';
 import FloatingBook from '../components/FloatingBook.astro';
 import CampaignBanner from '../components/CampaignBanner.astro';
 import Consent from '../components/Consent.astro';
+import RingMark from '../components/RingMark.astro';
 import Crumbs from '../components/Crumbs.astro';
-interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; noindex?: boolean; ld?: object }
+interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; noindex?: boolean; ld?: object; image?: string }
 const PRELAUNCH = true; // set to false at launch
-const { lang, title, description = '', path = '', stage, bare = false, bodyTone, noindex = false, ld } = Astro.props;
+const { lang, title, description = '', path = '', stage, bare = false, bodyTone, noindex = false, ld, image = '/og.jpg' } = Astro.props;
 const t = useT(lang);
 const base = Astro.site ? Astro.site.origin : '';
 ---
@@ -28,11 +30,17 @@ const base = Astro.site ? Astro.site.origin : '';
   <meta property="og:title" content={title} />
   {description && <meta property="og:description" content={description} />}
   <meta property="og:type" content="website" />
+  <meta property="og:url" content={`${base}${localePath(lang, path)}`} />
+  <meta property="og:site_name" content="Pažinimo medis" />
+  <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_GB'} />
+  <meta property="og:image" content={image.startsWith('http') ? image : `${base}${image}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mo'); document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0a1b5b" />
+  <meta name="theme-color" content={stage === 'kindergarten' ? '#00bfbf' : '#0045b6'} />
   <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
@@ -40,12 +48,13 @@ const base = Astro.site ? Astro.site.origin : '';
   <a class="skip" href="#main">{t('skip')}</a>
   {!bare && <Header lang={lang} path={path} stage={stage} />}
   {!bare && <Crumbs lang={lang} path={path} title={title} />}
-  {bare && <div class="bare-top"><a href={localePath(lang)} aria-label={t('site.name')}><img src={bodyTone === 'cobalt' ? site.logoWhite : site.logoDark} alt={t('site.name')} /></a></div>}
-  {bare && bodyTone && <img class="bare-brandmark" src="/brand/symbol-white.png" alt="" aria-hidden="true" />}
+  {bare && <header class="bare-top"><a href={localePath(lang)} aria-label={t('site.name')}><img src={bodyTone === "cobalt" ? site.logoWhite : site.logoDark} alt={t("site.name")} width="132" height="52" /></a></header>}
+  {bare && bodyTone && <RingMark class="bare-rings" />}
   <main id="main"><slot /></main>
   {!bare && <FloatingBook lang={lang} />}
   {!bare && <Footer lang={lang} />}
   <Consent lang={lang} />
   <script>import '../scripts/site.js';</script>
+  <script>import '../scripts/motion.ts';</script>
 </body>
 </html>
