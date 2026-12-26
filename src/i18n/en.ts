@@ -358,7 +358,7 @@ const en: Record<string, string> = {
   'ad.ask.t': 'Ask us a question',
   'ad.ask.d': 'We reply within one business day.',
   'ad.book.t': 'Book a visit',
-  'ad.book.d': 'Choose a campus and a time that suits you.',
+  'ad.book.d': 'Choose a campus and tell us when we can reach you.',
   'ad.next.title': 'What happens after you sign?',
   'ad.next.1': 'We confirm the start date and the group or class.',
   'ad.next.2': 'You receive the key information before the first day.',
@@ -375,7 +375,7 @@ const en: Record<string, string> = {
 
   'ab.title': 'About | Pažinimo medis',
   'ab.desc': 'Who we are, how we teach and what we do beyond lessons.',
-  'ab.h1': 'About Pažinimo medis',
+  'ab.h1': 'About Pažinimo medis',
   'ab.lead': 'A private kindergarten and school network in Vilnius and Kaunas. Inside every child lives the person they could become, and our job is to help that person unfold.',
   'ab.programs.d': 'After-school clubs and programmes across our three campuses.',
   'ab.international.d': 'Erasmus+ and Nordplus projects that take our students and teachers abroad.',
@@ -445,7 +445,7 @@ const en: Record<string, string> = {
   'vd.aria': 'A short film of life at Pažinimo medis: classrooms, playground, lab, clubs and our parent community',
   'vd.placeholder': '',
   'nw.back': 'Back to news',
-  'nw.draft': 'This English text is a draft translation of the Lithuanian original.',
+  'nw.draft': 'This article is available in Lithuanian only.',
   'nw.original': 'Read the Lithuanian original',
   'nw.ctaTitle': 'Thinking about Pažinimo medis for your child?',
 
@@ -608,6 +608,9 @@ const en: Record<string, string> = {
   'close.d': 'Come and see where your child\'s journey begins.',
   'close.call': 'Call', 'close.write': 'Write',
   // ---- Version 3 ----
+  'fig.from': 'From',
+  'form.cc': 'Country code',
+  'nw.lt': 'In Lithuanian',
   'fee.month': 'a month',
   'fd.none': 'Growing',
   'fd.more.k': 'About the kindergarten',

@@ -9,8 +9,8 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
-<Layout lang={lang} title={t('in.title')} description={t('in.desc')} path="about/international">
-  <PageHead title={t('in.h1')} lead={t('in.lead')} />
+<Layout lang={lang} tone="navy" title={t('in.title')} description={t('in.desc')} path="about/international">
+  <PageHead title={t('in.h1')} lead={t('in.lead')} photo="/photos/school-teacher-group.jpg" pos="42% 40%" />
   <section class="mt four">
     <article><RingMark /><h2>{t('in.erasmus.t')}</h2><p>{t('in.erasmus.d')}</p></article>
     <article><RingMark /><h2>{t('in.nordplus.t')}</h2><p>{t('in.nordplus.d')} {[1, 2, 3, 4].map((n) => t(`in.np.${n}`)).join(', ')}.</p></article>

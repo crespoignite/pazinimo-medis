@@ -10,7 +10,7 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
 <Layout lang={lang} title={t('me.title')} description={t('me.desc')} path="about/methodologies">
-  <PageHead title={t('me.h1')} lead={t('me.lead')} />
+  <PageHead title={t('me.h1')} lead={t('me.lead')} photo="/photos/school-lab-micro.jpg" pos="50% 50%" />
   <section class="mt">
     {[1, 2, 3, 4].map((n) => (
       <article><RingMark /><h2>{t(`sc.b${n}.t`)}</h2><p class="mt-d">{t(`sc.b${n}.d`)}</p><p>{t(`me.b${n}.x`)}</p></article>

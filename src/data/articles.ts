@@ -32,6 +32,8 @@ export interface Article {
   date: string;
   image?: string;
   local: boolean;
+  /** Set when the text is not in the page language. */
+  textLang?: Lang;
   url?: string;
 }
 
@@ -53,10 +55,11 @@ export function getArticles(lang: Lang): Article[] {
       date: m.date || old?.date || '',
       image: m.image || images[slug],
       local: true,
+      textLang: lang !== 'lt' && !files[`../articles/news/${slug}/${lang}.md`] ? 'lt' : undefined,
     };
   });
   const legacyOnly: Article[] = legacy
     .filter((n) => !localSlugs.includes(n.slug))
-    .map((n) => ({ slug: n.slug, title: n.title, date: n.date, image: images[n.slug], local: false, url: n.url }));
+    .map((n) => ({ slug: n.slug, title: n.title, date: n.date, image: images[n.slug], local: false, url: n.url, textLang: lang !== 'lt' ? 'lt' as Lang : undefined }));
   return [...local, ...legacyOnly].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

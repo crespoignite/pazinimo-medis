@@ -2,8 +2,8 @@
 import { useT, localePath, otherLang, locales, type Lang } from '../i18n';
 import RingMark from './RingMark.astro';
 import { site } from '../data/site';
-const { lang, path = '', stage } = Astro.props as { lang: Lang; path?: string; stage?: 'kindergarten' | 'school' };
-const logo = stage === 'kindergarten' ? site.logoDark : site.logoWhite;
+const { lang, path = '', dark = false } = Astro.props as { lang: Lang; path?: string; dark?: boolean };
+const logo = dark ? site.logoDark : site.logoWhite;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 const cur = Astro.url.pathname;
@@ -13,6 +13,7 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
 <header class="header" id="header">
   <div class="wrap">
     <a class="brand" href={p('')} aria-label={`${t('site.name')}, ${t('site.cities')}`}>
+      <RingMark class="brand-rings" />
       <img class="brand-logo" src={logo} alt={t('site.name')} width="111" height="44" />
       <small>{t('site.cities')}</small>
     </a>
@@ -38,6 +39,7 @@ const sub = [['about/programs','nav.programs'],['about/international','nav.inter
       <div class="lang" role="group" aria-label={t('nav.language')}>
         {locales.map((l) => <a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} data-lang-switch={l}>{l.toUpperCase()}</a>)}
       </div>
+      <a class="btn on-tone head-cta" href={p('admissions/book')} data-cta="header_book">{t('cta.book')}</a>
     </div>
   </div>
 </header>

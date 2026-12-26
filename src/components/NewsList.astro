@@ -31,8 +31,8 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
     {list.map((n, i) => (
       <a class="nw-item" href={href(n)} {...ext(n)}>
         {imgOf(n) && <span class="nw-pic"><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
-        <span class="nw-date">{fmt(n.date)}</span>
-        <h3>{n.title}</h3>
+        <span class="nw-date">{fmt(n.date)}{n.textLang && `, ${t('nw.lt').toLowerCase()}`}</span>
+        <h3 lang={n.textLang}>{n.title}</h3>
       </a>
     ))}
   </div>
@@ -45,8 +45,8 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
       <section aria-labelledby="feat" style="margin-top:32px" data-news-item data-tags={tags(featured.title)}>
         <h2 id="feat" class="sr">{t('nw.featured')}</h2>
         <a class="feat" href={href(featured)}>
-          {imgOf(featured) ? <span class="nw-pic"><Img src={imgOf(featured)!} sizes="(max-width: 760px) 100vw, 50vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-          <div><p class="campus-note">{fmt(featured.date)}</p><h3 >{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
+          {imgOf(featured) ? <span class="nw-pic"><Img src={imgOf(featured)!} eager sizes="(max-width: 760px) 100vw, 50vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+          <div><p class="campus-note">{fmt(featured.date)}</p><h3 lang={featured.textLang}>{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
         </a>
       </section>
     )}
@@ -55,20 +55,20 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
           {imgOf(n) ? <span class="nw-pic"><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
           <span class="campus-note">{fmt(n.date)}</span>
-          <h3>{n.title}</h3>
+          <h3 lang={n.textLang}>{n.title}</h3>
         </a>
       ))}
     </div>
     <h2 style="margin-top:48px" set:html={hl(t('nw.older'))}></h2>
-    {years.map((y) => (
-      <section>
-        <h3 class="older-y">{y}</h3>
+    {years.map((y, i) => (
+      <details class="older-d" open={i === 0}>
+        <summary><h3 class="older-y">{y}</h3><span>{older.filter((n) => n.date.startsWith(y)).length}</span></summary>
         <ul class="older">
           {older.filter((n) => n.date.startsWith(y)).map((n) => (
-            <li data-news-item data-tags={tags(n.title)}><a href={href(n)} {...ext(n)}>{n.title}</a><span>{fmt(n.date)}</span></li>
+            <li data-news-item data-tags={tags(n.title)}><a href={href(n)} lang={n.textLang} {...ext(n)}>{n.title}</a><span>{fmt(n.date)}</span></li>
           ))}
         </ul>
-      </section>
+      </details>
     ))}
     <script>
       const bar = document.querySelector('[data-news-filters]');
@@ -76,6 +76,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         const btns = [...bar.querySelectorAll<HTMLElement>('button')];
         btns.forEach((b) => b.addEventListener('click', () => {
           const f = b.dataset.f!;
+          if (f !== 'all') document.querySelectorAll<HTMLDetailsElement>('.older-d').forEach((d) => { d.open = true; });
           btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
           document.querySelectorAll<HTMLElement>('[data-news-item]').forEach((el) => {
             el.style.display = f === 'all' || (el.dataset.tags || '').split(' ').includes(f) ? '' : 'none';

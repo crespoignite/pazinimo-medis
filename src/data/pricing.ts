@@ -67,10 +67,11 @@ export const school: Tier[] = [
 
 export const extras = { enrolment: 450, afterSchool: 145 };
 export const eur = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-// Annual price formatting: LT "7 600,00", EN "7,600.00". Wrap with the 'money' label for the currency.
+// Annual price formatting: LT "7 600" or "6 507,50", EN "7,600" or "6,507.50". Wrap with the 'money' label for the currency.
 export const eurYear = (n: number, lang: 'lt' | 'en') => {
   const [int, dec] = n.toFixed(2).split('.');
   const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'lt' ? '\u00A0' : ',');
+  if (dec === '00') return grouped;
   return lang === 'lt' ? `${grouped},${dec}` : `${grouped}.${dec}`;
 };
 export const startingFrom = { kindergarten: 400, school: 480 };

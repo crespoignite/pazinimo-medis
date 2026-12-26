@@ -569,3 +569,125 @@ body:has(.consent:not([hidden])) .float-book{bottom:78px}
 }
 
 .f input,.f select,.f textarea{min-width:0;max-width:100%}
+
+/* ---- Page colours for inner pages ---- */
+body[data-tone="violet"]{--tone:var(--violet);--soft-tone:#fff}
+body[data-tone="navy"]{--tone:var(--navy);--soft-tone:#dbe7ff}
+body[data-tone="sky"]{--tone:var(--sky);--on-tone:var(--navy);--soft-tone:var(--navy)}
+body[data-tone="violet"] .phead .tg{background:#fff;color:var(--navy)}
+body[data-tone="navy"] .phead .tg{background:var(--teal);color:var(--navy)}
+body[data-tone="sky"] .phead .tg{background:var(--navy);color:#fff}
+body[data-tone="violet"] .phead-rings{color:#fff;opacity:.3}
+body[data-tone="navy"] .phead-rings{color:var(--cobalt);opacity:1}
+body[data-tone="sky"] .phead-rings{color:#fff;opacity:.5}
+body[data-tone="sky"] .lang a[aria-current="true"]{color:#fff}
+body[data-tone="navy"] .footer{border-top:1px solid rgba(255,255,255,.2)}
+
+/* Breadcrumb lies over the opening, so the rings pass behind it */
+.crumbs{position:relative;z-index:3;background:none;height:36px;margin-bottom:-36px;padding:8px 0 0}
+.crumbs ol{align-items:baseline}
+.crumbs a{padding:0;line-height:24px}
+.crumbs + main .rh-stage{height:calc(100svh - var(--head-h))}
+.crumbs + main .phead:not(.lens){padding-top:clamp(84px,8vw,120px)}
+
+/* A photo, or a figure, inside the rings */
+.phead.lens{padding-block:0}
+.phead.lens .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(24px,3vw,60px);align-items:center;min-height:min(76svh,700px)}
+.phead-t{padding:84px 0 56px}
+.phead-lens{position:relative;aspect-ratio:1;width:122%;margin:-4% 0 -14%}
+.phead-lens .ringmark{position:absolute!important;inset:0;color:var(--sky)}
+.phead-lens .rm2{color:#fff}
+body[data-tone="sky"] .phead-lens .ringmark{color:#fff}body[data-tone="sky"] .phead-lens .rm2{color:var(--navy)}
+body[data-tone="violet"] .phead-lens .ringmark{color:#c9bcf5}
+body[data-tone="navy"] .phead-lens .ringmark{color:var(--violet)}body[data-tone="navy"] .phead-lens .rm2{color:var(--teal)}
+.phead-lens img{position:absolute;inset:19.5%;width:61%;height:61%;object-fit:cover;border-radius:50%}
+.phead-fig{position:absolute;inset:20.5%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;font:600 clamp(1rem,1.3vw,1.25rem)/1.2 var(--head);text-align:center}
+.phead-fig b{font:500 clamp(2.8rem,6vw,6rem)/.9 var(--head);letter-spacing:-.05em;white-space:nowrap}
+@media (max-width:860px){
+  .phead.lens .wrap{grid-template-columns:1fr;gap:0;min-height:0}
+  .phead-t{padding:76px 0 0}
+  .phead-lens{width:86vw;margin:4px -14vw -30vw auto}
+  .phead-lens:has(.phead-fig){margin-bottom:-14vw}
+}
+
+/* The logo: its own rings, so they can turn */
+.brand{position:relative}
+.brand-logo{clip-path:inset(0 0 0 38.5%)}
+.brand-rings{position:absolute!important;left:0;top:50%;width:44px;height:44px;margin-left:-1px;translate:0 -50%;color:var(--on-tone)}
+.brand-rings .rm{transition:rotate 1.1s var(--ease)}
+.brand:hover .rm1,.brand:focus-visible .rm1{rotate:120deg}
+.brand:hover .rm2,.brand:focus-visible .rm2{rotate:-150deg}
+.brand:hover .rm3,.brand:focus-visible .rm3{rotate:190deg}
+.brand:hover .rm4,.brand:focus-visible .rm4{rotate:-230deg}
+.bare-top a{display:inline-block;line-height:0}
+
+/* Booking button: in the header on wide screens, at the thumb on phones */
+.head-cta{min-height:42px;padding:.6em 1.2em;font-size:.98rem;white-space:nowrap}
+body[data-stage="kindergarten"] .head-cta,body[data-tone="sky"] .head-cta{--b:var(--navy);--f:#fff;--hb:#fff;--hf:var(--navy)}
+@media (min-width:1081px){.float-book{display:none}}
+@media (max-width:1080px){.head-cta{display:none}}
+@media (min-width:1081px) and (max-width:1340px){.phone{display:none}}
+.float-book{--b:var(--navy)!important;--hb:var(--cobalt);background:var(--navy)!important}
+
+/* Text links are small tags: the line grows into a full field */
+.link,.prose a,.art-back,.rh-proof a,.pt-side a{--lk:var(--cobalt);--lkt:#fff;color:var(--lk);text-decoration:none;background:linear-gradient(var(--lk),var(--lk)) 0 100%/100% 2px no-repeat;padding:.22em .12em;transition:background-size .35s var(--ease),color .25s}
+.link:hover,.prose a:hover,.art-back:hover,.rh-proof a:hover,.pt-side a:hover,.nw-item:hover .link,.feat:hover .link{background-size:100% 100%;color:var(--lkt)}
+.art-back,.rh-proof a{--lk:var(--on-tone);--lkt:var(--tone)}
+.prose a{overflow-wrap:anywhere}
+#m-clear{background:linear-gradient(var(--lk),var(--lk)) 0 100%/100% 2px no-repeat!important}
+#m-clear:hover{background-size:100% 100%!important}
+
+/* Pills and price rows answer the pointer */
+.tabs button:hover{box-shadow:inset 0 0 0 3px var(--sky)}
+.pr-toggle::after{transition:scale .35s var(--ease),background-color .3s}
+.pr-row{transition:background-color .3s}
+.pr-row:hover{background:var(--ice-pale)}
+.pr-row:hover .pr-toggle::after{scale:1.3}
+
+/* Clubs: square colour blocks, like every other tag on the site */
+.day{border:0;border-radius:0;padding:0;gap:4px;background:none}
+.day h3{font:500 1.3rem/1.2 var(--head);letter-spacing:-.02em;padding:0 0 10px;margin:0 0 4px;border-bottom:2px solid var(--navy)}
+.week{gap:clamp(8px,1vw,16px)}
+.ev{--on:#fff;border:0;border-radius:0;box-shadow:none;background:linear-gradient(var(--c),var(--c)) 0 0/8px 100% no-repeat var(--ice-pale);padding:11px 12px 12px 20px;transition:background-size .4s var(--ease),color .25s}
+.ev[data-dir="create"],.ev[data-dir="stage"]{--on:var(--navy)}
+.ev:hover,.ev:focus-visible{transform:none;box-shadow:none;background-size:100% 100%;color:var(--on)}
+.ev-t,.ev-m{font-size:.86rem;font-weight:500;color:inherit}
+.ev-n{font-weight:600}
+.ev-f{border-radius:0}
+.legend i{border-radius:0}
+
+/* News archive: one year open at a time is enough */
+.older-d{border-top:2px solid var(--navy)}
+.older-d:last-of-type{border-bottom:2px solid var(--navy)}
+.older-d summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 0;list-style:none;transition:padding .35s var(--ease)}
+.older-d summary::-webkit-details-marker{display:none}
+.older-d summary:hover{padding-left:12px}
+.older-d summary span{font-weight:600;min-width:2.4em;height:2.4em;display:grid;place-items:center;border:3px solid var(--cobalt);border-radius:50%;transition:background .3s,color .3s}
+.older-d summary:hover span,.older-d[open] summary span{background:var(--cobalt);color:#fff}
+.older-d .older-y{margin:0}
+.older-d .older{border-top:1px solid #9fb2dd;margin-bottom:28px}
+.older a{padding:2px 0}
+
+/* Prices on a phone: stage first, the two fees side by side under it */
+@media (max-width:640px){
+  .price thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .price,.price tbody{display:block}
+  .price tr.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:16px 0 18px;border-bottom:1px solid #9fb2dd}
+  .price tr.pr-row.is-off,.price tr.pr-detail.is-off{display:none}
+  .price tr.pr-row td{display:block;border:0;padding:0;text-align:left}
+  .price tr.pr-row td:first-child{grid-column:1/-1;font-size:1.15rem;margin-bottom:6px}
+  .price td.n{font-size:1.5rem}
+  .price td.n::before{content:attr(data-l);display:block;font:500 .95rem/1.4 var(--body);letter-spacing:0;color:var(--muted-ink)}
+  .price td[data-nil]{display:none!important}
+  .price tr.pr-detail:not([hidden]):not(.is-off),.price tr.pr-detail:not([hidden]):not(.is-off) td{display:block}
+}
+
+/* A title that wraps keeps one tag per line */
+.phead:not(.art) h1.tags{display:block;line-height:1.24}
+.phead:not(.art) .tg{display:inline;margin:0;padding:.06em .22em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rh-proof a{width:fit-content}
+.crumbs ol{flex-wrap:nowrap;white-space:nowrap}
+.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* Words arrive once the circle is wide enough to hold them */
+[data-reveal]>.wrap{opacity:clamp(0,(var(--rv,1) - .5)*2.6,1)}

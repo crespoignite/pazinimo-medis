@@ -1,13 +1,27 @@
 ---
-// The coloured band at the top of every inner page.
+// The opening of every inner page. photo: shown inside the rings. figure: a short figure shown inside the rings instead.
+// Without either, the rings stand alone. The page colour comes from the tone prop on Layout.
 import RingMark from './RingMark.astro';
-const { title, lead = '' } = Astro.props as { title: string; lead?: string };
+import Img from './Img.astro';
+const { title, lead = '', photo = '', pos = '50% 50%', figure, note = '' } = Astro.props as {
+  title: string; lead?: string; photo?: string; pos?: string; figure?: { pre?: string; big: string; sub?: string }; note?: string;
+};
+const lens = !!photo || !!figure;
 ---
-<section class="phead" aria-labelledby="h1">
-  <RingMark class="phead-rings" />
+<section class:list={['phead', { lens }]} aria-labelledby="h1">
+  {!lens && <RingMark class="phead-rings" />}
   <div class="wrap">
-    <h1 id="h1" class="tags"><span class="tg tg1">{title}</span></h1>
-    {lead && <p class="phead-lead">{lead}</p>}
-    <slot />
+    <div class="phead-t">
+      <h1 id="h1" class="tags"><span class="tg tg1">{title}</span></h1>
+      {lead && <p class="phead-lead">{lead}</p>}
+      <slot />
+    </div>
+    {lens && (
+      <div class="phead-lens">
+        <RingMark rings={2} />
+        {photo ? <Img src={photo} alt="" eager pos={pos} sizes="(max-width: 860px) 60vw, 30vw" />
+          : <p class="phead-fig">{figure!.pre && <span>{figure!.pre}</span>}<b>{figure!.big}</b>{figure!.sub && <span>{figure!.sub}</span>}</p>}
+      </div>
+    )}
   </div>
 </section>

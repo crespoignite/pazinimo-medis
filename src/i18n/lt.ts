@@ -289,7 +289,7 @@ const lt: Record<string, string> = {
   // ---- 7. About ----
   'ab.title': 'Apie mus | „Pažinimo medis“',
   'ab.desc': 'Susipažinkite su „Pažinimo medžio“ istorija, ugdymo metodais, komanda ir bendruomenės veiklomis.',
-  'ab.h1': 'Apie „Pažinimo medį“',
+  'ab.h1': 'Apie „Pažinimo medį“',
   'ab.lead': '„Pažinimo medis“ – privatus darželių ir mokyklų tinklas Vilniuje ir Kaune. Kiekviename vaike gyvena žmogus, kuriuo jis gali tapti, o mūsų darbas – padėti jam atsiskleisti.',
   'ab.story.title': 'Mūsų istorija',
   'ab.story.body': '„Pažinimo medis“ – privatus darželių ir mokyklų tinklas, veikiantis Vilniuje ir Kaune. Daugiau nei 20 metų kuriame aplinką, kurioje akademiniai pasiekimai ir asmenybės augimas eina kartu. Ugdome vaikus nuo darželio iki gimnazijos. Mūsų veikloje svarbūs humanistinės pedagogikos principai, patirtinis mokymasis, individuali pažanga ir tarptautinės mokymosi galimybės.',
@@ -606,6 +606,9 @@ const lt: Record<string, string> = {
   'close.d': 'Atvykite ir pamatykite, nuo ko prasideda jūsų vaiko kelionė.',
   'close.call': 'Skambinkite', 'close.write': 'Rašykite',
   // ---- Version 3 (written by Ignite, needs a native check) ----
+  'fig.from': 'Nuo',
+  'form.cc': 'Šalies kodas',
+  'nw.lt': '',
   'fee.month': 'per mėnesį',
   'fd.none': 'Mokykla auga',
   'fd.more.k': 'Apie darželį',

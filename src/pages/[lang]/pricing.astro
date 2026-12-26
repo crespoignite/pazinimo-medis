@@ -8,7 +8,7 @@ import FaqList from '../../components/FaqList.astro';
 import { faqs } from '../../data/faq';
 import { useT, localePath, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
-import { kindergarten, school, extras, eur, eurYear } from '../../data/pricing';
+import { kindergarten, school, extras, eur, eurYear, startingFrom } from '../../data/pricing';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
@@ -21,7 +21,7 @@ const meals = [
 ];
 ---
 <Layout lang={lang} title={t('pr.title')} description={t('pr.desc')} path="pricing">
-  <PageHead title={t('pr.h1')} lead={t('pr.lead')}><CityTabs lang={lang} year /></PageHead>
+  <PageHead title={t('pr.h1')} lead={t('pr.lead')} figure={{ pre: t('fig.from'), big: t('money', { n: startingFrom.kindergarten }), sub: t('fee.month') }}><CityTabs lang={lang} year /></PageHead>
   <section class="section">
     <div class="wrap">
 
@@ -34,7 +34,7 @@ const meals = [
           <tbody>
             {kindergarten.map((r) => (
               <Fragment>
-                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n" data-l={t('pr.col.full')}>{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n" data-l={t('pr.col.half')} data-nil={r.half ? undefined : ''}>{r.half ? t('money', { n: eur(r.half) }) : <span class="nil">–</span>}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
                 <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul></td></tr>
               </Fragment>
             ))}
@@ -52,7 +52,7 @@ const meals = [
           <tbody>
             {school.map((r) => (
               <Fragment>
-                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n">{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n">{r.half ? t('money', { n: eur(r.half) }) : '–'}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
+                <tr class="pr-row" data-city={r.city}><td><button type="button" class="pr-toggle" aria-expanded="false" aria-controls={`pr-d-${++rid}`}><span>{t(r.labelKey)}<small>{t('pr.instalments', { n: r.months })}</small></span></button></td><td class="n" data-l={t('pr.col.full')}>{t('money', { n: eur(r.full) })}{r.fullYear && <small class="pr-year">{t('money', { n: eurYear(r.fullYear, lang) })} {t('pr.perYear')}</small>}</td><td class="n" data-l={t('pr.col.half')} data-nil={r.half ? undefined : ''}>{r.half ? t('money', { n: eur(r.half) }) : <span class="nil">–</span>}{r.halfYear && <small class="pr-year">{t('money', { n: eurYear(r.halfYear, lang) })} {t('pr.perYear')}</small>}</td></tr>
                 <tr class="pr-detail" data-city={r.city} id={`pr-d-${rid}`} hidden><td colspan="3"><strong>{t('pr.row.what')}</strong><ul class="tick">{r.inc.map((x) => <li>{t(x)}</li>)}</ul></td></tr>
               </Fragment>
             ))}

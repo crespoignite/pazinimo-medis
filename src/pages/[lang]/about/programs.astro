@@ -8,8 +8,8 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
-<Layout lang={lang} title={t('pg.title')} description={t('pg.desc')} path="about/programs">
-  <PageHead title={t('pg.h1')} lead={t('pg.lead')} />
+<Layout lang={lang} tone="violet" title={t('pg.title')} description={t('pg.desc')} path="about/programs">
+  <PageHead title={t('pg.h1')} lead={t('pg.lead')} photo="/photos/school-xylophone.jpg" pos="42% 50%" />
   <section class="section"><div class="wrap">
     <ProgramsMatrix lang={lang} />
     <p style="margin-top:28px"><a class="btn accent" href={localePath(lang, 'admissions/ask')}>{t('cta.ask')}</a></p>

@@ -1,37 +1,28 @@
 ---
-import { localePath, type Lang } from '../i18n';
-import en from '../i18n/en';
-import lt from '../i18n/lt';
+import { useT, localePath, type Lang } from '../i18n';
 const { lang, kind } = Astro.props as { lang: Lang; kind: 'ask' | 'book' | 'campaign' };
 const name = kind;
 const isBook = kind === 'book';
 
-// Bilingual helpers: labels show Lithuanian over English; options read "LT / EN".
-const T = (k: string) => lt[k] ?? en[k] ?? k;
-const E = (k: string) => en[k] ?? k;
-const BI = (k: string) => `${T(k)} / ${E(k)}`;
-// Campus shares the address across languages, so only the grade range is doubled.
-const biBranch = (k: string) => {
-  const r = (E(k).match(/\(([^)]*)\)/) || [])[1];
-  return r ? T(k).replace(/\)\s*$/, ` / ${r})`) : `${T(k)} / ${E(k)}`;
-};
-const optTag = `(${T('form.optional')} / ${E('form.optional')})`;
+// Labels and options follow the page language. The values sent to the CRM are the same in both.
+const T = useT(lang);
+const optTag = `(${T('form.optional')})`;
 
 const levels = [
-  ['ikimokyklinis', BI('form.level.preschool')],
-  ['priesmokyklinis', BI('form.level.prePrimary')],
-  ['pradinis', BI('form.level.primary')],
-  ['progimnazinis', BI('form.level.preGym')],
-  ['gimnazinis', BI('form.level.gym')],
+  ['ikimokyklinis', T('form.level.preschool')],
+  ['priesmokyklinis', T('form.level.prePrimary')],
+  ['pradinis', T('form.level.primary')],
+  ['progimnazinis', T('form.level.preGym')],
+  ['gimnazinis', T('form.level.gym')],
 ];
 const branches = [
-  ['kalinausko', biBranch('form.branch.kalinausko')],
-  ['ozo', biBranch('form.branch.ozo')],
-  ['pievu', biBranch('form.branch.pievu')],
-  ['vilties', biBranch('form.branch.vilties')],
+  ['kalinausko', T('form.branch.kalinausko')],
+  ['ozo', T('form.branch.ozo')],
+  ['pievu', T('form.branch.pievu')],
+  ['vilties', T('form.branch.vilties')],
 ];
 const years = ['2026-2027', '2027-2028', '2028-2029'];
-const selectPh = `${T('form.select')} / ${E('form.select')}`;
+const selectPh = `${T('form.select')}`;
 // Country dial codes for the phone field. Lithuania is the default.
 const countries: [string, string, string][] = [
   ['LT', '🇱🇹', '+370'], ['LV', '🇱🇻', '+371'], ['EE', '🇪🇪', '+372'], ['PL', '🇵🇱', '+48'],
@@ -47,11 +38,11 @@ const countries: [string, string, string][] = [
   <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   {['lang','page','source','ab_variant','faq_topic','utm_source','utm_medium','utm_campaign','utm_content','utm_term','ga_client_id','landing_page','referrer','marketing_consent'].map((n) => <input type="hidden" name={n} value={n === 'source' ? name : ''} />)}
 
-  <div class="f"><label for={`${name}-name`}><span class="lt">{T('form.name')}</span><span class="en">{E('form.name')}</span></label><input id={`${name}-name`} name="name" autocomplete="name" required /></div>
-  <div class="f"><label for={`${name}-email`}><span class="lt">{T('form.email')}</span><span class="en">{E('form.email')}</span></label><input id={`${name}-email`} name="email" type="email" autocomplete="email" required /></div>
-  <div class="f"><label for={`${name}-phone`}><span class="lt">{T('form.phone')} {!isBook && <span class="opt">{optTag}</span>}</span><span class="en">{E('form.phone')}</span></label>
+  <div class="f"><label for={`${name}-name`}><span class="lt">{T('form.name')}</span></label><input id={`${name}-name`} name="name" autocomplete="name" required /></div>
+  <div class="f"><label for={`${name}-email`}><span class="lt">{T('form.email')}</span></label><input id={`${name}-email`} name="email" type="email" autocomplete="email" required /></div>
+  <div class="f"><label for={`${name}-phone`}><span class="lt">{T('form.phone')} {!isBook && <span class="opt">{optTag}</span>}</span></label>
     <div class="phone-row">
-      <select class="cc" aria-label="Country code / Šalies kodas">
+      <select class="cc" aria-label={T('form.cc')}>
         {countries.map(([c, flag, code]) => <option value={code} selected={c === 'LT'}>{flag} {code}</option>)}
       </select>
       <input id={`${name}-phone`} class="phone-num" type="tel" autocomplete="tel" required={isBook} />
@@ -61,44 +52,44 @@ const countries: [string, string, string][] = [
 
   {isBook ? (<>
     <fieldset class="f radios" data-cbgroup="school_year" data-required>
-      <legend><span class="lt">{T('form.year')}</span><span class="en">{E('form.year')}</span></legend>
+      <legend><span class="lt">{T('form.year')}</span></legend>
       {years.map((y) => <label class="radio"><input type="checkbox" value={y} /> {y}</label>)}
-      <span class="hint">{T('form.year.help')} / {E('form.year.help')}</span>
+      <span class="hint">{T('form.year.help')}</span>
     </fieldset>
     <input type="hidden" name="school_year" />
 
-    <div class="f"><label for="book-level"><span class="lt">{T('form.level')}</span><span class="en">{E('form.level')}</span></label>
+    <div class="f"><label for="book-level"><span class="lt">{T('form.level')}</span></label>
       <select id="book-level" name="stage" required>
         <option value="" disabled selected>{selectPh}</option>
         {levels.map(([v, l]) => <option value={v}>{l}</option>)}
       </select></div>
 
     <fieldset class="f radios" data-cbgroup="campus" data-required>
-      <legend><span class="lt">{T('form.branch')}</span><span class="en">{E('form.branch')}</span></legend>
+      <legend><span class="lt">{T('form.branch')}</span></legend>
       {branches.map(([v, l]) => <label class="radio"><input type="checkbox" value={v} /> {l}</label>)}
     </fieldset>
     <input type="hidden" name="campus" />
 
-    <fieldset class="f radios"><legend><span class="lt">{T('form.meeting')}</span><span class="en">{E('form.meeting')}</span></legend>
-      <label class="radio"><input type="radio" name="meeting" value="in_person" required /> {BI('form.meeting.inPerson')}</label>
-      <label class="radio"><input type="radio" name="meeting" value="remote" required /> {BI('form.meeting.remote')}</label>
+    <fieldset class="f radios"><legend><span class="lt">{T('form.meeting')}</span></legend>
+      <label class="radio"><input type="radio" name="meeting" value="in_person" required /> {T('form.meeting.inPerson')}</label>
+      <label class="radio"><input type="radio" name="meeting" value="remote" required /> {T('form.meeting.remote')}</label>
     </fieldset>
 
-    <div class="f"><label for="book-when"><span class="lt">{T('form.contactTime')} <span class="opt">{optTag}</span></span><span class="en">{E('form.contactTime')}</span></label><input id="book-when" name="contact_time" /></div>
-    <div class="f"><label for="book-note"><span class="lt">{T('form.note')} <span class="opt">{optTag}</span></span><span class="en">{E('form.note')}</span></label><textarea id="book-note" name="message"></textarea></div>
+    <div class="f"><label for="book-when"><span class="lt">{T('form.contactTime')} <span class="opt">{optTag}</span></span></label><input id="book-when" name="contact_time" /></div>
+    <div class="f"><label for="book-note"><span class="lt">{T('form.note')} <span class="opt">{optTag}</span></span></label><textarea id="book-note" name="message"></textarea></div>
   </>) : (<>
-    <div class="f"><label for={`${name}-stage`}><span class="lt">{T('form.stage')}</span><span class="en">{E('form.stage')}</span></label>
+    <div class="f"><label for={`${name}-stage`}><span class="lt">{T('form.stage')}</span></label>
       <select id={`${name}-stage`} name="stage">
-        <option value="kindergarten">{BI('form.stage.k')}</option><option value="school">{BI('form.stage.s')}</option><option value="unsure">{BI('form.stage.unsure')}</option>
+        <option value="kindergarten">{T('form.stage.k')}</option><option value="school">{T('form.stage.s')}</option><option value="unsure">{T('form.stage.unsure')}</option>
       </select></div>
-    <div class="f"><label for={`${name}-city`}><span class="lt">{T('form.campus')}</span><span class="en">{E('form.campus')}</span></label>
-      <select id={`${name}-city`} name="city"><option value="vilnius">{T('home.city.vilnius')} / {E('home.city.vilnius')}</option><option value="kaunas">{T('home.city.kaunas')} / {E('home.city.kaunas')}</option></select></div>
-    <div class="f"><label for={`${name}-child`}><span class="lt">{T('form.child')} <span class="opt">{optTag}</span></span><span class="en">{E('form.child')}</span></label><input id={`${name}-child`} name="child" /></div>
-    <div class="f"><label for={`${name}-msg`}><span class="lt">{T('form.message')}</span><span class="en">{E('form.message')}</span></label><textarea id={`${name}-msg`} name="message" required></textarea></div>
+    <div class="f"><label for={`${name}-city`}><span class="lt">{T('form.campus')}</span></label>
+      <select id={`${name}-city`} name="city"><option value="vilnius">{T('home.city.vilnius')}</option><option value="kaunas">{T('home.city.kaunas')}</option></select></div>
+    <div class="f"><label for={`${name}-child`}><span class="lt">{T('form.child')} <span class="opt">{optTag}</span></span></label><input id={`${name}-child`} name="child" /></div>
+    <div class="f"><label for={`${name}-msg`}><span class="lt">{T('form.message')}</span></label><textarea id={`${name}-msg`} name="message" required></textarea></div>
   </>)}
 
-  <div class="f check"><input id={`${name}-consent`} type="checkbox" name="consent" value="yes" required /><label for={`${name}-consent`}><span class="lt">{T('form.consent')}</span><span class="en">{E('form.consent')}</span></label></div>
-  <button class="btn accent" type="submit">{T('cta.send')} / {E('cta.send')}</button>
+  <div class="f check"><input id={`${name}-consent`} type="checkbox" name="consent" value="yes" required /><label for={`${name}-consent`}><span class="lt">{T('form.consent')}</span></label></div>
+  <button class="btn accent" type="submit">{T('cta.send')}</button>
   <p class="status" data-status role="status" aria-live="polite"></p>
-  <p class="campus-note">{T('form.reply')} / {E('form.reply')}</p>
+  <p class="campus-note">{T('form.reply')}</p>
 </form>

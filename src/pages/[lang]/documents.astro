@@ -8,7 +8,7 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 ---
-<Layout lang={lang} title={t('doc.title')} description={t('doc.desc')} path="documents">
+<Layout lang={lang} tone="navy" title={t('doc.title')} description={t('doc.desc')} path="documents">
   <PageHead title={t('doc.h1')} lead={t('doc.lead')} />
   <section class="section"><div class="wrap">
     <ul class="doclist">

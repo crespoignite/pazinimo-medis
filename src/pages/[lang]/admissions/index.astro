@@ -15,8 +15,8 @@ const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 const items = ['admission', 'after-signing', 'price', 'subsidies'].map((id) => faqs.find((f) => f.id === id)!);
 ---
-<Layout lang={lang} title={t('ad.title')} description={t('ad.desc')} path="admissions">
-  <PageHead title={t('ad.h1')} lead={t('ad.lead')} />
+<Layout lang={lang} tone="violet" title={t('ad.title')} description={t('ad.desc')} path="admissions">
+  <PageHead title={t('ad.h1')} lead={t('ad.lead')} photo="/photos/step-join.jpg" pos="40% 40%" />
   <JoinSteps lang={lang} title={t('ad.steps.title')} body="" ctas={false} />
   <section class="section" aria-labelledby="next">
     <div class="wrap"><h2 id="next" set:html={hl(t('ad.next.title'))}></h2>

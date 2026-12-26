@@ -83,6 +83,7 @@ if (motion) {
       scrollTrigger: {
         trigger: el, start: 'top 98%', end: 'top 42%', scrub: 0.5,
         onUpdate: ({ progress: p }) => {
+          el.style.setProperty('--rv', p.toFixed(3));
           if (p <= 0 || p >= 1) { layer.style.opacity = '0'; return; }
           const b = el.getBoundingClientRect();
           Object.assign(layer.style, { opacity: '1', left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${Math.min(b.height, innerHeight * 1.2)}px` });
