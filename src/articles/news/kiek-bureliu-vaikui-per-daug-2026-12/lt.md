@@ -1,7 +1,6 @@
 ---
 title: Kiek būrelių vaikui per daug?
 date: 2026-12-28
-image: /photos/news/kiek-bureliu-vaikui-per-daug-2026-12.jpg
 ---
 
 Mažiau būrelių, bet tokių, kuriuos vaikas pasirinko pats, duoda daugiau nei pilnas savaitės tvarkaraštis. Tai matome klasėje.

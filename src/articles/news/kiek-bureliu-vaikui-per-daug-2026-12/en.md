@@ -1,7 +1,6 @@
 ---
 title: How many clubs is too many for a child?
 date: 2026-12-28
-image: /photos/news/kiek-bureliu-vaikui-per-daug-2026-12.jpg
 ---
 
 Fewer clubs, chosen by the child, give more than a full weekly timetable. We see it in the classroom.
