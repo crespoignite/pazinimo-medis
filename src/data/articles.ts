@@ -10,18 +10,19 @@
 //     date: 2026-12-18            # YYYY-MM-DD, controls ordering
 //     image: /photos/news/foo.jpg # optional; a path in /public or a full URL
 //     fit: contain                # optional; for posters and logos, so the picture is never cropped
+//     hidden: true                # optional, in lt.md; takes the article off the site in both languages
 //     ---
 //   Body is markdown (## / ### headings, - lists, > quotes, **bold**, *italic*).
 //
 // Commit the file(s) to the website-v2 branch. Netlify rebuilds and the article
 // appears automatically in Latest News (homepage) and the News section, newest first.
 //
-// news.json holds legacy articles that still live on the old site. Any entry here
-// whose slug has no local folder is shown as an external link until it is migrated.
+// news.json holds the titles and dates of the old site's articles. The old site is gone,
+// so an entry with no local folder is not listed.
 import { parseMd } from '../lib-md';
 import news from './news.json';
 import newsImages from './news-images.json';
-import type { Lang } from '../i18n';
+import { localePath, type Lang } from '../i18n';
 
 const files = import.meta.glob('../articles/news/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const images = newsImages as Record<string, string>;
@@ -32,24 +33,39 @@ export interface Article {
   title: string;
   date: string;
   image?: string;
-  local: boolean;
   /** Posters and logos: show the whole picture, never crop it. */
   fit?: boolean;
   /** Set when the text is not in the page language. */
   textLang?: Lang;
-  url?: string;
 }
-
-const localSlugs = [...new Set(Object.keys(files).map((k) => k.split('/').slice(-2)[0]))];
 
 function meta(slug: string, lang: Lang): Record<string, string> {
   const raw = files[`../articles/news/${slug}/${lang}.md`] ?? files[`../articles/news/${slug}/lt.md`];
   return raw ? parseMd(raw).meta : {};
 }
 
-/** The full news list for a language: local articles plus legacy links, newest first. */
+/** Slugs of every article that is on the site. */
+export const articleSlugs = [...new Set(Object.keys(files).map((k) => k.split('/').slice(-2)[0]))]
+  .filter((slug) => meta(slug, 'lt').hidden !== 'true');
+
+// Old-site pages that have a direct counterpart here.
+const OLD_PAGES: Record<string, string> = {
+  mokykla: 'school', darzelis: 'kindergarten', 'mokykla/apie-mus': 'about', 'mokykla/mokytojai': 'about/team', mokytojai: 'about/team',
+  'mokykla/priemimas/kainos': 'pricing', 'mokykla/priemimas/susitikime-pokalbiui': 'admissions/book',
+};
+
+/** Point links to the old site at the same page here. Where there is none, keep the words and drop the link. */
+export function relinkOldSite(html: string, lang: Lang): string {
+  return html.replace(/<a href="https?:\/\/(?:old\.)?pazinimomedis\.lt\/([^"]+)"[^>]*>(.*?)<\/a>/g, (_, path: string, text: string) => {
+    const key = path.replace(/#.*$/, '').replace(/\/$/, '');
+    const to = OLD_PAGES[key] ?? (articleSlugs.includes(key) ? `about/news/${key}` : undefined);
+    return to ? `<a href="${localePath(lang, to)}">${text}</a>` : text;
+  });
+}
+
+/** The full news list for a language, newest first. */
 export function getArticles(lang: Lang): Article[] {
-  const local: Article[] = localSlugs.map((slug) => {
+  const list: Article[] = articleSlugs.map((slug) => {
     const m = meta(slug, lang);
     const old = legacy.find((n) => n.slug === slug);
     return {
@@ -57,15 +73,11 @@ export function getArticles(lang: Lang): Article[] {
       title: m.title || old?.title || slug,
       date: m.date || old?.date || '',
       image: m.image || images[slug],
-      local: true,
       fit: m.fit === 'contain',
       textLang: lang !== 'lt' && !files[`../articles/news/${slug}/${lang}.md`] ? 'lt' : undefined,
     };
   });
-  const legacyOnly: Article[] = legacy
-    .filter((n) => !localSlugs.includes(n.slug))
-    .map((n) => ({ slug: n.slug, title: n.title, date: n.date, image: images[n.slug], local: false, url: n.url, textLang: lang !== 'lt' ? 'lt' as Lang : undefined }));
   // The same story can exist twice after the move from the old site. List it once.
   const seen = new Set<string>();
-  return [...local, ...legacyOnly].filter((n) => !seen.has(n.title) && seen.add(n.title)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return list.filter((n) => !seen.has(n.title) && seen.add(n.title)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

@@ -359,7 +359,7 @@ const lt: Record<string, string> = {
   'nw.title': 'Naujienos | „Pažinimo medis“',
   'nw.desc': '„Pažinimo medžio“ naujienos, renginiai, projektai ir mūsų bendruomenės istorijos.',
   'nw.h1': 'Naujienos',
-  'nw.note': 'Čia rasite svarbiausias mūsų naujienas. Ankstesni straipsniai atidaromi svetainėje pazinimomedis.lt.',
+  'nw.note': 'Čia rasite svarbiausias mūsų naujienas.',
 
   // ---- 13. Forms and thank-you page ----
   'form.reply': 'Atsakysime per vieną darbo dieną.',
@@ -509,7 +509,7 @@ const lt: Record<string, string> = {
   'pr.inc.career': 'Karjeros ugdymas nuo 10 klasės',
   'pr.inc.noteKg': 'Maitinimas ir pailgintos dienos grupė įkainojami atskirai.',
   'pr.inc.noteMeals': 'Maitinimas įkainojamas atskirai.',
-  'pr.verify': 'Kainos perkeltos iš dabartinės svetainės ir bus patvirtintos prieš paleidimą.',
+  'pr.verify': '',
   'pr.extras.title': 'Papildomos paslaugos',
   'pr.discounts.title': 'Nuolaidos',
   'pr.q.title': 'Klausimai apie kainas',

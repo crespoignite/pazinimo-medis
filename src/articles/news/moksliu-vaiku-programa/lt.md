@@ -2,6 +2,7 @@
 title: Mokslių vaikų programa
 date: 2026-09-04
 image: https://pazinimomedis.lt/wp-content/uploads/2026/02/Pazinimo-Medis-STR-00730-scaled.jpg
+hidden: true
 ---
 ## Dvi kryptys, viena vizija
 

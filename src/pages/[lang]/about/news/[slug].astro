@@ -2,14 +2,12 @@
 import Img from '../../../../components/Img.astro';
 import RingMark from '../../../../components/RingMark.astro';
 import Layout from '../../../../layouts/Layout.astro';
-import news from '../../../../data/news.json';
+import { articleSlugs, relinkOldSite } from '../../../../data/articles';
 import { parseMd } from '../../../../lib-md';
 import { useT, localePath, type Lang } from '../../../../i18n';
 
 export function getStaticPaths() {
-  const fs = import.meta.glob('../../../../articles/news/*/*.md', { query: '?raw', import: 'default', eager: true });
-  const ss = [...new Set(Object.keys(fs).map((k) => k.split('/').slice(-2)[0]))];
-  return ['en', 'lt'].flatMap((lang) => ss.map((slug) => ({ params: { lang, slug } })));
+  return ['en', 'lt'].flatMap((lang) => articleSlugs.map((slug) => ({ params: { lang, slug } })));
 }
 const files = import.meta.glob('../../../../articles/news/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const get = (slug: string, l: string) => files[`../../../../articles/news/${slug}/${l}.md`];
@@ -18,7 +16,6 @@ const slug = Astro.params.slug as string;
 const t = useT(lang);
 const ltOnly = lang === 'en' && !get(slug, 'en');
 const raw = get(slug, lang) ?? get(slug, 'lt');
-const orig = news.find((n) => n.slug === slug);
 const { meta, html } = parseMd(raw);
 const p = (x: string) => localePath(lang, x);
 const date = new Date(meta.date).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -32,10 +29,10 @@ const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 
       <p class="phead-lead">{date}</p>
     </div></header>
     <div class="section"><div class="wrap">
-    {lang === 'en' && <p class="campus-note">{t('nw.draft')} {orig && <a class="link" href={orig.url} rel="noopener">{t('nw.original')}</a>}</p>}
+    {lang === 'en' && <p class="campus-note">{t('nw.draft')} <a class="link" href={localePath('lt', `about/news/${slug}`)} hreflang="lt">{t('nw.original')}</a></p>}
     {meta.image && <Img class="art-pic" src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
     <div class="art-cols">
-      <div class="prose" lang={ltOnly ? 'lt' : undefined} set:html={html} />
+      <div class="prose" lang={ltOnly ? 'lt' : undefined} set:html={relinkOldSite(html, lang)} />
       <aside class="art-side">
         <a class="door" href={p('admissions/book')} data-cta="news_book"><RingMark /><h2>{t('nw.ctaTitle')}</h2><p>{t('cta.book')}</p></a>
         <p><a class="link" href={p('admissions/ask')} data-cta="news_ask">{t('cta.ask')}</a></p>

@@ -1,6 +1,7 @@
 ---
 title: Skaitymo kelionė
 date: 2026-09-24
+hidden: true
 ---
 Kaune startuoja nauja programa „Skaitymo kelionė“, skirta 5–7 metų vaikams – priešmokyklinukams ir pirmokams. Jos tikslas – padėti vaikams stiprinti skaitymo gebėjimus, teksto suvokimą ir kartu kurti pozityvų santykį su skaitymu.
 

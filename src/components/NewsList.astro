@@ -8,8 +8,7 @@ const { lang, limit = 0 } = Astro.props as { lang: Lang; limit?: number };
 const t = useT(lang);
 const news = getArticles(lang);
 const imgOf = (n: Article) => n.image;
-const href = (n: Article) => (n.local ? localePath(lang, `about/news/${n.slug}`) : n.url);
-const ext = (n: Article) => (n.local ? {} : { rel: 'noopener' });
+const href = (n: Article) => localePath(lang, `about/news/${n.slug}`);
 const tags = (title: string) => {
   const o: string[] = [];
   if (/erasmus|nordplus/i.test(title)) o.push('erasmus');
@@ -29,7 +28,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
 {limit ? (
   <div class="nw3">
     {list.map((n, i) => (
-      <a class="nw-item" href={href(n)} {...ext(n)}>
+      <a class="nw-item" href={href(n)}>
         {imgOf(n) && <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
         <span class="nw-date">{fmt(n.date)}</span>
         <h3 lang={n.textLang}>{n.title}</h3>
@@ -53,7 +52,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
     )}
     <div class="grid g3" style="margin-top:32px">
       {grid.map((n) => (
-        <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
+        <a class="ncard card" href={href(n)} data-news-item data-tags={tags(n.title)}>
           {imgOf(n) ? <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes="(max-width: 760px) 100vw, 33vw" /></span> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
           <span class="campus-note">{fmt(n.date)}</span>
           <h3 lang={n.textLang}>{n.title}</h3>
@@ -66,7 +65,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         <summary><h3 class="older-y">{y}</h3><i aria-hidden="true"></i></summary>
         <ul class="older">
           {older.filter((n) => n.date.startsWith(y)).map((n) => (
-            <li data-news-item data-tags={tags(n.title)}><a href={href(n)} lang={n.textLang} {...ext(n)}>{n.title}</a><span>{fmt(n.date)}</span></li>
+            <li data-news-item data-tags={tags(n.title)}><a href={href(n)} lang={n.textLang}>{n.title}</a><span>{fmt(n.date)}</span></li>
           ))}
         </ul>
       </details>
