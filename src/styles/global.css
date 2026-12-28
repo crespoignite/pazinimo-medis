@@ -89,7 +89,7 @@ p{margin:0 0 1em}
   .sub{position:static;display:none;box-shadow:none;border:0;padding:2px 0 8px 16px}
   .has-sub.open .sub{display:flex}
   /* Keep the floating Book button from covering the open menu. */
-  .header.open~.float-book{display:none}
+  .header.open~.float-wrap{display:none}
 }
 
 /* banner */

@@ -94,6 +94,8 @@ function init() {
 }
 const bar = document.getElementById('consent');
 if (bar && consent !== 'yes' && consent !== 'no') bar.hidden = false;
+// The floating booking button sits above the cookie bar, whatever height the bar has.
+if (bar) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
 bar?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-consent]'); if (!b) return;
   consent = b.dataset.consent; store.set('pzm_consent', consent); bar.hidden = true;
