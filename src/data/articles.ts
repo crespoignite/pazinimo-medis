@@ -72,7 +72,8 @@ export function getArticles(lang: Lang): Article[] {
       slug,
       title: m.title || old?.title || slug,
       date: m.date || old?.date || '',
-      image: m.image || images[slug],
+      // Pictures left on the old site no longer load, so treat them as missing.
+      image: [m.image, images[slug]].find((x) => x && !x.includes('pazinimomedis.lt/wp-content')),
       fit: m.fit === 'contain',
       textLang: lang !== 'lt' && !files[`../articles/news/${slug}/${lang}.md`] ? 'lt' : undefined,
     };
