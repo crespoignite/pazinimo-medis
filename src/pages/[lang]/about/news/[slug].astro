@@ -2,21 +2,17 @@
 import Img from '../../../../components/Img.astro';
 import RingMark from '../../../../components/RingMark.astro';
 import Layout from '../../../../layouts/Layout.astro';
-import { articleSlugs, relinkOldSite } from '../../../../data/articles';
-import { parseMd } from '../../../../lib-md';
+import { articleSlugs, getOriginal, relinkOldSite } from '../../../../data/articles';
 import { useT, localePath, type Lang } from '../../../../i18n';
 
 export function getStaticPaths() {
   return ['en', 'lt'].flatMap((lang) => articleSlugs.map((slug) => ({ params: { lang, slug } })));
 }
-const files = import.meta.glob('../../../../articles/news/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const get = (slug: string, l: string) => files[`../../../../articles/news/${slug}/${l}.md`];
 const lang = Astro.params.lang as Lang;
 const slug = Astro.params.slug as string;
 const t = useT(lang);
-const ltOnly = lang === 'en' && !get(slug, 'en');
-const raw = get(slug, lang) ?? get(slug, 'lt');
-const { meta, html } = parseMd(raw);
+const { meta, html, textLang } = getOriginal(slug);
+const foreign = textLang !== lang ? textLang : undefined;
 const p = (x: string) => localePath(lang, x);
 const date = new Date(meta.date).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
@@ -25,14 +21,13 @@ const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 
   <article>
     <header class="phead art"><RingMark class="phead-rings" /><div class="wrap">
       <p><a class="art-back" href={p('about/news')}>← {t('nw.back')}</a></p>
-      <h1 class="tags"><span class="tg" lang={ltOnly ? 'lt' : undefined}>{meta.title}</span></h1>
+      <h1 class="tags"><span class="tg" lang={foreign}>{meta.title}</span></h1>
       <p class="phead-lead">{date}</p>
     </div></header>
     <div class="section"><div class="wrap">
-    {lang === 'en' && <p class="campus-note">{t('nw.draft')} <a class="link" href={localePath('lt', `about/news/${slug}`)} hreflang="lt">{t('nw.original')}</a></p>}
     {meta.image && <Img class="art-pic" src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
     <div class="art-cols">
-      <div class="prose" lang={ltOnly ? 'lt' : undefined} set:html={relinkOldSite(html, lang)} />
+      <div class="prose" lang={foreign} set:html={relinkOldSite(html, lang)} />
       <aside class="art-side">
         <a class="door" href={p('admissions/book')} data-cta="news_book"><RingMark /><h2>{t('nw.ctaTitle')}</h2><p>{t('cta.book')}</p></a>
         <p><a class="link" href={p('admissions/ask')} data-cta="news_ask">{t('cta.ask')}</a></p>

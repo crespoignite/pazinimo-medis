@@ -1,16 +1,17 @@
 // Single source of truth for the news list.
 //
 // Publishing contract (for the content engine and for humans):
-//   Add one folder under src/articles/news/<slug>/ with:
-//     lt.md  (required)  - Lithuanian version
-//     en.md  (optional)  - English version; falls back to lt.md when absent
-//   Frontmatter at the top of each .md:
+//   Add one folder under src/articles/news/<slug>/ with ONE file, named after the language
+//   the article was written in: lt.md or en.md. Articles are not translated. The same
+//   original shows on the Lithuanian and the English side of the site.
+//   (Earlier translations are kept, unused, in src/articles/translations/.)
+//   Frontmatter at the top of the .md:
 //     ---
-//     title: Article title in this language
+//     title: Article title
 //     date: 2026-12-18            # YYYY-MM-DD, controls ordering
 //     image: /photos/news/foo.jpg # optional; a path in /public or a full URL
 //     fit: contain                # optional; for posters and logos, so the picture is never cropped
-//     hidden: true                # optional, in lt.md; takes the article off the site in both languages
+//     hidden: true                # optional; takes the article off the site in both languages
 //     ---
 //   Body is markdown (## / ### headings, - lists, > quotes, **bold**, *italic*).
 //
@@ -39,14 +40,15 @@ export interface Article {
   textLang?: Lang;
 }
 
-function meta(slug: string, lang: Lang): Record<string, string> {
-  const raw = files[`../articles/news/${slug}/${lang}.md`] ?? files[`../articles/news/${slug}/lt.md`];
-  return raw ? parseMd(raw).meta : {};
+/** An article in the language it was written in, whichever side of the site shows it. */
+export function getOriginal(slug: string): { textLang: Lang; meta: Record<string, string>; html: string } {
+  const textLang: Lang = files[`../articles/news/${slug}/lt.md`] ? 'lt' : 'en';
+  return { textLang, ...parseMd(files[`../articles/news/${slug}/${textLang}.md`]) };
 }
 
 /** Slugs of every article that is on the site. */
 export const articleSlugs = [...new Set(Object.keys(files).map((k) => k.split('/').slice(-2)[0]))]
-  .filter((slug) => meta(slug, 'lt').hidden !== 'true');
+  .filter((slug) => getOriginal(slug).meta.hidden !== 'true');
 
 // Old-site pages that have a direct counterpart here.
 const OLD_PAGES: Record<string, string> = {
@@ -66,7 +68,7 @@ export function relinkOldSite(html: string, lang: Lang): string {
 /** The full news list for a language, newest first. */
 export function getArticles(lang: Lang): Article[] {
   const list: Article[] = articleSlugs.map((slug) => {
-    const m = meta(slug, lang);
+    const { meta: m, textLang } = getOriginal(slug);
     const old = legacy.find((n) => n.slug === slug);
     return {
       slug,
@@ -75,7 +77,7 @@ export function getArticles(lang: Lang): Article[] {
       // Pictures left on the old site no longer load, so treat them as missing.
       image: [m.image, images[slug]].find((x) => x && !x.includes('pazinimomedis.lt/wp-content')),
       fit: m.fit === 'contain',
-      textLang: lang !== 'lt' && !files[`../articles/news/${slug}/${lang}.md`] ? 'lt' : undefined,
+      textLang: textLang !== lang ? textLang : undefined,
     };
   });
   // The same story can exist twice after the move from the old site. List it once.

@@ -453,8 +453,6 @@ const en: Record<string, string> = {
   'vd.aria': 'A short film of life at Pažinimo medis: classrooms, playground, lab, clubs and our parent community',
   'vd.placeholder': 'Video placeholder: 30 seconds of classroom, playground, lab, clubs and parents',
   'nw.back': 'Back to news',
-  'nw.draft': 'This English text is a draft translation of the Lithuanian original.',
-  'nw.original': 'Read the Lithuanian original',
   'nw.ctaTitle': 'Thinking about Pažinimo medis for your child?',
 
   'me.title': 'Methodologies | Pažinimo medis',

@@ -7,15 +7,16 @@
 //
 // POST JSON body:
 //   secret    required  must match PUBLISH_SECRET
-//   title     required  article title (Lithuanian)
+//   title     required  article title
 //   date      required  YYYY-MM-DD
 //   body      required  article body in the site's markdown
 //                       (## / ### headings, - lists, > quotes, **bold**,
 //                        *italic*, [text](url), ![alt](url))
 //   slug      optional  url slug; derived from the title when absent
 //   imageUrl  optional  featured image; fetched and self-hosted
-//   titleEn   optional  English title (writes an en.md too)
-//   bodyEn    optional  English body
+//   language  optional  lt (default) or en: the language the article is written in.
+//                       Articles are not translated; the one text shows on both
+//                       the Lithuanian and the English side of the site.
 //
 // Required Netlify environment variables (Site settings -> Environment):
 //   GITHUB_TOKEN    a token with Contents read/write on crespoignite/pazinimo-medis
@@ -71,7 +72,9 @@ export default async (req) => {
   try { data = await req.json(); } catch { return new Response('Bad JSON', { status: 400 }); }
   if (!secret || data.secret !== secret) return new Response('Unauthorized', { status: 401 });
 
-  const { title, date, body, titleEn, bodyEn } = data;
+  const { title, date, body } = data;
+  const lang = data.language || 'lt';
+  if (!['lt', 'en'].includes(lang)) return new Response('Unknown language', { status: 400 });
   if (!title || !date || !body) return new Response('Missing title, date or body', { status: 400 });
 
   const slug = slugify(data.slug || title);
@@ -89,15 +92,10 @@ export default async (req) => {
       }
     }
 
-    const lt = frontmatter(title, date, imageLine) + String(body).trim() + '\n';
-    await putFile(`src/articles/news/${slug}/lt.md`, Buffer.from(lt).toString('base64'), `Publish article: ${slug}`, token);
+    const md = frontmatter(title, date, imageLine) + String(body).trim() + '\n';
+    await putFile(`src/articles/news/${slug}/${lang}.md`, Buffer.from(md).toString('base64'), `Publish article: ${slug}`, token);
 
-    if (titleEn && bodyEn) {
-      const en = frontmatter(titleEn, date, imageLine) + String(bodyEn).trim() + '\n';
-      await putFile(`src/articles/news/${slug}/en.md`, Buffer.from(en).toString('base64'), `Publish article (EN): ${slug}`, token);
-    }
-
-    return new Response(JSON.stringify({ ok: true, slug, url: `/lt/about/news/${slug}/` }), {
+    return new Response(JSON.stringify({ ok: true, slug, url: `/${lang}/about/news/${slug}/` }), {
       status: 200, headers: { 'Content-Type': 'application/json' },
     });
   } catch (e) {
