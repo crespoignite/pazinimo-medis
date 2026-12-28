@@ -1,6 +1,7 @@
 ---
 title: Atviros durys tiesiogiai: pokalbis su mokyklų direktorėmis
 date: 2026-11-19
+hidden: true
 image: /photos/news/atviros-durys-tiesiogiai-pokalbis-su-mokyklu-direktoremis.jpg
 fit: contain
 ---
