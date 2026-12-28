@@ -670,6 +670,7 @@ a:hover>.nw-pic.whole img,a:focus-visible>.nw-pic.whole img{clip-path:circle(100
 .art-more{font:500 1.3rem/1.2 var(--head);margin:36px 0 12px}
 .art-side .older{margin:0}
 .art-pic{width:100%;max-height:78svh;object-fit:cover}
+.art-pic.whole{width:auto;max-width:100%;object-fit:contain}
 
 /* Team */
 .team-door{grid-column:span 2;aspect-ratio:auto;align-self:stretch;min-height:240px}

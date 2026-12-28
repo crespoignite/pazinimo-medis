@@ -14,6 +14,7 @@
 //                        *italic*, [text](url), ![alt](url))
 //   slug      optional  url slug; derived from the title when absent
 //   imageUrl  optional  featured image; fetched and self-hosted
+//   fit       optional  contain: show the whole image, never crop it (designed cards)
 //   language  optional  lt (default) or en: the language the article is written in.
 //                       Articles are not translated; the one text shows on both
 //                       the Lithuanian and the English side of the site.
@@ -88,7 +89,7 @@ export default async (req) => {
       if (ir.ok) {
         const buf = Buffer.from(await ir.arrayBuffer());
         await putFile(`public/photos/news/${slug}.jpg`, buf.toString('base64'), `Image for ${slug}`, token);
-        imageLine = `image: /photos/news/${slug}.jpg\n`;
+        imageLine = `image: /photos/news/${slug}.jpg\n${data.fit === 'contain' ? 'fit: contain\n' : ''}`;
       }
     }
 

@@ -25,7 +25,7 @@ const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 
       <p class="phead-lead">{date}</p>
     </div></header>
     <div class="section"><div class="wrap">
-    {meta.image && <Img class="art-pic" src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
+    {meta.image && <Img class={meta.fit === 'contain' ? 'art-pic whole' : 'art-pic'} src={meta.image} alt="" eager sizes="(max-width: 860px) 100vw, 1024px" />}
     <div class="art-cols">
       <div class="prose" lang={foreign} set:html={relinkOldSite(html, lang)} />
       <aside class="art-side">
