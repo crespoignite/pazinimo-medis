@@ -1,7 +1,7 @@
 ---
 title: Fourth graduating class reaches a high academic level in the state matura exams
 date: 2026-07-15
-image: https://pazinimomedis.lt/wp-content/uploads/2026/07/Svetaines-naujienos-foto.png
+image: /photos/news/valstybiniu-brandos-egzaminu-rezultatai.jpg
 ---
 The graduates of the fourth class of the Pažinimo medis gymnasium have shown once again that steady work brings excellent results. All 12 students earned their secondary education and came through the state matura exam marathon.
 

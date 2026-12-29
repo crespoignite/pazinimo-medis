@@ -1,7 +1,7 @@
 ---
 title: Pažinimo medis gymnasium students again beat the national averages in the PUPP
 date: 2026-06-19
-image: https://pazinimomedis.lt/wp-content/uploads/2026/06/Svetaines-naujienos-foto.png
+image: /photos/news/gimnazistu-pupp-rezultatai-virsijo-salies-vidurkius.jpg
 ---
 The 2025–2026 results of the basic education achievement tests (PUPP) for tenth graders show how well Pažinimo medis gymnasium students are prepared for the next stage of learning. The averages in Lithuanian language and literature and in mathematics were above the national averages, and mathematics results rose compared with last year.
 
