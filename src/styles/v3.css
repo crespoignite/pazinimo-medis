@@ -369,8 +369,7 @@ a:not(.nw-card):hover>.nw-pic img,a:not(.nw-card):focus-visible>.nw-pic img{scal
 .camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,44px)}
 .camp{margin:0}
 .camp .cp-pic{display:block;overflow:hidden;aspect-ratio:4/5;background:var(--tone)}
-.camp img{width:100%;height:100%;object-fit:cover;clip-path:circle(100%);transition:clip-path .9s var(--ease),scale .9s var(--ease)}
-.camp:hover img{clip-path:circle(47%);scale:1.04}
+.camp img{width:100%;height:100%;object-fit:cover}
 .camp h3{margin:18px 0 6px;font:500 var(--t-m)/1.12 var(--head);letter-spacing:-.025em}
 .camp h3 small{display:block;font-size:.98rem;font-weight:600;letter-spacing:0;color:var(--muted-ink);margin-bottom:4px}
 .camp p{margin:0 0 6px}
