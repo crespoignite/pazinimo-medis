@@ -129,6 +129,12 @@
 /darzelis/priemimas/susitikime-pokalbiui/ /lt/admissions/book/ 301
 /darzelis/priemimas/* /lt/admissions/ 301
 /mokykla/priemimas/* /lt/admissions/ 301
+/auk/ /lt/about/news/auksti-ketvirtoku-nmpp-rezultatai/ 301
+/musu-mokytojai-uz-vaiku-pergal/ /lt/about/news/ 301
+/gimnazija/ /lt/school/ 301
+/registracija/ /lt/admissions/book/ 301
+/istorinio-paveldo-pastate-kaune-socialiniu-mokslu-kolegijos-ir-mokyklos-pazinimo-medis-partneryste/ /lt/about/news/ 301
+/tarptautinis-bendradarbiavimas-pazinimo-medyje-mokomes-is-pasaulio-ir-dalijames-tuo-ka-kuriame-patys/ /lt/about/news/ 301
 # Anything else from the two old sections goes to that section's page. Keep these last.
 /darzelis/* /lt/kindergarten/ 301
 /mokykla/* /lt/school/ 301
