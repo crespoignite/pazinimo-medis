@@ -156,7 +156,7 @@ $$('[data-tabset]').forEach((bar) => {
   show(tabs[0].dataset.tabFor!);
 });
 
-// ---- "A day in kindergarten": the cards rise into place one after another
+// ---- "A day in kindergarten" and the school stages: the cards rise into place one after another
 $$('[data-stagecards] .card').forEach((c, i) => {
   if (!motion) { c.classList.add('in'); return; }
   c.style.transitionDelay = `${i * 90}ms`;
