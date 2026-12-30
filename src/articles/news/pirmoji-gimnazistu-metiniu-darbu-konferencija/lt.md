@@ -28,6 +28,4 @@ Nacionalinės bibliotekos auditorijoje konferenciją stebėjo visi 8, 9 ir 10 kl
 
 > wp:paragraph 
 *Metinių darbų projektas – svarbus akademinių ir bendrųjų kompetencijų ugdymo įrankis mūsų mokykloje. Tikime, kad ši „studentiška“ patirtis mokinėms bus neįkainojama siekiant akademinių ir karjeros aukštumų.*
- /wp:paragraph wp:paragraph {"fontSize":"small"} 
 Konferencijos organizatorė ir vedėja, etikos mokytoja Kristina Petrošienė
- /wp:paragraph

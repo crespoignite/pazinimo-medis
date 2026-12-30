@@ -10,8 +10,6 @@ image: /photos/news/kartu-drasiau.jpg
 
 *„Pažinimo medžio“ tinklo vadovė Giedrė Blazgienė*
 
-/wp:paragraph
-
 ### **Iniciatyva bendruomeniškumui skatinti**
 
 „Kartu drąsiau“ yra ilgalaikė iniciatyva, kurios tikslas – skatinti naujas šeimas prisijungti prie ugdymo bendruomenės kartu su draugais ar pažįstamais.
@@ -21,8 +19,6 @@ Stipri bendruomenė kuriasi nuo tarpusavio pasitikėjimo ir ryšių, kurie formu
 *Iniciatyva taip pat skatina natūralų bendruomenės augimą – šeimos kviečia šeimas, o pažintys virsta tvirtais ryšiais, kurie tęsiasi ne tik ugdymo įstaigoje, bet ir už jos ribų. Taip kuriame atvirą, palaikančią ir įtraukiančią bendruomenę, kurioje kiekvienas naujas narys jau nuo pirmųjų dienų jaučiasi laukiamas.*
 
 *„Pažinimo medžio“ tinklo vadovė Giedrė Blazgienė*
-
-/wp:paragraph
 
 ### **100 % nuolaida vieno mėnesio ugdymo mokesčiui**
 
