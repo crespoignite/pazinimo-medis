@@ -179,7 +179,8 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
     btn.disabled = true; status.className = 'status'; status.textContent = form.dataset.sending;
     try {
       const data = new URLSearchParams(new FormData(form));
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
+      // Not '/': that address redirects, and a redirect drops the enquiry.
+      const r = await fetch(form.dataset.thanks, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
       if (!r.ok) throw new Error(String(r.status));
       track('form_sent', { form: formName, variant: form.querySelector('[name="ab_variant"]')?.value || '' });
       // Give the ad and analytics hits a moment to leave before the page changes.

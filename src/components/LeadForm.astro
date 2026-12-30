@@ -41,7 +41,7 @@ const countries: [string, string, string][] = [
   ['UA', '🇺🇦', '+380'], ['US', '🇺🇸', '+1'],
 ];
 ---
-<form class="form" name={name} method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-lead
+<form class="form" name={name} method="POST" action={localePath(lang, 'thank-you')} data-netlify="true" netlify-honeypot="bot-field" data-lead
   data-thanks={localePath(lang, 'thank-you')} data-sending={T('form.sending')} data-error={T('form.error')} data-pick={T('form.pick')}>
   <input type="hidden" name="form-name" value={name} />
   <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
