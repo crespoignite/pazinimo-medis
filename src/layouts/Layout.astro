@@ -11,7 +11,6 @@ import Consent from '../components/Consent.astro';
 import RingMark from '../components/RingMark.astro';
 import Crumbs from '../components/Crumbs.astro';
 interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; tone?: 'violet' | 'navy' | 'sky'; noindex?: boolean; ld?: object; image?: string }
-const PRELAUNCH = true; // set to false at launch
 const { lang, title, description = '', path = '', stage, bare = false, bodyTone, tone, noindex = false, ld, image = '/og.jpg' } = Astro.props;
 const t = useT(lang);
 const base = Astro.site ? Astro.site.origin : '';
@@ -23,7 +22,7 @@ const base = Astro.site ? Astro.site.origin : '';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
-  {(noindex || PRELAUNCH) && <meta name="robots" content="noindex, nofollow" />}
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={`${base}${localePath(lang, path)}`} />
   {locales.map((l) => <link rel="alternate" hreflang={l} href={`${base}${localePath(l, path)}`} />)}
   <link rel="alternate" hreflang="x-default" href={`${base}${localePath(defaultLang, path)}`} />
