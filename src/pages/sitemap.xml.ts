@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { locales, localePath } from '../i18n';
 import { getArticles } from '../data/articles';
-const pages = ['', 'kindergarten', 'school', 'pricing', 'admissions', 'faq', 'documents', 'about', 'about/team', 'about/methodologies', 'about/programs', 'about/international', 'about/news'];
+const pages = ['', 'kindergarten', 'school', 'pricing', 'admissions', 'faq', 'documents', 'about', 'about/team', 'about/methodologies', 'about/programs', 'about/international', 'about/news', 'about/holidays'];
 export const GET: APIRoute = ({ site }) => {
   const base = site?.origin ?? '';
   const paths = [...pages, ...getArticles('lt').map((a) => `about/news/${a.slug}`)];

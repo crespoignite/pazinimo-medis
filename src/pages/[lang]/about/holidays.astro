@@ -1,0 +1,27 @@
+---
+import PageHead from '../../../components/PageHead.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { useT, type Lang } from '../../../i18n';
+import { langPaths } from '../../../i18n/paths';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+// Dates from point 10.4 of the school's own education plan (public/documents/ugdymo-planas-2026-2027.pdf).
+const holidays = [
+  ['cal.autumn', '2026-11-02', '2026-11-08'],
+  ['cal.christmas', '2026-12-21', '2027-01-03'],
+  ['cal.winter', '2027-02-15', '2027-02-21'],
+  ['cal.easter', '2027-03-29', '2027-04-04'],
+];
+const day = (d: string) => new Date(d).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Layout lang={lang} tone="navy" title={t('cal.title')} description={t('cal.desc')} path="about/holidays">
+  <PageHead title={t('cal.h1')} lead={t('cal.lead')} />
+  <section class="section"><div class="wrap">
+    <div class="table-wrap"><table class="price">
+      <thead><tr><th>{t('cal.holiday')}</th><th class="n">{t('cal.dates')}</th></tr></thead>
+      <tbody>{holidays.map(([k, a, b]) => <tr><td>{t(k)}</td><td class="n"><time datetime={a}>{day(a)}</time> – <time datetime={b}>{day(b)}</time></td></tr>)}</tbody>
+    </table></div>
+    <p style="margin-top:28px"><a class="link" href="/documents/ugdymo-planas-2026-2027.pdf" target="_blank" rel="noopener">{t('cal.source')}</a></p>
+  </div></section>
+</Layout>

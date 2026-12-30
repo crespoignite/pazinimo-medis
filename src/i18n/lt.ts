@@ -381,6 +381,17 @@ const lt: Record<string, string> = {
 
   // ---- Earlier school-sourced text, unchanged ----
   'ft.documents': 'Dokumentai',
+  'cal.title': '2026–2027 m. m. mokinių atostogos | „Pažinimo medis“',
+  'cal.desc': '„Pažinimo medžio“ mokinių atostogų datos 2026–2027 mokslo metais: rudens, Kalėdų, žiemos ir Velykų atostogos.',
+  'cal.h1': 'Mokinių atostogos',
+  'cal.lead': '2026–2027 mokslo metai',
+  'cal.holiday': 'Atostogos',
+  'cal.dates': 'Data',
+  'cal.autumn': 'Rudens atostogos',
+  'cal.christmas': 'Žiemos (Kalėdų) atostogos',
+  'cal.winter': 'Žiemos atostogos',
+  'cal.easter': 'Pavasario (Velykų) atostogos',
+  'cal.source': 'Mokyklos ugdymo planas (PDF)',
   'doc.title': 'Dokumentai | „Pažinimo medis“',
   'doc.h1': 'Dokumentai',
   'ft.vg': 'Vilnius, K. Kalinausko g. 13. Gimnazija, 0–12 kl.',
