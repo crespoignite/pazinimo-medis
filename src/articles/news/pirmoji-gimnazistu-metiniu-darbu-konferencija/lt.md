@@ -26,6 +26,7 @@ Konferencijos metu gimnazistė Ūla moderavo pokalbius su kviestiniais svečiais
 
 Nacionalinės bibliotekos auditorijoje konferenciją stebėjo visi 8, 9 ir 10 kl. moksleiviai, kai kurie tėveliai. Aštuntokai šiais metais metinį darbą rengs pirmąjį kartą, tad iš dalies ši konferencija skirta ir jiems – įgauti drąsos, paklausti norimų klausimų ir sužinoti, kaip sekėsi vyresniems.
 
-> wp:paragraph 
-*Metinių darbų projektas – svarbus akademinių ir bendrųjų kompetencijų ugdymo įrankis mūsų mokykloje. Tikime, kad ši „studentiška“ patirtis mokinėms bus neįkainojama siekiant akademinių ir karjeros aukštumų.*
+> *Metinių darbų projektas – svarbus akademinių ir bendrųjų kompetencijų ugdymo įrankis mūsų mokykloje. Tikime, kad ši „studentiška“ patirtis mokinėms bus neįkainojama siekiant akademinių ir karjeros aukštumų.*
+
 Konferencijos organizatorė ir vedėja, etikos mokytoja Kristina Petrošienė
+

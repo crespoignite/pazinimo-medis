@@ -8,9 +8,10 @@ image: /photos/news/desimtoke-vakare-konkurso-laureate.jpg
 
 Sveikiname „Pažinimo medžio“ dešimtokę Vakarę, tapus viena iš Vilniaus universiteto (VU) organizuoto kūrybinio rašymo „Future Voices in English“ konkurso laimėtojų. VU Anglų filologijos katedros organizuotame konkurse vyresniųjų klasių moksleiviai buvo kviečiami atskleisti savo kūrybinius gebėjimus poezijos, esė arba kūrybinio rašymo srityse. Tai buvo puiki proga ne tik pademonstruoti savo talentą, bet ir sulaukti įvertinimo – geriausi darbai publikuoti VU žurnale[„Discourse“](https://www.discoursemagazine.flf.vu.lt/apie). Šis literatūrinis studentų žurnalas anglų kalba jungia vietinius ir tarptautinius studentus bei skirtingų fakultetų bendruomenes per kūrybą, idėjų dalijimąsi, kritinį mąstymą ir prasmingus dialogus.
 
-> wp:paragraph 
-*Vakarė daug skaitantis ir besidomintis pasauliu vaikas. Jos rašto darbai atspindi plačią pasaulėžiūrą ir turtingą kalbą. Nors kūrybinį rašymą buvo padėjusi į šalį jau kurį laiką, pernai klasėje gavusi kūrybinio rašymo užduotį vėl pajuto norą kurti. Tas darbas vėliau išsirutuliojo į metinį projektą, o dar vėliau – paskatino sudalyvauti šiame konkurse.*
+> *Vakarė daug skaitantis ir besidomintis pasauliu vaikas. Jos rašto darbai atspindi plačią pasaulėžiūrą ir turtingą kalbą. Nors kūrybinį rašymą buvo padėjusi į šalį jau kurį laiką, pernai klasėje gavusi kūrybinio rašymo užduotį vėl pajuto norą kurti. Tas darbas vėliau išsirutuliojo į metinį projektą, o dar vėliau – paskatino sudalyvauti šiame konkurse.*
+
 Anglų kalbos mokytoja Laima Kiursinaitė
+
 Šis pasiekimas – ne tik Vakarės talento ir susitelkimo darbui rezultatas, bet ir įkvepiantis pavyzdys „Pažinimo medžio“ bendruomenei – kaip kūryba, atkaklumas ir [mokytojų](https://pazinimomedis.lt/mokykla/mokytojai/)padrąsinimas gali atverti naujus kelius.
 
 ### Antrajame „Discourse“ numeryje išspausdintas Vakarės „flash fiction“ žanro kūrinys „Ivy“

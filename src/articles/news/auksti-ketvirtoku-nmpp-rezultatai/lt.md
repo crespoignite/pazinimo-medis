@@ -46,18 +46,20 @@ Matematikos mokymo(si) turinio srityje „Pažinimo medžio“ ketvirtokai aukš
 
 Nacionalinės švietimo agentūros (NŠA) duomenimis, 8 klasių NMPP vasarį dalyvavo 28 905 aštuntokai. Bendrojo ugdymo mokyklose Lietuvoje mokosi daugiau kaip 29 tūkst. aštuntokų. „Pažinimo medyje“ – 29 aštuntokai, t.y. lygiai 0,1 proc. visos šalies aštuntokų.
 
-> wp:paragraph 
-*Šių metų aštuntokai yra pirmieji, atlikę Nacionalinių mokinių pasiekimų patikrinimų užduotis pagal atnaujintas ugdymo turinio programas, pradėtas diegti praėjusiais mokslo metais, todėl užduotys nebuvo analogiškos ankstesnių metų užduotims. Matematikos patikrinimą sudarė mažesnis kiekis užduočių, kurios atitinkamai įvertintos mažesniu taškų skaičiumi. Lietuvių kalbos ir literatūros patikrinimui šiemet buvo skirta daugiau laiko atlikti užduotis. Šių metų mokinių rezultatai atspindi pasiekimus pagal atnaujintas ugdymo programas, tad tik ateityje turėsime galimybę lyginti, kaip mokiniams pavyksta pademonstruoti savo gebėjimus pagal keturis pasiekimų lygius. Iki šių metų rezultatai buvo vertinami pagal tris pasiekimų lygius.*
+> *Šių metų aštuntokai yra pirmieji, atlikę Nacionalinių mokinių pasiekimų patikrinimų užduotis pagal atnaujintas ugdymo turinio programas, pradėtas diegti praėjusiais mokslo metais, todėl užduotys nebuvo analogiškos ankstesnių metų užduotims. Matematikos patikrinimą sudarė mažesnis kiekis užduočių, kurios atitinkamai įvertintos mažesniu taškų skaičiumi. Lietuvių kalbos ir literatūros patikrinimui šiemet buvo skirta daugiau laiko atlikti užduotis. Šių metų mokinių rezultatai atspindi pasiekimus pagal atnaujintas ugdymo programas, tad tik ateityje turėsime galimybę lyginti, kaip mokiniams pavyksta pademonstruoti savo gebėjimus pagal keturis pasiekimų lygius. Iki šių metų rezultatai buvo vertinami pagal tris pasiekimų lygius.*
+
 NŠA vadovas Simonas Šabanovas
+
 ### Lietuvių kalbos ir literatūros pasiekimų patikrinime aukštesnįjį lygį taip pat pasiekė beveik pusė aštuntokų
 
 Lietuvių kalbos ir literatūros (skaitymo) NMPP „Pažinimo medžio“ aštuntokai pažangumu neatsilieka nuo jaunesniųjų ketvirtokų. Aukštesnįjį lygį pasiekė 48,3 proc. mokinių, kai šalyje šį lygį pasiekė 20,6 proc. Pagrindinį lygį Lietuvoje pasiekė 70,8 proc. aštuntokų, o „Pažinimo medyje“ – 51,7 proc. Šalyje patenkinamą lygį pasiekė 6,3 proc. aštuntokų, nepatenkinamo lygio nepasiekė 2,4 proc. mokinių. Didžiuojamės, kad „Pažinimo medyje“ pastarųjų nebuvo.
 
 Vidutinis „Pažinimo medžio“ aštuntokų rezultatų vidurkis – 84,9 proc. (Lietuvoje – 73,7 proc.). Mokymo(si) turinio srityje geriausius rezultatus mokiniai parodė, atskleisdami rašymo ir teksto kūrimo gebėjimus, šių rezultatų vidurkis siekė 94,5 proc. Kognityvinių gebėjimų srityje aukščiausią rezultatų vidurkį – 91,6 proc. – mokiniai parodė pademonstravę turimas žinias.
 
-> wp:paragraph 
-*Mokinio sėkmė yra vienas iš pagrindinių mūsų mokykloje keliamų ugdymo tikslų, o kokybiškas mokymas yra priemonė šiam tikslui pasiekti.*
+> *Mokinio sėkmė yra vienas iš pagrindinių mūsų mokykloje keliamų ugdymo tikslų, o kokybiškas mokymas yra priemonė šiam tikslui pasiekti.*
+
 „Pažinimo medžio“ mokyklų Vilniuje vadovė ir lietuvių kalbos mokytoja Rita Navikienė
+
 ### Matematikos pasiekimų patikrinimas
 
 „Pažinimo medžio“ aštuntokų matematikos NMPP rezultatai 2024–2025 m. m. išlieka aukštesni už Lietuvos vidurkį. Aukštesnįjį lygį matematikos NMPP pasiekė 8,4 proc. Lietuvos aštuntokų, o „Pažinimo medyje“ – 17,9 proc. mokinių. Pagrindinį lygį šalyje pasiekė 55,8 proc. mokinių, „Pažinimo medyje“ – 64,3 proc., patenkinamą lygį Lietuvoje – 22,8 proc., „Pažinimo medyje“ – 14,3 proc., nepasiekė patenkinamo šalyje – 13,1 proc. mokinių, „Pažinimo medyje“ – 3,6 proc. Nepasiektas patenkinamas skiriamas į pasiekusius slenkstinį lygį ir nepasiekusius slenkstinio lygio. „Pažinimo medyje“ nepasiekusių slenkstinio lygio aštuntokų nėra.
