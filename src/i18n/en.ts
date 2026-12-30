@@ -219,7 +219,7 @@ const en: Record<string, string> = {
   'pr.inc.d': 'Included in the price.',
   'pr.q.title': 'Questions about fees',
   'cp.slogan': 'Campaign details will be supplied by the school.',
-  'kg.title': 'Kindergarten | Pažinimo medis',
+  'kg.title': 'Private kindergarten in Vilnius and Kaunas | Pažinimo medis',
   'kg.desc': 'Kindergarten in Vilnius and Kaunas with English, music, crafts, hikes and a gentle adaptation month.',
   'kg.h1': 'Inside every child lives the person they could become.',
   'kg.h1Blocks': 'Inside every child|lives the person|they could become',
@@ -238,7 +238,7 @@ const en: Record<string, string> = {
   'kg.cta.title': 'Book a visit',
   'kg.proof': 'Lithuania\'s number one private school, 2026',
 
-  'sc.title': 'School | Pažinimo medis',
+  'sc.title': 'Private school in Vilnius and Kaunas | Pažinimo medis',
   'sc.desc': 'A private school in Vilnius and Kaunas for grades 0 to 12, built on humanistic pedagogy, experiential learning and SELF.',
   'sc.h1': 'We specialise in your child.',
   'sc.h1Blocks': 'We specialise|in your child',
@@ -474,6 +474,8 @@ const en: Record<string, string> = {
   'tm.group.specialists': 'Specialists',
   'tm.group.admissions': 'Admissions and administration',
 
+  'form.desc.book': 'Book a visit to a Pažinimo medis kindergarten or school in Vilnius or Kaunas. We\'ll reply within one business day.',
+  'form.desc.ask': 'Ask us a question about Pažinimo medis kindergarten or school in Vilnius and Kaunas. We\'ll reply within one business day.',
   'form.title.ask': 'Ask us a question',
   'form.title.book': 'Book a visit',
   'form.reply': 'We\'ll reply within one business day.',

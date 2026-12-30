@@ -37,7 +37,7 @@ const lt: Record<string, string> = {
   'cta.allNews': 'Visos naujienos',
 
   // ---- 1. Home ----
-  'home.title': '„Pažinimo medis“. Darželis, mokykla',
+  'home.title': 'Privatus darželis ir mokykla Vilniuje ir Kaune | „Pažinimo medis“',
   'home.desc': '„Pažinimo medyje“ padedame kiekvienam vaikui atrasti savo stiprybes, augti kaip asmenybei ir siekti aukštų akademinių rezultatų.',
   'home.eyebrow': 'Pažinimo medis',
   'home.opener': 'Vaike įžvelgę potencialą, siekiame jį atskleisti.',
@@ -122,7 +122,7 @@ const lt: Record<string, string> = {
   'hero.4.d': 'Bendruomenės istorijos, renginiai ir mokinių pasiekimai.',
 
   // ---- 2. Kindergarten ----
-  'kg.title': 'Darželis Vilniuje ir Kaune | „Pažinimo medis“',
+  'kg.title': 'Privatus darželis Vilniuje ir Kaune | „Pažinimo medis“',
   'kg.desc': 'Mažos grupės, dvi mokytojos, patirtinis ugdymas ir palaipsnė adaptacija „Pažinimo medžio“ darželiuose.',
   'kg.h1': 'Dideli atradimai prasideda nuo mažų žingsnių',
   'kg.h1Blocks': 'Dideli atradimai|prasideda nuo|mažų žingsnių',
@@ -164,7 +164,7 @@ const lt: Record<string, string> = {
   'kg.proof': 'Lietuvos privati mokykla Nr. 1 pagal 2026 m. valstybinių brandos egzaminų rezultatus',
 
   // ---- 3. School ----
-  'sc.title': 'Mokykla Vilniuje ir Kaune | „Pažinimo medis“',
+  'sc.title': 'Privati mokykla Vilniuje ir Kaune | „Pažinimo medis“',
   'sc.desc': 'Privati mokykla Vilniuje ir Kaune: mažos klasės, stiprus akademinis ugdymas, individuali pažanga ir antreprenerystė.',
   'sc.h1': 'Pažįstame kiekvieną vaiką.',
   'sc.h1Blocks': 'Pažįstame|kiekvieną vaiką',
@@ -416,6 +416,8 @@ const lt: Record<string, string> = {
 
   // Lead forms. Booking option labels taken verbatim from the Pipedrive registration form.
   'cta.send': 'Siųsti',
+  'form.desc.book': 'Registruokitės apsilankymui „Pažinimo medžio“ darželyje arba mokykloje Vilniuje ar Kaune. Atsakysime per vieną darbo dieną.',
+  'form.desc.ask': 'Užduokite klausimą apie „Pažinimo medžio“ darželį arba mokyklą Vilniuje ir Kaune. Atsakysime per vieną darbo dieną.',
   'form.title.ask': 'Užduokite klausimą',
   'form.title.book': 'Registracija',
   'form.stage': 'Pakopa',
