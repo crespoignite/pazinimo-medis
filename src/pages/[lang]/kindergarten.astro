@@ -39,12 +39,15 @@ const inside = [
     <CityTabs lang={lang} scrollTo="addr" />
   </RingHero>
 
-  <section class="section" aria-labelledby="day">
+  <section class="section kday" aria-labelledby="day">
     <div class="wrap">
       <h2 id="day" set:html={hl(t('kg.day.title'))}></h2>
-      <div class="rows">
+      <div class="grid g4 stagecards" data-stagecards>
         {[1, 2, 3, 4].map((n) => (
-          <div class={`rw rw${n}`}><h3>{t(`kg.day.${n}.t`)}</h3><div><p>{t(`kg.day.${n}.d`)}</p></div><RingMark weight={5} rings={4} /></div>
+          <div class={`card sg${n}`} tabindex="0">
+            <h3>{t(`kg.day.${n}.t`)}</h3>
+            <div class="sc-body"><p>{t(`kg.day.${n}.d`)}</p></div>
+          </div>
         ))}
       </div>
     </div>
