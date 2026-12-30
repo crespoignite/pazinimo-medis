@@ -844,7 +844,3 @@ body.tone-teal .form,body.tone-cobalt .form{border:0;border-radius:22px;box-shad
 .reveal-rings{position:fixed;left:0;top:0;pointer-events:none;z-index:4;overflow:hidden;opacity:0;color:var(--cobalt)}
 .reveal-rings .rr{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);border-radius:50%;border:4px solid currentColor;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.reveal-rings{display:none}}
-
-/* Netlify's free plan puts a badge in the bottom right corner. The Book button sits above it. */
-.float-book{bottom:calc(62px + env(safe-area-inset-bottom))}
-@media (max-width:600px){.footer{padding-bottom:150px}}
