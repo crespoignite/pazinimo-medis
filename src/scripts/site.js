@@ -44,6 +44,10 @@ function loadTags() {
     const s = document.createElement('script');
     s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA || ADS}`;
     document.head.appendChild(s);
+    // Consent mode: tell Google the visitor said yes. It needs these signals to use data from the EEA for ads.
+    const all = (v) => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    gtag('consent', 'default', all('denied'));
+    gtag('consent', 'update', all('granted'));
     gtag('js', new Date());
     if (GA) gtag('config', GA, { anonymize_ip: true });
     if (ADS) gtag('config', ADS);
