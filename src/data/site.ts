@@ -5,7 +5,7 @@ export const site = {
   ga4: 'G-PMXJ553E9Y',
   // Ad tracking. Leave empty and nothing loads. All three fire only after cookie consent.
   googleAds: 'AW-312805326',        // Google Ads tag, e.g. 'AW-123456789'
-  googleAdsLabel: '',   // Conversion label for a sent lead (the part after the slash in AW-123456789/AbC-D_efG)
+  googleAdsLabel: 'AFkKCJqn49gdEM6PlJUB',   // Conversion label for a sent lead (the part after the slash in AW-123456789/AbC-D_efG)
   metaPixel: '310109720662196',        // Meta (Facebook) Pixel ID, e.g. '1234567890'
   // 2026 identity (Taktika studio). One logo for the whole school: navy on light, white on dark, cobalt as an option.
   logoDark: '/brand/logo-navy.png',
