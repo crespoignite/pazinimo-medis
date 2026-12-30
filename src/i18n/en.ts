@@ -573,7 +573,7 @@ const en: Record<string, string> = {
   'ft.events': 'Events',
   'ft.rights': '© 2026 Pažinimo medis. All rights reserved.',
 
-  'consent.text': 'We use analytics cookies to understand how the site is used. They stay off unless you accept.',
+  'consent.text': 'We use analytics and advertising cookies to understand how the site is used and how our ads perform. They stay off unless you accept.',
   'consent.accept': 'Accept',
   'consent.decline': 'Decline',
 

@@ -8,7 +8,10 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
-let consent = store.get('pzm_consent');
+// 'pzm_consent' was the answer to the older, analytics-only wording. A "no" given then still counts;
+// a "yes" did not cover advertising, so those visitors are asked again.
+const CONSENT_KEY = 'pzm_consent_ads';
+let consent = store.get(CONSENT_KEY) || (store.get('pzm_consent') === 'no' ? 'no' : null);
 
 // First page and referrer of this visit, captured once per session so a lead
 // carries where the journey started, not the page the form happens to sit on.
@@ -98,7 +101,7 @@ if (bar && consent !== 'yes' && consent !== 'no') bar.hidden = false;
 if (bar) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
 bar?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-consent]'); if (!b) return;
-  consent = b.dataset.consent; store.set('pzm_consent', consent); bar.hidden = true;
+  consent = b.dataset.consent; store.set(CONSENT_KEY, consent); bar.hidden = true;
   if (consent === 'yes') { loadTags(); applyVariant(); }
 });
 init();
@@ -152,8 +155,10 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
   syncAll();
   form.addEventListener('change', syncAll);
 
+  // form.name would return the field called "name", not the form's own name.
+  const formName = form.getAttribute('name');
   let started = false;
-  form.addEventListener('input', () => { syncPhone(); if (!started) { started = true; track('form_start', { form: form.name }); } });
+  form.addEventListener('input', () => { syncPhone(); if (!started) { started = true; track('form_start', { form: formName }); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     syncAll();
@@ -172,7 +177,9 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
       const data = new URLSearchParams(new FormData(form));
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
       if (!r.ok) throw new Error(String(r.status));
-      track('form_sent', { form: form.name, variant: form.querySelector('[name="ab_variant"]')?.value || '' });
+      track('form_sent', { form: formName, variant: form.querySelector('[name="ab_variant"]')?.value || '' });
+      // Give the ad and analytics hits a moment to leave before the page changes.
+      if (consent === 'yes') await new Promise((ok) => setTimeout(ok, 300));
       location.href = form.dataset.thanks;
     } catch {
       btn.disabled = false; status.className = 'status err'; status.textContent = form.dataset.error;
