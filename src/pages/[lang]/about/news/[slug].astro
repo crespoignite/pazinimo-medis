@@ -2,7 +2,7 @@
 import Img from '../../../../components/Img.astro';
 import RingMark from '../../../../components/RingMark.astro';
 import Layout from '../../../../layouts/Layout.astro';
-import { articleSlugs, getOriginal, relinkOldSite } from '../../../../data/articles';
+import { articleSlugs, getArticles, getOriginal, relinkOldSite } from '../../../../data/articles';
 import { useT, localePath, type Lang } from '../../../../i18n';
 
 export function getStaticPaths() {
@@ -15,9 +15,17 @@ const { meta, html, textLang } = getOriginal(slug);
 const foreign = textLang !== lang ? textLang : undefined;
 const p = (x: string) => localePath(lang, x);
 const date = new Date(meta.date).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const picture = getArticles(lang).find((a) => a.slug === slug)?.image;
+const abs = (u: string) => new URL(u, Astro.site).href;
+const school = { '@type': 'Organization', name: 'Pažinimo medis', url: Astro.site?.origin };
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: meta.title, datePublished: meta.date, inLanguage: textLang,
+  mainEntityOfPage: abs(localePath(textLang, `about/news/${slug}`)), author: school, publisher: school,
+  ...(picture ? { image: abs(picture) } : {}),
+};
 const lead = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
 ---
-<Layout lang={lang} title={`${meta.title} | ${t('site.brand')}`} description={lead} path={`about/news/${slug}`}>
+<Layout lang={lang} title={`${meta.title} | ${t('site.brand')}`} description={lead} path={`about/news/${slug}`} mainLang={textLang} ogType="article" ld={ld}>
   <article>
     <header class="phead art"><RingMark class="phead-rings" /><div class="wrap">
       <p><a class="art-back" href={p('about/news')}>← {t('nw.back')}</a></p>

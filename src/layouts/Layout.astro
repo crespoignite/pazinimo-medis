@@ -10,10 +10,12 @@ import CampaignBanner from '../components/CampaignBanner.astro';
 import Consent from '../components/Consent.astro';
 import RingMark from '../components/RingMark.astro';
 import Crumbs from '../components/Crumbs.astro';
-interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; tone?: 'violet' | 'navy' | 'sky'; noindex?: boolean; ld?: object; image?: string }
-const { lang, title, description = '', path = '', stage, bare = false, bodyTone, tone, noindex = false, ld, image = '/og.jpg' } = Astro.props;
+interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; tone?: 'violet' | 'navy' | 'sky'; noindex?: boolean; ld?: object; image?: string; mainLang?: Lang; ogType?: string }
+const { lang, title, description = '', path = '', stage, bare = false, bodyTone, tone, noindex = false, ld, image = '/og.jpg', mainLang, ogType = 'website' } = Astro.props;
 const t = useT(lang);
 const base = Astro.site ? Astro.site.origin : '';
+// mainLang: the text exists in one language only, so both addresses name that language's page as the main one.
+const canonical = `${base}${localePath(mainLang ?? lang, path)}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -23,13 +25,13 @@ const base = Astro.site ? Astro.site.origin : '';
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={`${base}${localePath(lang, path)}`} />
-  {locales.map((l) => <link rel="alternate" hreflang={l} href={`${base}${localePath(l, path)}`} />)}
-  <link rel="alternate" hreflang="x-default" href={`${base}${localePath(defaultLang, path)}`} />
+  <link rel="canonical" href={canonical} />
+  {!mainLang && locales.map((l) => <link rel="alternate" hreflang={l} href={`${base}${localePath(l, path)}`} />)}
+  {!mainLang && <link rel="alternate" hreflang="x-default" href={`${base}${localePath(defaultLang, path)}`} />}
   <meta property="og:title" content={title} />
   {description && <meta property="og:description" content={description} />}
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content={`${base}${localePath(lang, path)}`} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="Pažinimo medis" />
   <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_GB'} />
   <meta property="og:image" content={image.startsWith('http') ? image : `${base}${image}`} />
