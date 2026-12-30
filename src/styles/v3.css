@@ -760,7 +760,11 @@ body[data-tone] .phead .phead-steps .tg4{background:var(--navy);color:#fff;margi
 .vc-head,.nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,56px)}
 .vc-head h2,.nw-head h2{margin:0}
 .vc-row{display:grid;grid-template-columns:minmax(0,1fr) min(27vw,420px);gap:clamp(28px,5vw,90px);align-items:center}
-.vc-row .vc blockquote{max-width:none}
+/* Homepage voices read as spoken quotes: smaller, italic, in the quote marks of the page's language */
+.vc-row .vc blockquote{max-width:46rem;font-size:clamp(1.08rem,1.4vw,1.35rem);font-weight:400;font-style:italic;line-height:1.55;letter-spacing:-.005em;quotes:"\201C" "\201D"}
+html:lang(lt) .vc-row .vc blockquote{quotes:"\201E" "\201C"}
+.vc-row .vc blockquote p:first-child::before{content:open-quote}
+.vc-row .vc blockquote p:last-child::after{content:close-quote}
 .vc-rings{color:var(--sky);width:100%}
 .vc-rings .rm2{color:var(--cobalt)}.vc-rings .rm3{color:var(--violet)}.vc-rings .rm4{color:var(--teal)}
 .vc-sub{margin:0 0 32px}
