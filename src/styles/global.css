@@ -616,7 +616,6 @@ ol.olist li{padding-left:.3em;margin:.4em 0}
 }
 /* four steps */
 .cx-join{padding-block:clamp(72px,9vw,128px)}
-.cx-join .wrap{max-width:1320px}
 .csteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--cx-gut)}
 .csteps li{display:flex;flex-direction:column;gap:14px;min-width:0}
 .csteps .cpic{border-radius:50%;overflow:hidden;aspect-ratio:1;width:78%;position:relative}

@@ -180,6 +180,9 @@ html:not(.js) .rh-pause{display:none}
 .phead .seg button[aria-selected="true"]{background:#fff;color:var(--navy)}
 .phead + .section{padding-top:clamp(48px,6vw,96px)}
 @media (max-width:860px){.phead-rings{right:-42vw;width:120vw;opacity:.35}}
+/* Text never runs over the rings: with an intro they are smaller on mid-size windows and left out on small ones */
+@media (min-width:861px) and (max-width:1360px){.phead:has(.phead-lead) .phead-rings{width:38vw}}
+@media (max-width:860px){.phead:has(.phead-lead) .phead-rings{display:none}}
 
 @media (max-width:860px){
 }
@@ -702,21 +705,12 @@ a.link{width:fit-content}
 
 
 /* Page openings with their own use of the rings */
-.phead-steps.tags{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:clamp(1.9rem,3.7vw,4rem);padding-left:10%}
-.phead .phead-steps .tg{display:block;white-space:nowrap;padding:.12em .4em .18em .3em;letter-spacing:-.035em}
-.phead .phead-steps .tg i{font-style:normal;opacity:.75;margin-right:.35em}
-body[data-tone] .phead .phead-steps .tg1{background:var(--cobalt);color:#fff}
-body[data-tone] .phead .phead-steps .tg2{background:var(--sky);color:var(--navy);margin-left:1.6em}
-body[data-tone] .phead .phead-steps .tg3{background:var(--teal);color:var(--navy);margin-left:.7em}
-body[data-tone] .phead .phead-steps .tg4{background:var(--navy);color:#fff;margin-left:2.2em}
 .orb{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--tone);translate:-50% -50%}
 .phead-lens .orb img{position:static;inset:auto;width:100%;height:100%}
 .orb1{left:10%;top:26%}.orb2{left:4.5%;top:58%}.orb3{left:24%;top:88%}
 .phead.wide .phead-lens{width:150%;margin:-16% 0 -26%}
 .ev-p{display:block;font-size:.86rem;font-weight:600;margin-top:2px}
 @media (max-width:860px){
-  .phead-lens:has(.phead-steps){margin:4px 0 -16vw;width:100%}
-  .phead-steps.tags{font-size:min(8.4vw,2.2rem);padding-left:0}
   .orb{border-width:4px}
   .phead.wide .phead-lens{width:108vw;margin:0 -30vw -40vw auto}
 }
@@ -802,6 +796,10 @@ html:lang(lt) .vc-row .vc blockquote{quotes:"\201E" "\201C"}
   html:lang(en) .rh-clean .rh-stage{min-height:900px}
   html:lang(lt) .rh-clean .rh-stage{min-height:920px}
 }
+
+/* ---- Admissions: four steps with round photos and ring numbers ---- */
+.cx-join h2{margin:0 0 clamp(28px,3vw,48px)}
+.csteps .n{margin:0;letter-spacing:-.01em}
 
 /* ---- A day in kindergarten, school stages: four colour cards on a light band. Point at a card to open its text; touch screens show it all. */
 .kday{background:var(--ice);padding-block:clamp(56px,6vw,96px)}

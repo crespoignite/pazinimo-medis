@@ -1,0 +1,29 @@
+---
+// The four admission steps on the Admissions page: round photos, each step numbered inside the school's rings.
+// The homepage has its own version, JoinSteps.
+import { hl } from '../i18n/hl';
+import Img from './Img.astro';
+import { useT, type Lang } from '../i18n';
+import { stepImages } from '../data/site';
+const { lang, title } = Astro.props as { lang: Lang; title: string };
+const t = useT(lang);
+const cols = [['#0045b6', '#785dd9', '#00bfbf'], ['#785dd9', '#00bfbf', '#0045b6'], ['#00bfbf', '#0045b6', '#785dd9'], ['#0a1b5b', '#0045b6', '#00bfbf']];
+const rot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60]];
+---
+<section class="cx cx-ice cx-join" aria-labelledby="join">
+  <div class="wrap">
+    <h2 id="join" set:html={hl(title)}></h2>
+    <ol class="csteps">
+      {[1, 2, 3, 4].map((n) => (
+        <li>
+          <div class="cpic"><Img src={stepImages[n - 1]} alt={t(`steps.alt${n}`)} sizes="(max-width: 480px) 54vw, (max-width: 980px) 40vw, 20vw" /></div>
+          <h3 class="n"><span class="sym" aria-hidden="true">
+            <svg viewBox="0 0 56 56"><g fill="none" stroke-linecap="round" stroke-width="3.4">
+              {[25, 19.5, 14].map((r, i) => <circle cx="28" cy="28" r={r} stroke={cols[n - 1][i]} pathLength="100" stroke-dasharray={`${76 - i * 6} ${24 + i * 6}`} transform={`rotate(${rot[n - 1][i]} 28 28)`} />)}
+            </g></svg><i>{n}</i></span>{t(`step.${n}.t`)}</h3>
+          <p>{t(`step.${n}.d`)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
