@@ -85,20 +85,18 @@ const inside = ['cambridge', 'entrepreneurship', 'lab'].map((n, i) => ({ photo: 
     </div>
   </section>
 
-  <section class="section quotes" aria-labelledby="voice">
+  <section class="section vf" aria-labelledby="voice">
     <div class="wrap">
-      <h2 id="voice" set:html={hl(t('sc.voice.title'))}></h2>
-      <div class="vc-row">
-        <div class="vc"><blockquote>{t('home.quote.student.text').split('\n').map((x) => <p>{x}</p>)}</blockquote><p class="vc-by">{t('home.quote.student.author')}</p></div>
-        <RingMark class="vc-rings" />
+      <div class="vf-card vf-s">
+        <h2 id="voice">{t('sc.voice.title')}</h2>
+        <blockquote>{t('home.quote.student.text').split('\n').map((x) => <p>{x}</p>)}<footer>{t('home.quote.student.author')}</footer></blockquote>
+      </div>
+      <div class="vf-faq">
+        <h2 id="faq-h">{t('home.faq.title')}</h2>
+        <FaqList lang={lang} items={topFaqs('s')} short />
+        <a class="link" href={p('faq')}>{t('cta.allFaq')}</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="faq-h">
-    <div class="wrap fq one">
-      <div class="fq-head"><h2 id="faq-h" set:html={hl(t('home.faq.title'))}></h2><a class="btn line" href={p('faq')}>{t('cta.allFaq')}</a></div>
-      <FaqList lang={lang} items={topFaqs('s')} short />
-    </div>
-  </section>
 </Layout>

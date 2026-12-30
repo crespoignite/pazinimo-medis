@@ -53,9 +53,12 @@ const inside = [
     </div>
   </section>
 
-  <section class="duo" aria-labelledby="groups">
-    <div class="duo-pic"><Img src="/photos/kindergarten-circle.jpg" alt={t('img.kg.circle')} sizes="(max-width: 860px) 100vw, 55vw" pos="50% 42%" /></div>
-    <div class="duo-t"><h2 id="groups" set:html={hl(t('kg.groups.title'))}></h2><p class="lead">{t('kg.groups.body')}</p></div>
+  <section class="section kgroups" aria-labelledby="groups">
+    <RingMark class="kg-corner" />
+    <div class="wrap split">
+      <Img class="pic" src="/photos/kindergarten-circle.jpg" alt={t('img.kg.circle')} sizes="(max-width: 760px) 100vw, 45vw" pos="50% 42%" />
+      <div><h2 id="groups" set:html={hl(t('kg.groups.title'))}></h2><p class="lead">{t('kg.groups.body')}</p></div>
+    </div>
   </section>
 
   <section class="section how" aria-labelledby="inside">
@@ -89,29 +92,26 @@ const inside = [
     </div>
   </section>
 
-  <section class="section quotes" aria-labelledby="voice">
+  <section class="section vf" aria-labelledby="voice">
     <div class="wrap">
-      <div class="vc-head">
-        <h2 id="voice" set:html={hl(t('kg.voice.title'))}></h2>
-        <div class="seg" role="tablist" aria-label={t('kg.voice.title')} data-tabset="kg">
+      <div class="vf-card vf-k">
+        <h2 id="voice">{t('kg.voice.title')}</h2>
+        <div class="tabs" role="tablist" aria-label={t('kg.voice.title')} data-tabset="kg">
           {['family', 'father'].map((r, i) => <button type="button" role="tab" id={`vt-${r}`} data-tab-for={r} aria-controls={`vq-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`kg.voice.${r}`)}</button>)}
         </div>
-      </div>
-      {['family', 'father'].map((r, i) => (
-        <div class="vc" id={`vq-${r}`} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" data-panel-of="kg" data-key={r} hidden={i !== 0}>
-          <div class="vc-pics">
-            <div class="vc-core"><RingMark weight={3} rings={1} /><Img src={`/photos/voices/kg-${r}.jpg`} alt="" pos={r === 'family' ? '50% 11%' : '50% 24%'} sizes="400px" /></div>
-            <div><blockquote><p>{t(`kg.voice.${r}.text`)}</p></blockquote><p class="vc-by">{t(`kg.voice.${r}.author`)}</p></div>
+        {['family', 'father'].map((r, i) => (
+          <div id={`vq-${r}`} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" data-panel-of="kg" data-key={r} hidden={i !== 0}>
+            <Img class="vf-photo" src={`/photos/voices/kg-${r}.jpg`} alt="" pos={r === 'family' ? '50% 11%' : '50% 24%'} sizes="(max-width: 860px) 100vw, 45vw" />
+            <blockquote><p>{t(`kg.voice.${r}.text`)}</p><footer>{t(`kg.voice.${r}.author`)}</footer></blockquote>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <div class="vf-faq">
+        <h2 id="faq-h">{t('home.faq.title')}</h2>
+        <FaqList lang={lang} items={topFaqs('k')} short />
+        <a class="link" href={p('faq')}>{t('cta.allFaq')}</a>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="faq-h">
-    <div class="wrap fq one">
-      <div class="fq-head"><h2 id="faq-h" set:html={hl(t('home.faq.title'))}></h2><a class="btn line" href={p('faq')}>{t('cta.allFaq')}</a></div>
-      <FaqList lang={lang} items={topFaqs('k')} short />
-    </div>
-  </section>
 </Layout>

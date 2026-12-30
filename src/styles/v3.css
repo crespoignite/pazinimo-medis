@@ -816,6 +816,28 @@ html:not(.js) .kday .stagecards .card{opacity:1;transform:none}
 @media (max-width:960px){.kday .stagecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.kday .stagecards{grid-template-columns:1fr;gap:14px}}
 
+/* ---- Groups and teachers: photo beside the text on a pale band, the symbol faint in the corner, clear of the text */
+.kgroups{position:relative;overflow:hidden;background:var(--ice-pale);padding-block:clamp(56px,6vw,96px)}
+.kgroups .wrap{position:relative;z-index:1}
+.kgroups .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 8px 24px rgba(10,27,91,.12)}
+.kgroups .lead{max-width:34rem;margin-bottom:0}
+.kg-corner{position:absolute!important;right:-7vw;bottom:-9vw;width:min(24vw,400px);color:var(--cobalt);opacity:.18}
+.kg-corner .rm{animation:none!important}
+@media (max-width:860px){.kg-corner{display:none}}
+
+/* ---- Kindergarten and School: the quote in a pale card, the parents' questions beside it */
+.vf .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,56px);align-items:start}
+.vf h2{font:500 clamp(1.4rem,1.9vw,1.8rem)/1.2 var(--head);letter-spacing:-.02em;margin:0 0 16px}
+.vf-card{padding:clamp(22px,2.4vw,36px);border-radius:12px;box-shadow:0 8px 24px rgba(10,27,91,.1)}
+.vf-k{background:var(--teal-pale)}.vf-s{background:var(--ice-pale)}
+.vf-card .tabs{margin:0 0 18px}
+.vf-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 18px}
+.vf-card blockquote{margin:0}
+.vf-card blockquote p{margin:0 0 12px;font-size:1.05rem;line-height:1.55;color:var(--navy)}
+.vf-card blockquote footer{margin-top:14px;font-weight:700;color:var(--navy)}
+.vf-faq .link{display:inline-block;margin-top:22px}
+@media (max-width:760px){.vf .wrap{grid-template-columns:1fr}}
+
 /* ---- Floating booking button: always visible, above the cookie bar (--bar is its height, set in site.js) */
 .float-book{bottom:calc(18px + var(--bar,0px) + env(safe-area-inset-bottom));transition:bottom .35s var(--ease),color .35s}
 .rh-pause{bottom:calc(92px + var(--bar,0px))}
