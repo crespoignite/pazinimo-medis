@@ -89,7 +89,7 @@ p{margin:0 0 1em}
   .sub{position:static;display:none;box-shadow:none;border:0;padding:2px 0 8px 16px}
   .has-sub.open .sub{display:flex}
   /* Keep the floating Book button from covering the open menu. */
-  .header.open~.float-book{display:none}
+  .header.open~.float-wrap{display:none}
 }
 
 /* banner */
@@ -241,6 +241,8 @@ body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
 /* floating button */
 .float-book{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 8px 24px rgba(10,27,91,.3);padding:1em 1.5em}
 @media (max-width:600px){.float-book{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}
+/* While the cookie box is open on a small screen, the button sits above it (--bar is the box height, set in site.js). */
+@media (max-width:760px){body:has(.consent:not([hidden])) .float-book{bottom:calc(28px + var(--bar,0px))}}
 
 /* Slow ink-spill colour cycle on the floating button: blue -> green -> violet -> blue.
    Each colour floods in from the lower-left with a soft bleeding edge, then settles

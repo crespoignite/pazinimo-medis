@@ -6,7 +6,7 @@ import HeroCover from '../../components/HeroCover.astro';
 import Photo from '../../components/Photo.astro';
 import NewsList from '../../components/NewsList.astro';
 import Benefits from '../../components/Benefits.astro';
-import { useT, localePath, pick, has, type Lang } from '../../i18n';
+import { useT, localePath, pick, has, locales, type Lang } from '../../i18n';
 import { langPaths } from '../../i18n/paths';
 import { topFaqs } from '../../data/faq';
 import { startingFrom } from '../../data/pricing';
@@ -15,6 +15,10 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const p = (s: string) => localePath(lang, s);
 // The benefit accordions only show in a language that has its own text for them (no English inside the Lithuanian page).
+// A voice shows only once its quote exists in both languages, so the two versions match.
+const voices = ['student', 'parent', 'teacher'].filter((r) => locales.every((l) => has(l, `home.quote.${r}.text`)));
+// The photo column returns once the people quoted have a photo.
+const hasPhotos = voices.every((r) => has(lang, `home.quote.${r}.photo`));
 const showBenefits = has(lang, 'ben.k.1.t');
 const valRot = [[20, 140, 260], [70, 200, 330], [120, 250, 10], [170, 300, 60], [220, 340, 100]];
 const how = [['home.how.1', 'about/methodologies'], ['home.how.2', 'about/programs'], ['home.how.3', 'faq#k-meals'], ['home.how.4', 'faq#s-class-size']];
@@ -217,22 +221,22 @@ import CampaignBanner from '../../components/CampaignBanner.astro';
       {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
       <div class="voices card p" data-voices>
         <div class="tabs" role="tablist" aria-label={t('home.quotes.title')}>
-          {['student', 'parent', 'teacher'].map((r, i) => (
+          {voices.map((r, i) => (
             <button type="button" role="tab" id={`vt-${r}`} data-voice-tab={r} aria-controls={`vp-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`voice.${r}`)}</button>
           ))}
         </div>
-        <div class="voices-body">
-          <div class="voices-media">
-            {['student', 'parent', 'teacher'].map((r, i) => (
+        <div class="voices-body" style={hasPhotos ? undefined : 'grid-template-columns:1fr'}>
+          {hasPhotos && <div class="voices-media">
+            {voices.map((r, i) => (
               <div class="voice-media" data-voice={r} class:list={[{ 'is-off': i !== 0 }]}>
                 {has(lang, `home.quote.${r}.photo`)
                   ? <Photo lang={lang} ratio="4/5" src={t(`home.quote.${r}.photo`)} alt={t(`home.quote.${r}.author`)} />
                   : <Photo lang={lang} ratio="4/5" label={t(`voice.${r}`)} />}
               </div>
             ))}
-          </div>
+          </div>}
           <div class="voices-quote">
-            {['student', 'parent', 'teacher'].map((r, i) => (
+            {voices.map((r, i) => (
               <div class="voice-panel" id={`vp-${r}`} data-voice={r} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" class:list={[{ 'is-off': i !== 0 }]}>
                 {has(lang, `home.quote.${r}.text`) ? (
                   <blockquote class="voice-quote-text">

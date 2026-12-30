@@ -20,11 +20,7 @@ Kitoje diskusijoje kalbėjome apie būsimus Lietuvos kūrėjus. Ir čia labai ta
 
 ![](/photos/news/kokia-lietuva-siandien-auginame-1.jpg)
 
-wp:heading {"level":4}
-
 ### Ir gal net nėra svarbiausia, kiek iš tų vaikų vieną dieną taps startuolių įkūrėjais. Svarbiau, kiek jų užaugs žmonėmis, kurie, pamatę problemą, nelauks, kol kas nors kitas ją išspręs.
-
-/wp:heading
 
 Trečioji diskusija buvo apie verslo investicijas į švietimą. Ir čia žodis „investicija“ yra svarbus.
 

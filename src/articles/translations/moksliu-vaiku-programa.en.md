@@ -1,7 +1,7 @@
 ---
 title: The programme for gifted learners
 date: 2026-09-04
-image: /photos/news/moksliu-vaiku-programa.jpg
+image: https://pazinimomedis.lt/wp-content/uploads/2026/02/Pazinimo-Medis-STR-00730-scaled.jpg
 ---
 ## Two directions, one vision
 

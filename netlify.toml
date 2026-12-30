@@ -19,7 +19,8 @@
 [[redirects]]
   from = "/"
   to = "/lt/"
-  status = 302
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/blog"
@@ -34,7 +35,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # PRE-LAUNCH: keeps the site out of search results. Delete this line at launch.
+    # Keeps this copy out of Google while pazinimomedis.lt still runs from the other project.
+    # Delete this line on the day the domain moves here.
     X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

@@ -23,7 +23,7 @@ const meals = [
     <div class="wrap">
       <h1 set:html={hl(t('pr.h1'))}></h1>
       <p class="lead">{t('pr.lead')}</p>
-      <p class="campus-note"><em>{t('pr.verify')}</em></p>
+      {t('pr.verify') && <p class="campus-note"><em>{t('pr.verify')}</em></p>}
       <CityTabs lang={lang} year />
       <p class="campus-note annual-note">{t('pr.annualNote')}</p>
 
@@ -64,7 +64,8 @@ const meals = [
         <div class="card p"><h3>{t('pr.extras.title')}</h3>
           <ul class="tick"><li>{t('pr.enrol')}: {t('money', { n: extras.enrolment })}</li><li>{t('pr.after')}: {t('money.month', { n: extras.afterSchool })}</li></ul></div>
         <div class="card p"><h3>{t('pr.discounts.title')}</h3>
-          <ul class="tick">{[1,2,3,4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
+          {/* pr.d.1 to pr.d.3 stay hidden until the school confirms their amounts. */}
+          <ul class="tick">{[4].map((n) => <li>{t(`pr.d.${n}`)}</li>)}</ul>
           <p class="campus-note">{t('pr.discounts.note')} {t('pr.d.pct')}</p></div>
       </div>
 

@@ -37,7 +37,7 @@ const lt: Record<string, string> = {
   'cta.allNews': 'Visos naujienos',
 
   // ---- 1. Home ----
-  'home.title': '„Pažinimo medis“. Darželis, mokykla',
+  'home.title': 'Privatus darželis ir mokykla Vilniuje ir Kaune | „Pažinimo medis“',
   'home.desc': '„Pažinimo medyje“ padedame kiekvienam vaikui atrasti savo stiprybes, augti kaip asmenybei ir siekti aukštų akademinių rezultatų.',
   'home.eyebrow': 'Pažinimo medis',
   'home.opener': 'Vaike įžvelgę potencialą, siekiame jį atskleisti.',
@@ -122,7 +122,7 @@ const lt: Record<string, string> = {
   'hero.4.d': 'Bendruomenės istorijos, renginiai ir mokinių pasiekimai.',
 
   // ---- 2. Kindergarten ----
-  'kg.title': 'Darželis Vilniuje ir Kaune | „Pažinimo medis“',
+  'kg.title': 'Privatus darželis Vilniuje ir Kaune | „Pažinimo medis“',
   'kg.desc': 'Mažos grupės, dvi mokytojos, patirtinis ugdymas ir palaipsnė adaptacija „Pažinimo medžio“ darželiuose.',
   'kg.h1': 'Dideli atradimai prasideda nuo mažų žingsnių',
   'kg.h1Blocks': 'Dideli atradimai|prasideda nuo|mažų žingsnių',
@@ -164,7 +164,7 @@ const lt: Record<string, string> = {
   'kg.proof': 'Lietuvos privati mokykla Nr. 1 pagal 2026 m. valstybinių brandos egzaminų rezultatus',
 
   // ---- 3. School ----
-  'sc.title': 'Mokykla Vilniuje ir Kaune | „Pažinimo medis“',
+  'sc.title': 'Privati mokykla Vilniuje ir Kaune | „Pažinimo medis“',
   'sc.desc': 'Privati mokykla Vilniuje ir Kaune: mažos klasės, stiprus akademinis ugdymas, individuali pažanga ir antreprenerystė.',
   'sc.h1': 'Pažįstame kiekvieną vaiką.',
   'sc.h1Blocks': 'Pažįstame|kiekvieną vaiką',
@@ -359,7 +359,7 @@ const lt: Record<string, string> = {
   'nw.title': 'Naujienos | „Pažinimo medis“',
   'nw.desc': '„Pažinimo medžio“ naujienos, renginiai, projektai ir mūsų bendruomenės istorijos.',
   'nw.h1': 'Naujienos',
-  'nw.note': 'Čia rasite svarbiausias mūsų naujienas. Ankstesni straipsniai atidaromi svetainėje pazinimomedis.lt.',
+  'nw.note': 'Čia rasite svarbiausias mūsų naujienas.',
 
   // ---- 13. Forms and thank-you page ----
   'form.reply': 'Atsakysime per vieną darbo dieną.',
@@ -381,6 +381,17 @@ const lt: Record<string, string> = {
 
   // ---- Earlier school-sourced text, unchanged ----
   'ft.documents': 'Dokumentai',
+  'cal.title': '2026–2027 m. m. mokinių atostogos | „Pažinimo medis“',
+  'cal.desc': '„Pažinimo medžio“ mokinių atostogų datos 2026–2027 mokslo metais: rudens, Kalėdų, žiemos ir Velykų atostogos.',
+  'cal.h1': 'Mokinių atostogos',
+  'cal.lead': '2026–2027 mokslo metai',
+  'cal.holiday': 'Atostogos',
+  'cal.dates': 'Data',
+  'cal.autumn': 'Rudens atostogos',
+  'cal.christmas': 'Žiemos (Kalėdų) atostogos',
+  'cal.winter': 'Žiemos atostogos',
+  'cal.easter': 'Pavasario (Velykų) atostogos',
+  'cal.source': 'Mokyklos ugdymo planas (PDF)',
   'doc.title': 'Dokumentai | „Pažinimo medis“',
   'doc.h1': 'Dokumentai',
   'ft.vg': 'Vilnius, K. Kalinausko g. 13. Gimnazija, 0–12 kl.',
@@ -405,6 +416,8 @@ const lt: Record<string, string> = {
 
   // Lead forms. Booking option labels taken verbatim from the Pipedrive registration form.
   'cta.send': 'Siųsti',
+  'form.desc.book': 'Registruokitės apsilankymui „Pažinimo medžio“ darželyje arba mokykloje Vilniuje ar Kaune. Atsakysime per vieną darbo dieną.',
+  'form.desc.ask': 'Užduokite klausimą apie „Pažinimo medžio“ darželį arba mokyklą Vilniuje ir Kaune. Atsakysime per vieną darbo dieną.',
   'form.title.ask': 'Užduokite klausimą',
   'form.title.book': 'Registracija',
   'form.stage': 'Pakopa',
@@ -509,7 +522,7 @@ const lt: Record<string, string> = {
   'pr.inc.career': 'Karjeros ugdymas nuo 10 klasės',
   'pr.inc.noteKg': 'Maitinimas ir pailgintos dienos grupė įkainojami atskirai.',
   'pr.inc.noteMeals': 'Maitinimas įkainojamas atskirai.',
-  'pr.verify': 'Kainos perkeltos iš dabartinės svetainės ir bus patvirtintos prieš paleidimą.',
+  'pr.verify': '',
   'pr.extras.title': 'Papildomos paslaugos',
   'pr.discounts.title': 'Nuolaidos',
   'pr.q.title': 'Klausimai apie kainas',
@@ -557,7 +570,7 @@ const lt: Record<string, string> = {
   'ft.events': 'Renginiai',
   'doc.desc': 'Vieši „Pažinimo medžio“ dokumentai: ugdymo planai, valgiaraščiai, kainynas ir mokyklos taisyklės.',
   'doc.lead': 'Dokumentai, kuriuos mokykla skelbia viešai. Jie atidaromi PDF formatu.',
-  'consent.text': 'Naudojame analitinius slapukus, kad suprastume, kaip naudojamasi svetaine. Jie įjungiami tik jums sutikus.',
+  'consent.text': 'Naudojame analitinius ir reklamos slapukus, kad suprastume, kaip naudojamasi svetaine ir kaip veikia mūsų reklama. Jie įjungiami tik jums sutikus.',
   'consent.accept': 'Sutinku',
   'consent.decline': 'Nesutinku',
   '404.title': 'Puslapis nerastas | „Pažinimo medis“',

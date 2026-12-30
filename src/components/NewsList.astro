@@ -7,8 +7,7 @@ const { lang, limit = 0 } = Astro.props as { lang: Lang; limit?: number };
 const t = useT(lang);
 const news = getArticles(lang);
 const imgOf = (n: Article) => n.image;
-const href = (n: Article) => (n.local ? localePath(lang, `about/news/${n.slug}`) : n.url);
-const ext = (n: Article) => (n.local ? {} : { rel: 'noopener' });
+const href = (n: Article) => localePath(lang, `about/news/${n.slug}`);
 const tags = (title: string) => {
   const o: string[] = [];
   if (/erasmus|nordplus/i.test(title)) o.push('erasmus');
@@ -20,7 +19,8 @@ const tags = (title: string) => {
 const fmt = (d: string) => new Date(d).toLocaleDateString(lang === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const list = limit ? news.slice(0, limit) : news;
 const featured = news.find((n) => n.image) ?? news[0];
-const grid = news.filter((n) => n !== featured).slice(0, 12);
+// Picture cards are for articles with a picture. The rest go in the plain list below.
+const grid = news.filter((n) => n !== featured && n.image).slice(0, 12);
 const older = news.filter((n) => n !== featured && !grid.includes(n));
 const years = [...new Set(older.map((n) => n.date.slice(0, 4)))];
 const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.erasmus'], ['k', 'nw.f.k'], ['s', 'nw.f.s']];
@@ -28,10 +28,10 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
 {limit ? (
   <div class="grid g3">
     {list.map((n) => (
-      <a class="card news-item" href={href(n)} {...ext(n)}>
-        {imgOf(n) ? <img class="news-img" src={imgOf(n)} alt="" loading="lazy" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+      <a class="card news-item" href={href(n)}>
+        {imgOf(n) ? <img class="news-img" src={imgOf(n)} alt="" loading="lazy" style={n.fit ? 'object-fit:contain' : undefined} /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
         <span class="campus-note">{fmt(n.date)}</span>
-        <h3>{n.title}</h3>
+        <h3 lang={n.textLang}>{n.title}</h3>
         <span class="link">{t('cta.readMore')}</span>
       </a>
     ))}
@@ -47,16 +47,16 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         <h2 id="feat" class="campus-note" style="font-size:.9rem;letter-spacing:.06em;text-transform:uppercase">{t('nw.featured')}</h2>
         <a class="feat" href={href(featured)}>
           {imgOf(featured) ? <img src={imgOf(featured)} alt="" loading="lazy" style="width:100%;border-radius:var(--radius)" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
-          <div><p class="campus-note">{fmt(featured.date)}</p><h3 style="font-size:1.6rem">{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
+          <div><p class="campus-note">{fmt(featured.date)}</p><h3 lang={featured.textLang} style="font-size:1.6rem">{featured.title}</h3><span class="link">{t('cta.readMore')}</span></div>
         </a>
       </section>
     )}
     <div class="grid g3" style="margin-top:32px">
       {grid.map((n) => (
-        <a class="ncard card" href={href(n)} {...ext(n)} data-news-item data-tags={tags(n.title)}>
-          {imgOf(n) ? <img src={imgOf(n)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);margin-bottom:12px" /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
+        <a class="ncard card" href={href(n)} data-news-item data-tags={tags(n.title)}>
+          {imgOf(n) ? <img src={imgOf(n)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);margin-bottom:12px" class:list={[{ whole: n.fit }]} /> : <Photo lang={lang} ratio="16/10" label={t('photo.label')} />}
           <span class="campus-note">{fmt(n.date)}</span>
-          <h3>{n.title}</h3>
+          <h3 lang={n.textLang}>{n.title}</h3>
         </a>
       ))}
     </div>
@@ -66,7 +66,7 @@ const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.era
         <h3 style="margin-top:24px">{y}</h3>
         <ul class="tick" style="--accent:var(--purple)">
           {older.filter((n) => n.date.startsWith(y)).map((n) => (
-            <li data-news-item data-tags={tags(n.title)}><a class="link" href={href(n)} {...ext(n)}>{n.title}</a> <span class="campus-note">{fmt(n.date)}</span></li>
+            <li data-news-item data-tags={tags(n.title)}><a class="link" href={href(n)} lang={n.textLang}>{n.title}</a> <span class="campus-note">{fmt(n.date)}</span></li>
           ))}
         </ul>
       </section>

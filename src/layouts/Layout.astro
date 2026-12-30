@@ -8,11 +8,12 @@ import FloatingBook from '../components/FloatingBook.astro';
 import CampaignBanner from '../components/CampaignBanner.astro';
 import Consent from '../components/Consent.astro';
 import Crumbs from '../components/Crumbs.astro';
-interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; noindex?: boolean; ld?: object }
-const PRELAUNCH = true; // set to false at launch
-const { lang, title, description = '', path = '', stage, bare = false, bodyTone, noindex = false, ld } = Astro.props;
+interface Props { lang: Lang; title: string; description?: string; path?: string; stage?: 'kindergarten' | 'school'; bare?: boolean; bodyTone?: 'teal' | 'cobalt'; noindex?: boolean; ld?: object; image?: string; mainLang?: Lang; ogType?: string }
+const { lang, title, description = '', path = '', stage, bare = false, bodyTone, noindex = false, ld, image = '/og.jpg', mainLang, ogType = 'website' } = Astro.props;
 const t = useT(lang);
 const base = Astro.site ? Astro.site.origin : '';
+// mainLang: the text exists in one language only, so both addresses name that language's page as the main one.
+const canonical = `${base}${localePath(mainLang ?? lang, path)}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -21,13 +22,18 @@ const base = Astro.site ? Astro.site.origin : '';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
-  {(noindex || PRELAUNCH) && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={`${base}${localePath(lang, path)}`} />
-  {locales.map((l) => <link rel="alternate" hreflang={l} href={`${base}${localePath(l, path)}`} />)}
-  <link rel="alternate" hreflang="x-default" href={`${base}${localePath(defaultLang, path)}`} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  {!mainLang && locales.map((l) => <link rel="alternate" hreflang={l} href={`${base}${localePath(l, path)}`} />)}
+  {!mainLang && <link rel="alternate" hreflang="x-default" href={`${base}${localePath(defaultLang, path)}`} />}
   <meta property="og:title" content={title} />
   {description && <meta property="og:description" content={description} />}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Pažinimo medis" />
+  <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_GB'} />
+  <meta property="og:image" content={image.startsWith('http') ? image : `${base}${image}`} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
