@@ -273,17 +273,6 @@ html:not(.js) .vr-p{grid-template-columns:1fr;opacity:1;visibility:visible}
   .jn h3{align-self:end}
 }
 
-/* ---- Voices ---- */
-.vc{margin:0;outline-offset:12px}
-.vc blockquote{margin:0;font:500 clamp(1.3rem,2.35vw,2.3rem)/1.32 var(--head);letter-spacing:-.02em;max-width:56rem;color:var(--navy)}
-.vc-parent blockquote{font-size:clamp(1.2rem,1.95vw,1.9rem)}
-.vc blockquote p{margin:0 0 .6em}
-.vc-by{margin-top:28px;font-weight:600;color:var(--cobalt);font-size:1.08rem}
-.voices{position:relative;overflow:hidden}
-.voices .wrap{position:relative;z-index:1}
-.voices-rings{position:absolute!important;right:-17vw;top:52%;width:min(48vw,760px);translate:0 -50%;color:var(--sky)}
-.voices-rings .rm2{color:var(--cobalt)}.voices-rings .rm3{color:var(--violet)}.voices-rings .rm4{color:var(--teal)}
-@media (max-width:860px){.quotes:has(.voices-rings){padding-bottom:50vw}.voices-rings{width:96vw;right:-48vw;top:auto;bottom:-24vw;translate:none}.voices{padding-bottom:44vw}}
 
 /* ---- Questions ---- */
 .faqs{background:var(--ice-pale)}
@@ -378,12 +367,6 @@ a:not(.nw-card):hover>.nw-pic img,a:not(.nw-card):focus-visible>.nw-pic img{scal
 .camp p{margin:0 0 6px}
 .camp .link{display:inline-block;padding:4px 0}
 @media (max-width:860px){.camps{grid-template-columns:1fr}.camp .cp-pic{aspect-ratio:4/3}}
-.quotes{background:var(--ice-pale);position:relative;overflow:hidden}
-.vc-pics{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,90px);align-items:center}
-.vc-pics .vc-core{position:relative;aspect-ratio:1}
-.vc-pics .vc-core img{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:50%}
-.vc-pics .ringmark{position:absolute!important;inset:0;color:var(--tone)}
-@media (max-width:860px){.vc-pics{grid-template-columns:1fr}.vc-pics .vc-core{width:62%}}
 .fq.one{grid-template-columns:1fr}
 .fq.one .faq{max-width:none}
 
@@ -751,19 +734,8 @@ a.link{width:fit-content}
 .pp-ben{margin:30px 0 8px;font:500 var(--t-m)/1.15 var(--head);letter-spacing:-.02em}
 .pp-note{margin:24px 0}
 
-/* Quotes: the words and the rings each have their own column */
-.vc-head,.nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,56px)}
-.vc-head h2,.nw-head h2{margin:0}
-.vc-row{display:grid;grid-template-columns:minmax(0,1fr) min(27vw,420px);gap:clamp(28px,5vw,90px);align-items:center}
-/* Homepage voices read as spoken quotes: smaller, italic, in the quote marks of the page's language */
-.vc-row .vc blockquote{max-width:46rem;font-size:clamp(1.08rem,1.4vw,1.35rem);font-weight:400;font-style:italic;line-height:1.55;letter-spacing:-.005em;quotes:"\201C" "\201D"}
-html:lang(lt) .vc-row .vc blockquote{quotes:"\201E" "\201C"}
-.vc-row .vc blockquote p:first-child::before{content:open-quote}
-.vc-row .vc blockquote p:last-child::after{content:close-quote}
-.vc-rings{color:var(--sky);width:100%}
-.vc-rings .rm2{color:var(--cobalt)}.vc-rings .rm3{color:var(--violet)}.vc-rings .rm4{color:var(--teal)}
-.vc-sub{margin:0 0 32px}
-.voices,.quotes{padding-bottom:clamp(64px,8vw,130px)!important}
+.nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,56px)}
+.nw-head h2{margin:0}
 
 .camp-a{margin:18px 0 6px!important;font:500 1.2rem/1.4 var(--head)}
 .rh .tabs{margin:20px 0 0}
@@ -779,8 +751,6 @@ html:lang(lt) .vc-row .vc blockquote{quotes:"\201E" "\201C"}
   .starts-2,.pp{grid-template-columns:1fr}
   .starts-i{min-height:0;padding-top:58vw}
   .st-lens{width:74vw;top:-20vw;right:-14vw}
-  .vc-row{grid-template-columns:1fr}
-  .vc-rings{width:44vw;margin-left:auto}
 }
 
 /* Rings keep clear of the words */
@@ -838,6 +808,19 @@ html:not(.js) .kday .stagecards .card{opacity:1;transform:none}
 .vf-card blockquote footer{margin-top:14px;font-weight:700;color:var(--navy)}
 .vf-faq .link{display:inline-block;margin-top:22px}
 @media (max-width:760px){.vf .wrap{grid-template-columns:1fr}}
+
+/* ---- Homepage, In their words: one pale card with tabs and the quote */
+.hv-card{margin-top:clamp(20px,2.2vw,32px);padding:clamp(22px,2.6vw,40px);background:var(--violet-pale);border-radius:12px;box-shadow:0 8px 24px rgba(10,27,91,.1)}
+.hv-card .tabs{margin:0 0 clamp(20px,2vw,30px)}
+.hv-card .tabs button[aria-selected="false"]{background:#fff}
+.hv{outline-offset:8px}
+.hv:has(img){display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.hv[hidden]{display:none}
+.hv img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.hv blockquote{margin:0;max-width:62rem}
+.hv blockquote p{margin:0 0 12px;font-size:1.05rem;line-height:1.6;color:var(--navy)}
+.hv blockquote footer{margin-top:14px;font-weight:700;color:var(--navy)}
+@media (max-width:720px){.hv:has(img){grid-template-columns:1fr}}
 
 /* ---- Floating booking button: always visible, above the cookie bar (--bar is its height, set in site.js) */
 .float-book{bottom:calc(18px + var(--bar,0px) + env(safe-area-inset-bottom));transition:bottom .35s var(--ease),color .35s}

@@ -105,25 +105,24 @@ const org = {
 
   <JoinSteps lang={lang} />
 
-  <section class="section voices" aria-labelledby="quotes">
+  <section class="section" aria-labelledby="quotes">
     <div class="wrap">
-      <div class="vc-head">
-        <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
-        <div class="seg" role="tablist" aria-label={t('home.quotes.title')} data-tabset="voice">
+      <h2 id="quotes" set:html={hl(t('home.quotes.title'))}></h2>
+      {t('home.quotes.sub') && <p class="lead">{t('home.quotes.sub')}</p>}
+      <div class="hv-card">
+        <div class="tabs" role="tablist" aria-label={t('home.quotes.title')} data-tabset="voice">
           {voices.map((r, i) => <button type="button" role="tab" id={`vt-${r}`} data-tab-for={r} aria-controls={`vq-${r}`} aria-selected={i === 0 ? 'true' : 'false'}>{t(`voice.${r}`)}</button>)}
         </div>
-      </div>
-      {t('home.quotes.sub') && <p class="lead vc-sub">{t('home.quotes.sub')}</p>}
-      <div class="vc-row">
-        <div>
-          {voices.map((r, i) => (
-            <div class={`vc vc-${r}`} id={`vq-${r}`} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" data-panel-of="voice" data-key={r} hidden={i !== 0}>
-              <blockquote>{t(`home.quote.${r}.text`).split('\n').map((x) => <p>{x}</p>)}</blockquote>
-              <p class="vc-by">{t(`home.quote.${r}.author`)}</p>
-            </div>
-          ))}
-        </div>
-        <RingMark class="vc-rings" />
+        {voices.map((r, i) => (
+          <div class="hv" id={`vq-${r}`} role="tabpanel" aria-labelledby={`vt-${r}`} tabindex="0" data-panel-of="voice" data-key={r} hidden={i !== 0}>
+            {/* The photo appears once the school sends one: add home.quote.<role>.photo to both language files. */}
+            {has(lang, `home.quote.${r}.photo`) && <Img src={t(`home.quote.${r}.photo`)} alt={t(`home.quote.${r}.author`)} sizes="(max-width: 720px) 90vw, 300px" />}
+            <blockquote>
+              {t(`home.quote.${r}.text`).split('\n').map((x) => <p>{x}</p>)}
+              <footer>{t(`home.quote.${r}.author`)}</footer>
+            </blockquote>
+          </div>
+        ))}
       </div>
     </div>
   </section>
