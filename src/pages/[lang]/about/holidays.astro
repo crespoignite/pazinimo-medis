@@ -18,10 +18,16 @@ const day = (d: string) => new Date(d).toLocaleDateString(lang === 'lt' ? 'lt-LT
 <Layout lang={lang} tone="navy" title={t('cal.title')} description={t('cal.desc')} path="about/holidays">
   <PageHead title={t('cal.h1')} lead={t('cal.lead')} />
   <section class="section"><div class="wrap">
-    <div class="table-wrap"><table class="price">
+    <div class="table-wrap"><table class="price holidays">
       <thead><tr><th>{t('cal.holiday')}</th><th class="n">{t('cal.dates')}</th></tr></thead>
       <tbody>{holidays.map(([k, a, b]) => <tr><td>{t(k)}</td><td class="n"><time datetime={a}>{day(a)}</time> – <time datetime={b}>{day(b)}</time></td></tr>)}</tbody>
     </table></div>
     <p style="margin-top:28px"><a class="link" href="/documents/ugdymo-planas-2026-2027.pdf" target="_blank" rel="noopener">{t('cal.source')}</a></p>
   </div></section>
 </Layout>
+<style is:global>
+  /* The two dates wrap onto separate lines on a phone, and neither date breaks in the middle. */
+  table.holidays td.n{white-space:normal}
+  table.holidays time{white-space:nowrap}
+  @media (max-width:640px){table.holidays td.n{font-size:1.15rem}}
+</style>
