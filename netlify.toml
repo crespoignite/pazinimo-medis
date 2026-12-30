@@ -35,8 +35,5 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Keeps this copy out of Google while pazinimomedis.lt still runs from the other project.
-    # Delete this line on the day the domain moves here.
-    X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
