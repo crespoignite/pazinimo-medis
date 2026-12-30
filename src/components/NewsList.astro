@@ -27,13 +27,15 @@ const years = [...new Set(older.map((n) => n.date.slice(0, 4)))];
 const filters = [['all', 'nw.f.all'], ['ach', 'nw.f.ach'], ['erasmus', 'nw.f.erasmus'], ['k', 'nw.f.k'], ['s', 'nw.f.s']];
 ---
 {limit ? (
-  <div class="nw3">
-    {list.map((n, i) => (
-      <a class="nw-item" href={href(n)}>
-        {imgOf(n) && <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes={i === 0 ? '(max-width: 860px) 100vw, 55vw' : '(max-width: 860px) 100vw, 30vw'} /></span>}
-        <span class="nw-date">{fmt(n.date)}</span>
-        <h3 lang={n.textLang}>{n.title}</h3>
-        <span class="link">{t('cta.readMore')}</span>
+  <div class="nw6">
+    {list.map((n) => (
+      <a class="nw-card" href={href(n)}>
+        {imgOf(n) ? <span class:list={["nw-pic", { whole: n.fit }]}><Img src={imgOf(n)!} sizes="(max-width: 600px) 40vw, (max-width: 960px) 50vw, 33vw" /></span> : <span class="nw-pic"></span>}
+        <span class="nw-tx">
+          <span class="nw-date">{fmt(n.date)}</span>
+          <h3 lang={n.textLang}>{n.title}</h3>
+          <span class="link">{t('cta.readMore')}</span>
+        </span>
       </a>
     ))}
   </div>
