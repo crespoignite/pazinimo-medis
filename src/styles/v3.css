@@ -189,7 +189,8 @@ html:not(.js) .rh-pause{display:none}
 .vals .wrap{position:relative;z-index:1}
 .vals .lead{color:#fff;margin-bottom:clamp(32px,4vw,64px)}
 .vals h2 .mark{background:#fff!important;color:var(--navy)!important}
-.vals-rings{position:absolute!important;right:-16vw;top:50%;width:72vw;translate:0 -50%;color:var(--sky);opacity:.4}
+/* The class photo fills the right side and fades into the blue. The bars open over it. */
+.vals-photo{position:absolute;z-index:0;right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%);mask-image:linear-gradient(to right,transparent 0,#000 42%);pointer-events:none;user-select:none}
 .vlist{display:flex;flex-direction:column;align-items:flex-start}
 .vr{--c:var(--sky);--on:var(--navy);display:flex;max-width:100%;background:var(--c);color:var(--on)}
 .vr2{--c:var(--violet);--on:#fff}.vr3{--c:var(--teal);--on:var(--navy)}.vr4{--c:#fff;--on:var(--navy)}.vr5{--c:var(--navy);--on:#fff}
@@ -212,8 +213,9 @@ html:not(.js) .rh-pause{display:none}
   .vr-p p{width:auto;max-width:none;flex:1;font-size:1rem;line-height:1.4;padding:4px 20px 18px 14px}
   .vr-h{min-height:41px;font-size:clamp(.95rem,4.3vw,1.25rem)}
 }
-@media (max-width:860px){
-  .vals-rings{width:150vw;right:-70vw;top:24%}
+@media (max-width:680px){
+  .vals{padding-bottom:calc(66vw + 28px)}
+  .vals-photo{top:auto;bottom:0;width:100%;height:66vw;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 }
 html:not(.js) .vr-p{grid-template-columns:1fr;opacity:1;visibility:visible}
 
@@ -697,14 +699,6 @@ a:hover>.nw-pic.whole img,a:focus-visible>.nw-pic.whole img{clip-path:circle(100
 .form-top a{white-space:nowrap;display:inline-block}
 a.link{width:fit-content}
 
-/* The rings answer the open value: each value fills one ring, the last fills them all */
-.vals-rings .rm{opacity:.35;transition:opacity .6s,color .6s}
-.vals-rings{opacity:.75}
-.vals:has(.vr1[data-open="true"]) .vals-rings .rm4,.vals:has(.vr2[data-open="true"]) .vals-rings .rm3,.vals:has(.vr3[data-open="true"]) .vals-rings .rm2,.vals:has(.vr4[data-open="true"]) .vals-rings .rm1{opacity:1}
-.vals:has(.vr2[data-open="true"]) .vals-rings .rm3{color:var(--violet)}
-.vals:has(.vr3[data-open="true"]) .vals-rings .rm2{color:var(--teal)}
-.vals:has(.vr4[data-open="true"]) .vals-rings .rm1{color:#fff}
-.vals:has(.vr5[data-open="true"]) .vals-rings .rm{opacity:1;color:#fff}
 
 /* Page openings with their own use of the rings */
 .phead-steps.tags{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:clamp(1.9rem,3.7vw,4rem);padding-left:10%}
