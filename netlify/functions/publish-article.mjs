@@ -19,8 +19,12 @@
 //                       Articles are not translated; the one text shows on both
 //                       the Lithuanian and the English side of the site.
 //
+// To take an article off the site again, POST { secret, action: 'unpublish', slug }.
+// Its text and its own image are removed from the branch (git history keeps both).
+// Returns { ok: true, slug, removed }, with removed: false when it was not on the site.
+//
 // Required Netlify environment variables (Site settings -> Environment):
-//   GITHUB_TOKEN    a token with Contents read/write on crespoignite/pazinimo-medis
+//   GITHUB_TOKEN    a token with Contents read/write on the repo below
 //   PUBLISH_SECRET  a shared secret the engine sends in the "secret" field
 //
 // Returns { ok: true, slug, url } on success.
@@ -30,6 +34,8 @@ const OWNER = process.env.GITHUB_OWNER || 'crespoignite';
 const REPO = process.env.GITHUB_REPO || 'pazinimo-medis';
 const BRANCH = process.env.GITHUB_BRANCH || 'website-v2';
 const GH = 'https://api.github.com';
+// Netlify does not rebuild for a commit that says this. The commit after it does.
+const SKIP = '[skip netlify]';
 
 const ghHeaders = (token) => ({
   Authorization: `Bearer ${token}`,
@@ -56,6 +62,23 @@ async function putFile(path, base64, message, token) {
   return r.json();
 }
 
+// Deletes a file. Answers false when it is not there, and throws on anything else.
+async function removeFile(path, message, token) {
+  const at = `${GH}/repos/${OWNER}/${REPO}/contents/${path}`;
+  const f = await fetch(`${at}?ref=${BRANCH}`, { headers: ghHeaders(token) });
+  if (f.status === 404) return false;
+  if (!f.ok) throw new Error(`GitHub ${path}: ${f.status}`);
+  const r = await fetch(at, {
+    method: 'DELETE',
+    headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, sha: (await f.json()).sha, branch: BRANCH }),
+  });
+  if (!r.ok) throw new Error(`GitHub ${path}: ${r.status} ${await r.text()}`);
+  return true;
+}
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
 const slugify = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
@@ -73,6 +96,25 @@ export default async (req) => {
   try { data = await req.json(); } catch { return new Response('Bad JSON', { status: 400 }); }
   if (!secret || data.secret !== secret) return new Response('Unauthorized', { status: 401 });
 
+  if (data.action === 'unpublish') {
+    const slug = String(data.slug || '');
+    if (!slug || slug !== slugify(slug)) return new Response('Missing or bad slug', { status: 400 });
+    try {
+      // The text goes last: only that commit rebuilds the site, so one press is one publish.
+      const dir = `src/articles/news/${slug}`;
+      const langs = [];
+      for (const l of ['lt', 'en']) if (await getSha(`${dir}/${l}.md`, token)) langs.push(l);
+      await removeFile(`public/photos/news/${slug}.jpg`, `Remove image of ${slug} ${SKIP}`, token);
+      let removed = false;
+      for (const [i, l] of langs.entries()) {
+        removed = (await removeFile(`${dir}/${l}.md`, `Unpublish article: ${slug}${i < langs.length - 1 ? ` ${SKIP}` : ''}`, token)) || removed;
+      }
+      return json({ ok: true, slug, removed });
+    } catch (e) {
+      return json({ ok: false, error: String(e.message || e) }, 502);
+    }
+  }
+
   const { title, date, body } = data;
   const lang = data.language || 'lt';
   if (!['lt', 'en'].includes(lang)) return new Response('Unknown language', { status: 400 });
@@ -88,7 +130,7 @@ export default async (req) => {
       const ir = await fetch(data.imageUrl);
       if (ir.ok) {
         const buf = Buffer.from(await ir.arrayBuffer());
-        await putFile(`public/photos/news/${slug}.jpg`, buf.toString('base64'), `Image for ${slug}`, token);
+        await putFile(`public/photos/news/${slug}.jpg`, buf.toString('base64'), `Image for ${slug} ${SKIP}`, token);
         imageLine = `image: /photos/news/${slug}.jpg\n${data.fit === 'contain' ? 'fit: contain\n' : ''}`;
       }
     }
