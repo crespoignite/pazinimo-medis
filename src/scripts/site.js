@@ -8,21 +8,44 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
+// The answer to the cookie message: 'yes' = everything, 'ads' = ads and visit source only, 'no' = necessary only.
 // 'pzm_consent' was the answer to the older, analytics-only wording. A "no" given then still counts;
 // a "yes" did not cover advertising, so those visitors are asked again.
 const CONSENT_KEY = 'pzm_consent_ads';
 let consent = store.get(CONSENT_KEY) || (store.get('pzm_consent') === 'no' ? 'no' : null);
+const adsOk = () => consent === 'yes' || consent === 'ads'; // Google Ads, Meta Pixel and visit source
+const statsOk = () => consent === 'yes';                    // Google Analytics
 
-// First page and referrer of this visit, captured once per session so a lead
-// carries where the journey started, not the page the form happens to sit on.
+// ---- Visit source: where the visitor came from, so an enquiry in Pipedrive shows it.
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const query = new URLSearchParams(location.search);
+// The site that sent the visitor here, or '' for a direct visit or a move between our own pages.
+function outsideReferrer() {
+  try { return document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : ''; } catch { return ''; }
+}
+const cameFrom = query.get('ref') || outsideReferrer();
+// First page and referrer of this visit, kept for the session. Saved on the device, so only with consent.
 function firstTouch() {
+  if (!adsOk()) return;
   try {
     if (!sessionStorage.getItem('pzm_landing')) {
       sessionStorage.setItem('pzm_landing', location.pathname + location.search);
-      sessionStorage.setItem('pzm_referrer', document.referrer || '');
+      sessionStorage.setItem('pzm_referrer', cameFrom);
     }
   } catch {}
 }
+// Until the visitor answers, nothing is saved: the campaign name and the sending site's name travel in the
+// address of our own links instead. Click ids (gclid, fbclid) identify a person, so they are never passed on.
+// Someone who chose "necessary only" is not followed this way either.
+document.addEventListener('click', (e) => {
+  if (consent) return;
+  const a = e.target.closest('a[href]');
+  if (!a || a.origin !== location.origin || (a.pathname === location.pathname && a.hash)) return;
+  const u = new URL(a.href);
+  UTM.forEach((k) => { if (query.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, query.get(k)); });
+  if (cameFrom) { try { u.searchParams.set('ref', cameFrom.includes('://') ? new URL(cameFrom).host : cameFrom); } catch {} }
+  if (u.href !== a.href) a.href = u.href;
+}, true);
 firstTouch();
 
 // GA4 client id from the _ga cookie (GA1.1.<id1>.<id2> -> "<id1>.<id2>").
@@ -32,24 +55,25 @@ function gaClientId() {
   return m ? m[1] : '';
 }
 
-// Loads GA4, Google Ads and the Meta Pixel. Runs once, only after consent.
+// Loads Google Ads and the Meta Pixel, plus GA4 when the visitor accepted everything. Runs once, only after consent.
 function loadTags() {
   if (window.__tagsLoaded) return;
   window.__tagsLoaded = true;
 
   // Google tag (gtag.js) drives both GA4 and Google Ads.
-  if (GA || ADS) {
+  const ga = statsOk() && GA;
+  if (ga || ADS) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     const s = document.createElement('script');
-    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA || ADS}`;
+    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${ga || ADS}`;
     document.head.appendChild(s);
     // Consent mode: tell Google the visitor said yes. It needs these signals to use data from the EEA for ads.
     const all = (v) => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
     gtag('consent', 'default', all('denied'));
-    gtag('consent', 'update', all('granted'));
+    gtag('consent', 'update', { ...all('granted'), analytics_storage: ga ? 'granted' : 'denied' });
     gtag('js', new Date());
-    if (GA) gtag('config', GA, { anonymize_ip: true });
+    if (ga) gtag('config', GA, { anonymize_ip: true });
     if (ADS) gtag('config', ADS);
   }
 
@@ -65,8 +89,8 @@ function loadTags() {
   }
 }
 function track(name, params = {}) {
-  if (consent !== 'yes') return;
-  if (GA && window.gtag) window.gtag('event', name, { lang: body.dataset.lang, ...params });
+  if (!adsOk()) return;
+  if (statsOk() && GA && window.gtag) window.gtag('event', name, { lang: body.dataset.lang, ...params });
   // A sent lead form is the conversion. Report it to Meta and Google Ads.
   if (name === 'form_sent') {
     if (PIXEL && window.fbq) window.fbq('track', 'Lead', { content_name: params.form || '' });
@@ -96,18 +120,32 @@ function applyVariant() {
 }
 
 function init() {
-  if (consent === 'yes') loadTags();
+  if (adsOk()) loadTags();
   applyVariant();
 }
 const bar = document.getElementById('consent');
-if (bar && consent !== 'yes' && consent !== 'no') bar.hidden = false;
+if (bar && !adsOk() && consent !== 'no') bar.hidden = false;
 // The floating booking button sits above the cookie bar, whatever height the bar has.
 if (bar) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
 bar?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-consent]'); if (!b) return;
+  const before = consent;
   consent = b.dataset.consent; store.set(CONSENT_KEY, consent); bar.hidden = true;
-  if (consent === 'yes') { loadTags(); applyVariant(); }
+  // A changed answer: clear what the old one allowed and start the page again without it.
+  if (before && before !== consent) { if (before !== 'no') clearTracking(); location.reload(); return; }
+  if (adsOk()) { firstTouch(); loadTags(); applyVariant(); }
+  document.dispatchEvent(new Event('consentchange'));
 });
+// The footer link opens the message again, so an answer can be changed at any time.
+document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => {
+  bar.hidden = false; bar.querySelector('button').focus();
+}));
+function clearTracking() {
+  try { ['pzm_landing', 'pzm_referrer'].forEach((k) => sessionStorage.removeItem(k)); } catch {}
+  const root = location.hostname.split('.').slice(-2).join('.');
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n))
+    .forEach((n) => ['', `;domain=${location.hostname}`, `;domain=.${root}`].forEach((d) => { document.cookie = `${n}=;path=/;max-age=0${d}`; }));
+}
 init();
 
 document.addEventListener('click', (e) => {
@@ -121,7 +159,6 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
   const q = new URLSearchParams(location.search);
   const set = (n, v) => { const i = form.querySelector(`[name="${n}"]`); if (i && v) i.value = v; };
   set('lang', body.dataset.lang); set('page', location.pathname);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => set(k, q.get(k)));
   const topic = q.get('q'); if (topic) { const m = form.querySelector('textarea'); if (m && !m.value) m.dataset.topic = topic; set('faq_topic', topic); }
 
   // Checkbox groups (school year, campus) write their checked values into a hidden field.
@@ -142,11 +179,14 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
   // even an empty value, so "No" consent and a direct (no-referrer) visit are recorded.
   const setField = (n, v) => { const i = form.querySelector(`input[type="hidden"][name="${n}"]`); if (i) i.value = v; };
   const syncTracking = () => {
-    try {
-      setField('landing_page', sessionStorage.getItem('pzm_landing') || location.pathname + location.search);
-      setField('referrer', sessionStorage.getItem('pzm_referrer') || document.referrer || '');
-    } catch {}
-    setField('marketing_consent', consent === 'yes' ? 'Yes' : consent === 'no' ? 'No' : '');
+    let landing = '', from = '';
+    if (adsOk()) try { landing = sessionStorage.getItem('pzm_landing') || ''; from = sessionStorage.getItem('pzm_referrer') || ''; } catch {}
+    setField('landing_page', landing);
+    setField('referrer', from || cameFrom);
+    // Campaign tags: from this page's address, or from the first page of the visit.
+    const first = new URLSearchParams(landing.split('?')[1] || '');
+    UTM.forEach((k) => setField(k, query.get(k) || first.get(k) || ''));
+    setField('marketing_consent', adsOk() ? 'Yes' : consent === 'no' ? 'No' : '');
     setField('ga_client_id', consent === 'yes' ? gaClientId() : '');
   };
 
@@ -158,6 +198,7 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
   const syncAll = () => { syncGroups(); syncPhone(); syncTracking(); };
   syncAll();
   form.addEventListener('change', syncAll);
+  document.addEventListener('consentchange', syncAll);
 
   // form.name would return the field called "name", not the form's own name.
   const formName = form.getAttribute('name');
@@ -184,7 +225,7 @@ document.querySelectorAll('form[data-lead]').forEach((form) => {
       if (!r.ok) throw new Error(String(r.status));
       track('form_sent', { form: formName, variant: form.querySelector('[name="ab_variant"]')?.value || '' });
       // Give the ad and analytics hits a moment to leave before the page changes.
-      if (consent === 'yes') await new Promise((ok) => setTimeout(ok, 300));
+      if (adsOk()) await new Promise((ok) => setTimeout(ok, 300));
       location.href = form.dataset.thanks;
     } catch {
       btn.disabled = false; status.className = 'status err'; status.textContent = form.dataset.error;

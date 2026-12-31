@@ -575,9 +575,12 @@ const en: Record<string, string> = {
   'ft.events': 'Events',
   'ft.rights': '© 2026 Pažinimo medis. All rights reserved.',
 
-  'consent.text': 'We use analytics and advertising cookies to understand how the site is used and how our ads perform. They stay off unless you accept.',
-  'consent.accept': 'Accept',
-  'consent.decline': 'Decline',
+  'consent.text': 'Cookies help us see how the site is used, how our ads perform and where our visitors come from.',
+  'consent.accept': 'Accept all',
+  'consent.decline': 'Necessary only',
+  'consent.ads': 'Ads and visit source',
+  'consent.adsNote': '“Ads and visit source” covers Google Ads and Meta Pixel. Accepting all also turns on Google Analytics.',
+  'consent.settings': 'Cookie settings',
 
   '404.title': 'Page not found | Pažinimo medis',
   '404.h1': 'This page has wandered off',

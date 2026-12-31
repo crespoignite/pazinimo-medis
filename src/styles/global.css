@@ -286,6 +286,16 @@ body.tone-teal main,body.tone-cobalt main{position:relative;z-index:1}
 /* consent */
 .consent{position:fixed;left:16px;bottom:16px;max-width:420px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:18px;z-index:80;font-size:.92rem}
 .consent[hidden]{display:none}
+/* Keep fields and buttons clear of the open message when the page scrolls to them. */
+html:has(.consent:not([hidden])){scroll-padding-bottom:calc(32px + var(--bar,0px))}
+/* Pages without a footer end at the form's button, so they need room under it. */
+body:not(:has(.footer)):has(.consent:not([hidden])){padding-bottom:calc(32px + var(--bar,0px))}
+.consent p{margin:0 0 10px}
+.consent .more{font-size:.85em;opacity:.85}
+.consent .row{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:761px){.consent{max-width:560px}}
+@media (max-width:760px){.consent{right:16px;max-width:none;padding:14px;font-size:.88rem;line-height:1.4}.consent p{margin-bottom:8px}.consent .btn{flex:1 1 auto;min-height:44px;padding:6px 12px;font-size:.88rem}.consent [data-consent=ads]{order:1;flex-basis:100%}}
+.linklike{background:none;border:0;padding:0;font:inherit;color:#fff;text-align:left;text-decoration:underline;cursor:pointer}
 
 /* news */
 .news-item{display:flex;flex-direction:column;gap:8px;text-decoration:none}
