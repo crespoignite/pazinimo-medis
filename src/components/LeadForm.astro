@@ -1,5 +1,5 @@
 ---
-import { localePath, type Lang } from '../i18n';
+import { useT, localePath, type Lang } from '../i18n';
 import en from '../i18n/en';
 import lt from '../i18n/lt';
 const { lang, kind } = Astro.props as { lang: Lang; kind: 'ask' | 'book' | 'campaign' };
@@ -43,6 +43,9 @@ const countries: [string, string, string][] = [
 ---
 <form class="form" name={name} method="POST" action={localePath(lang, 'thank-you')} data-netlify="true" netlify-honeypot="bot-field" data-lead
   data-thanks={localePath(lang, 'thank-you')} data-sending={T('form.sending')} data-error={T('form.error')} data-pick={T('form.pick')}>
+  <a class="form-exit" href={localePath(lang)} data-form-exit aria-label={useT(lang)('nav.close')} title={useT(lang)('nav.close')}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+  </a>
   <input type="hidden" name="form-name" value={name} />
   <p class="hp"><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   {['lang','page','source','ab_variant','faq_topic','utm_source','utm_medium','utm_campaign','utm_content','utm_term','ga_client_id','landing_page','referrer','marketing_consent'].map((n) => <input type="hidden" name={n} value={n === 'source' ? name : ''} />)}
@@ -102,3 +105,23 @@ const countries: [string, string, string][] = [
   <p class="status" data-status role="status" aria-live="polite"></p>
   <p class="campus-note">{T('form.reply')} / {E('form.reply')}</p>
 </form>
+
+<style>
+  .form{position:relative}
+  .form-exit{position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink);transition:background .12s}
+  .form-exit:hover{background:var(--line)}
+  .form-exit:focus-visible{border-radius:50%}
+</style>
+
+<script>
+  // Exit button: back to the page the visitor came from.
+  // Someone who arrived from an ad, an email or another site follows the link itself, to the homepage.
+  document.querySelectorAll<HTMLAnchorElement>('[data-form-exit]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!document.referrer.startsWith(`${location.origin}/`)) return;
+    e.preventDefault();
+    // A #link used on this page adds a step to the history, so "back" would only stay here.
+    if (history.length > 1 && !location.hash) history.back();
+    else location.href = document.referrer;
+  }));
+</script>
